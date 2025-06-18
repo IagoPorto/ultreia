@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/IagoPorto/ultreia/issues"
   },
-  "homepage": "https://github.com/IagoPorto/ultreia#readme"
+  "homepage": "https://github.com/IagoPorto/ultreia#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4"
+  }
 }
