@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ultreia-web/package-lock.json
 
       - name: Install dependencies
         working-directory: ultreia-web
@@ -40,6 +41,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ultreia-web/package-lock.json
 
       - name: Validate Prettier format
         run: npm run format
@@ -59,6 +61,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ultreia-web/package-lock.json
 
       - name: Run ESLint (strict)
         run: npm run lint:strict
@@ -78,6 +81,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ultreia-web/package-lock.json
 
       - name: Run TypeScript strict check
         run: npm run type-check
@@ -97,6 +101,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ultreia-web/package-lock.json
 
       - name: Run unit tests with coverage
         run: npm run test:coverage
