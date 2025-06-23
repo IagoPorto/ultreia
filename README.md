@@ -1,6 +1,12 @@
 # ultreia
 Ultreia web page for jewerly brand
 
+# colors
+F3EEEA
+EBE3D5
+B0A695
+776B5D
+
 # Start with the project
 
 - clone the repository
@@ -16,3 +22,5 @@ npm install
 ```sh
 npm run dev
 ```
+
+
