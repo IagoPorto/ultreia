@@ -4,7 +4,8 @@ import App from "../App";
 describe("App", () => {
   it("renders correctly", () => {
     render(<App />);
-    const elements = screen.getAllByText(/vite/i);
-    expect(elements.length).toBeGreaterThan(0);
+    expect(document.getElementById("header")).toBeInTheDocument();
+    const images = screen.getAllByRole("img");
+    expect(images.length).toBeGreaterThan(0);
   });
 });
