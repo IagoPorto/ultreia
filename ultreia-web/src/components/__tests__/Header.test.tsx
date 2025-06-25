@@ -19,19 +19,19 @@ describe("Header Component", () => {
   it("renders both slides initially", () => {
     render(<Header />);
     const images = screen.getAllByRole("img");
-    expect(images).toHaveLength(2);
-    expect(images[0]).toHaveAttribute(
+    expect(images).toHaveLength(3);
+    expect(images[1]).toHaveAttribute(
       "src",
       "/Ultrei-main-ring-without-bg.png",
     );
-    expect(images[1]).toHaveAttribute("src", "/pilgrim.jpg");
+    expect(images[2]).toHaveAttribute("src", "/pilgrim.jpg");
   });
 
   it("only shows the active slide", () => {
     render(<Header />);
     const images = screen.getAllByRole("img");
-    expect(images[0].parentElement).toHaveClass("active");
-    expect(images[1].parentElement).not.toHaveClass("active");
+    expect(images[1].parentElement).toHaveClass("slide");
+    expect(images[2].parentElement).not.toHaveClass("active");
   });
 
   it("cycles to the next slide after interval", () => {
@@ -40,7 +40,7 @@ describe("Header Component", () => {
       vi.advanceTimersByTime(15000);
     });
     const images = screen.getAllByRole("img");
-    expect(images[1].parentElement).toHaveClass("active");
+    expect(images[1].parentElement).toHaveClass("slide");
     expect(images[0].parentElement).not.toHaveClass("active");
   });
 
@@ -49,8 +49,8 @@ describe("Header Component", () => {
     const dots = container.querySelectorAll<HTMLDivElement>(".dot");
     fireEvent.click(dots[1]);
     const images = screen.getAllByRole("img");
-    expect(images[1].parentElement).toHaveClass("active");
-    expect(images[0].parentElement).not.toHaveClass("active");
+    expect(images[1].parentElement).toHaveClass("slide");
+    expect(images[0].parentElement).not.toHaveClass("slide");
   });
 
   it("dots reflect the active index", () => {
