@@ -13,7 +13,7 @@ describe("Header Component", () => {
 
   it("renders the header title", () => {
     render(<Header />);
-    expect(screen.getByText(/ultreia/i)).toBeInTheDocument();
+    expect(document.getElementById("header")).toBeInTheDocument();
   });
 
   it("renders both slides initially", () => {

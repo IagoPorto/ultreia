@@ -39,7 +39,10 @@ export default function Header() {
 
   return (
     <>
-      <header id="header">Ultreia</header>
+      <header id="header">
+        <img key="Ulteria-logo" src="/ultreia-logo.png" alt="Ultreia Logo" />
+      </header>
+
       <div className="hero">
         {slides.map((slide, i) => (
           <div
