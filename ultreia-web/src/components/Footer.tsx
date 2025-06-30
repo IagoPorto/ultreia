@@ -1,15 +1,18 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FaInstagram } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 import "./CSS/Footer.css";
 
+
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer>
       <div>
         {/* Top bar: Logo and slogan */}
         <div className="footer-top-bar">
           <h2>ULTREIA ® </h2>
-          <p>Jewelry inspired by the Camino de Santiago</p>
+          <p>{t("UltreiaDescription")}</p>
         </div>
 
         {/* Main content: About, Contact, Social */}
@@ -46,16 +49,16 @@ export default function Footer() {
         {/* Bottom bar: Copyright */}
         <div className="bottom-bar mt-10 pt-6 border-t border-[var(--beige-color)]">
           <p>
-            🇪🇸 <strong>Spain</strong> © All rights reserved. Ultreia{" "}
+            🇪🇸 <strong>Spain</strong> © {t("AllRightsReserved")}. Ultreia{" "}
             {new Date().getFullYear()}
           </p>
-          <p className="italic mt-2">Ultreia - the ring of your way</p>
+          <p className="italic mt-2">{t("UltreiaSlogan")}</p>
         </div>
 
         {/* New section: Designed and programmed by */}
         <div className="designed-by">
           <p>
-            Designed and programmed by{" "}
+            {t("DesignedBy")}{" "}
             <a
               href="https://www.linkedin.com/in/iagoportomontes/"
               target="_blank"
@@ -63,7 +66,7 @@ export default function Footer() {
             >
               Iago Porto
             </a>{" "}
-            and{" "}
+            {t("And")}{" "}
             <a
               href="https://www.linkedin.com/in/laurablancopereiro/"
               target="_blank"

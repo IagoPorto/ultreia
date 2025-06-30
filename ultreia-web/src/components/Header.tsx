@@ -43,8 +43,11 @@ export default function Header() {
   return (
     <>
       <header id="header">
-        <img key="Ulteria-logo" src="/ultreia-logo.png" alt="Ultreia Logo" />
-        <LanguageSelector />
+        <div className="header-slot left" /> 
+        <img src="/ultreia-logo.png" alt="Ultreia Logo" />
+        <div className="header-slot right">
+          <LanguageSelector />
+        </div>
       </header>
 
       <div className="hero">

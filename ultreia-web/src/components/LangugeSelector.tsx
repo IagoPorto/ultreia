@@ -3,10 +3,10 @@ import { useState } from "react";
 import "./CSS/LanguageSelector.css";
 
 const languages = [
-  { code: "es", label: "Español" },
-  { code: "gl", label: "Galego" },
-  { code: "fr", label: "Français" },
-  { code: "en", label: "English" },
+  { code: "es", show: "ES", label: "Español" },
+  { code: "gl", show: "GL", label: "Galego" },
+  { code: "fr", show: "FR", label: "Français" },
+  { code: "en", show: "EN", label: "English" },
 ];
 
 export default function LanguageSelector() {
@@ -24,7 +24,7 @@ export default function LanguageSelector() {
       onMouseLeave={() => setOpen(false)}
     >
       <a className="current-language">
-        {currentLanguage.code}↓
+        {currentLanguage.show}↓
       </a>
       {open && (
         <div className="dropdown">

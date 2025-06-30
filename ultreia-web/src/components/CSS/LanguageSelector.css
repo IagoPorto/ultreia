@@ -1,14 +1,14 @@
 .language-selector {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
   z-index: 10;
+  font-size: 1rem;
 }
+
 
 .current-language {
   background: none;
   border: none;
-  font-size: 1.5rem;
+  font-size: 1rem;
   cursor: pointer;
 }
 
