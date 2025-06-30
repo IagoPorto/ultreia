@@ -19,7 +19,6 @@
     "check-all": "npm run lint:strict && npm run format && npm run type-check && npm run test"
   },
   "dependencies": {
-
     "i18next": "^25.2.1",
     "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.1.0",

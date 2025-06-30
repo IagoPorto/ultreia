@@ -4,7 +4,6 @@
   font-size: 1rem;
 }
 
-
 .current-language {
   background: none;
   border: none;
@@ -35,5 +34,5 @@
 
 .lang-option:hover {
   background-color: var(--dark-brown-color);
-  color: var(--beige-color)
+  color: var(--beige-color);
 }

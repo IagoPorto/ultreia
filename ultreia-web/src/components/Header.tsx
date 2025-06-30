@@ -38,12 +38,10 @@ export default function Header() {
     startInterval();
   };
 
-
-
   return (
     <>
       <header id="header">
-        <div className="header-slot left" /> 
+        <div className="header-slot left" />
         <img src="/ultreia-logo.png" alt="Ultreia Logo" />
         <div className="header-slot right">
           <LanguageSelector />

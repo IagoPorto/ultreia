@@ -13,9 +13,8 @@ export default function LanguageSelector() {
   const { i18n } = useTranslation();
   const [open, setOpen] = useState(false);
 
-  const currentLanguage = languages.find(
-    (lang) => lang.code === i18n.language
-  ) || languages[0];
+  const currentLanguage =
+    languages.find((lang) => lang.code === i18n.language) || languages[0];
 
   return (
     <div
@@ -23,9 +22,7 @@ export default function LanguageSelector() {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <a className="current-language">
-        {currentLanguage.show}↓
-      </a>
+      <a className="current-language">{currentLanguage.show}↓</a>
       {open && (
         <div className="dropdown">
           {languages.map((lang) => (
