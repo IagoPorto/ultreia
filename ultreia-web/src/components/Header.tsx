@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import "./CSS/Header.css";
+import LanguageSelector from "./LangugeSelector";
 
 export default function Header() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -37,10 +38,13 @@ export default function Header() {
     startInterval();
   };
 
+
+
   return (
     <>
       <header id="header">
         <img key="Ulteria-logo" src="/ultreia-logo.png" alt="Ultreia Logo" />
+        <LanguageSelector />
       </header>
 
       <div className="hero">
