@@ -1,0 +1,96 @@
+footer {
+  background-color: var(--light-color);
+  color: var(--dark-brown-color);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+footer h3 {
+  font-size: 0.875rem;
+  color: var(--ultra-dark-brown-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+footer .designed-by a {
+  color: var(--dark-brown-color);
+  text-decoration: underline;
+}
+
+footer .designed-by a:hover {
+  color: var(--ultra-dark-brown-color);
+}
+
+footer a {
+  color: var(--brown-color);
+  transition: color 0.2s ease-in-out;
+}
+
+footer a:hover {
+  color: var(--ultra-dark-brown-color);
+}
+
+footer .footer-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+  text-align: center;
+  justify-items: center;
+  padding-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  footer .footer-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+footer .contact-info div,
+footer .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+a:hover,
+a:focus {
+  color: var(--ultra-dark-brown-color);
+}
+
+a:hover .instagram-icon,
+a:focus .instagram-icon {
+  color: var(--ultra-dark-brown-color);
+}
+
+footer .designed-by {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--brown-color);
+  margin-top: 1.5rem;
+}
+
+.instagram-icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  color: var(--dark-brown-color);
+  flex-shrink: 0;
+}
+
+.footer-top-bar {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 1px solid var(--beige-color);
+}
+
+footer .bottom-bar {
+  border-top: 1px solid var(--beige-color);
+  padding-top: 2rem;
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--stone-color);
+}
