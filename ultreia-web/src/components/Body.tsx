@@ -1,46 +1,26 @@
-import "./CSS/Body.css"; 
-import PhotoCard from './PhotoCard';
-
+import "./CSS/Body.css";
+import PhotoCard from "./PhotoCard";
+import { useTranslation } from "react-i18next";
 
 export default function Body() {
+  const { t } = useTranslation();
 
   return (
-    <>
+    <body id="body">
       <div className="photo-row">
         <PhotoCard
           imageSrc="/Ultrei-main-ring-without-bg.png"
-          altText="Anillo Ultreia"
-          name="Alianza del Camino"
+          altText={t("UltreiaMainRing")}
+          name={t("RingOfTheWay")}
           price="30€"
         />
         <PhotoCard
           imageSrc="/bracelet.webp"
-          altText="pulsera ultreia"
-          name="Pulsera Ultreia"
+          altText={t("UltreiaBracelet")}
+          name={t("UltreiaBracelet")}
           price="20€"
         />
-    
       </div>
-      <div className="photo-row">
-        <PhotoCard
-          imageSrc="/Ultrei-main-ring-without-bg.png"
-          altText="Ultreia"
-          name="Alianza"
-          price="50€"
-        />
-        <PhotoCard
-          imageSrc="/bracelet.webp"
-          altText="pulsera"
-          name="Pulsera"
-          price="60€"
-        />
-  
-      </div>
-    </>
-
-
-
-
-    
+    </body>
   );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 type ProductCardProps = {
   imageSrc: string;
@@ -7,9 +7,14 @@ type ProductCardProps = {
   price: string;
 };
 
-const ProductCard: React.FC<ProductCardProps> = ({ imageSrc, altText, name, price }) => {
+const ProductCard: React.FC<ProductCardProps> = ({
+  imageSrc,
+  altText,
+  name,
+  price,
+}) => {
   return (
-    <main className='photo-card'>
+    <main className="photo-card">
       <img src={imageSrc} alt={altText} className="photo" />
       <p className="product-name">{name}</p>
       <p className="product-price">{price}</p>
