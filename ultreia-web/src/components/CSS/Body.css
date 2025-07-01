@@ -31,17 +31,21 @@
 .product-info {
   text-align: center;
   padding: 1rem 0;
-  width: 100%; /* que ocupe el ancho completo de la tarjeta */
+  width: 100%; 
 }
 
 .product-name {
-  font-weight: 300;
+  text-align: center;
+  padding: 1rem 0;
+  width: 100%;   
   font-size: 1.2rem;
   margin: 0.2rem 0;
 }
 
 .product-price {
-  font-weight: 200;
+  text-align: center;
+  padding: 1rem 0;
+  width: 100%; 
   color: #555;
   font-size: 1rem;
   margin: 0;

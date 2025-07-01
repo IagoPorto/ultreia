@@ -1,23 +1,46 @@
-import "./CSS/Body.css"; // create a new CSS file or reuse styles as needed
+import "./CSS/Body.css"; 
+import PhotoCard from './PhotoCard';
+
 
 export default function Body() {
+
   return (
-    <main>
+    <>
       <div className="photo-row">
-        <div className="photo-card">
-          <img src="/Ultrei-main-ring-without-bg.png" alt="anillo ultreia" className="photo" />    
-          <p className="product-name">Alianza del Camino</p>
-          <p className="product-price">30€</p>
-        </div>
-
-        <div className="photo-card">
-          <img src="/bracelet.webp" alt="pulsera ultreia" className="photo" />
-          <p className="product-name">Pulsera Ultreia</p>
-          <p className="product-price">20€</p>
-        </div>
+        <PhotoCard
+          imageSrc="/Ultrei-main-ring-without-bg.png"
+          altText="Anillo Ultreia"
+          name="Alianza del Camino"
+          price="30€"
+        />
+        <PhotoCard
+          imageSrc="/bracelet.webp"
+          altText="pulsera ultreia"
+          name="Pulsera Ultreia"
+          price="20€"
+        />
+    
       </div>
-    </main>
+      <div className="photo-row">
+        <PhotoCard
+          imageSrc="/Ultrei-main-ring-without-bg.png"
+          altText="Ultreia"
+          name="Alianza"
+          price="50€"
+        />
+        <PhotoCard
+          imageSrc="/bracelet.webp"
+          altText="pulsera"
+          name="Pulsera"
+          price="60€"
+        />
+  
+      </div>
+    </>
 
 
+
+
+    
   );
 }
