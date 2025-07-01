@@ -5,7 +5,6 @@ import Body from "../Body";
   it("renders four photo cards", () => {
     render(<Body />);
     const photoCards = screen.getAllByRole("img").map(img => img.closest(".photo-card"));
-    // Deben existir dos contenedores con clase photo-card
     expect(photoCards.length).toBe(4);
   });
 
