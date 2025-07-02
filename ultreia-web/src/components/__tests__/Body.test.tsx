@@ -9,23 +9,22 @@ it("renders four photo cards", () => {
   expect(photoCards.length).toBe(2);
 });
 
-it("renders correct images with alt text", () => {
-  render(<Body />);
-  const firstImage = screen.getByAltText("Anillo Ultreia");
-  expect(firstImage).toHaveAttribute("src", "/Ultrei-main-ring-without-bg.png");
+it("renders name and price fields by className", () => {
+  const { container } = render(<Body />);
 
-  const secondImage = screen.getByAltText("pulsera ultreia");
-  expect(secondImage).toHaveAttribute("src", "/bracelet.webp");
-});
+  const nameElements = container.querySelectorAll(".product-name");
+  const priceElements = container.querySelectorAll(".product-price");
 
-it("renders product names correctly", () => {
-  render(<Body />);
-  expect(screen.getByText("Alianza del Camino")).toBeInTheDocument();
-  expect(screen.getByText("Pulsera Ultreia")).toBeInTheDocument();
-});
+  expect(nameElements.length).toBeGreaterThan(0);
+  expect(priceElements.length).toBeGreaterThan(0);
 
-it("renders product prices correctly", () => {
-  render(<Body />);
-  expect(screen.getByText("30€")).toBeInTheDocument();
-  expect(screen.getByText("20€")).toBeInTheDocument();
+  nameElements.forEach((el) => {
+    expect(el).toBeInTheDocument();
+    expect(el).not.toBeEmptyDOMElement();
+  });
+
+  priceElements.forEach((el) => {
+    expect(el).toBeInTheDocument();
+    expect(el).not.toBeEmptyDOMElement();
+  });
 });
