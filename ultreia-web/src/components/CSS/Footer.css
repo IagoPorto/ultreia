@@ -66,6 +66,7 @@ a:focus .instagram-icon {
 
 footer .designed-by {
   text-align: center;
+  background-color: var(--medium-beige-color);
   font-size: 0.75rem;
   color: var(--brown-color);
   margin-top: 1.5rem;

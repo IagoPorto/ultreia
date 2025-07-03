@@ -1,0 +1,33 @@
+.mouse-follower-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.footprint {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: fade-out 2s ease-out forwards;
+  opacity: 1;
+}
+
+.footprint.right {
+  background-image: url("/footprint-right.svg");
+}
+
+.footprint.left {
+  background-image: url("/footprint-left.svg");
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}

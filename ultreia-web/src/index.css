@@ -1,11 +1,16 @@
 :root {
   --white-color: #ffffff;
+  --ultra-light-color: #f9f9f9;
   --light-color: #f3eeea;
   --beige-color: #ebe3d5;
+  --medium-beige-color: #ece4d6c8;
   --stone-color: #b0a695;
   --brown-color: #776b5d;
   --dark-brown-color: #4d3b2a;
   --ultra-dark-brown-color: #2a1a0d;
+
+  --shadow-color: #555;
+  --border-color: #eee;
 }
 
 body {
