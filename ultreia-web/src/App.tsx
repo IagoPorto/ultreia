@@ -1,17 +1,32 @@
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
-import Body from "./components/Body";
 import Header from "./components/Header";
+import Body from "./components/Body";
 import Footer from "./components/Footer";
+import AboutUs from "./components/AboutUs";
 import { MouseFollower } from "./components/MouseFollower";
+import Carousel from "./components/Carousel";
 
 function App() {
   return (
-    <>
+    <BrowserRouter>
       <Header />
-      <Body />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Carousel />
+              <Body />
+              <MouseFollower />
+            </>
+          }
+        />
+        <Route path="/about-us" element={<AboutUs />} />
+      </Routes>
       <Footer />
-      <MouseFollower />
-    </>
+    </BrowserRouter>
   );
 }
 
