@@ -1,19 +1,15 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+import "./CSS/AboutUs.css";
 
 export default function AboutUs() {
+  const { t } = useTranslation();
+
   return (
     <main className="about-us">
-      <h1>About Us</h1>
+      <h1>{t("AboutUs")}</h1>
       <p>
-        Welcome to Ultreia! We are passionate about crafting high‑quality
-        experiences online. Our mission is to blend creativity, performance,
-        and accessibility in every project we undertake.
-      </p>
-      <p>
-        Founded by Iago Porto, our portfolio showcases a variety of web and
-        mobile applications, open‑source contributions, and design experiments.
-        We believe in continuous learning and sharing knowledge with the
-        community.
+        {t("AboutUsText1")}
       </p>
     </main>
   );

@@ -10,7 +10,9 @@ export default function Header() {
     <header id="header">
       <div className="header-slot left" />
       
-      <img src="/ultreia-logo.png" alt="Ultreia Logo" />
+      <Link to="/" className="header-slot center">
+        <img src="/ultreia-logo.png" alt="Ultreia Logo" />
+      </Link>
 
       <div className="header-slot right">
         <div className="right-content">

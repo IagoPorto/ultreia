@@ -19,12 +19,12 @@ function App() {
             <>
               <Carousel />
               <Body />
-              <MouseFollower />
             </>
           }
         />
         <Route path="/about-us" element={<AboutUs />} />
       </Routes>
+      <MouseFollower />
       <Footer />
     </BrowserRouter>
   );

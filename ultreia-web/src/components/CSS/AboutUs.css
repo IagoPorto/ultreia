@@ -1,0 +1,15 @@
+main {
+    background-color: var(--ultra-light-color);
+}
+
+h1 {
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    font-size: 1.2em;
+    line-height: 1.6;
+    max-width: 75ch;
+    margin: 0 auto;
+}
