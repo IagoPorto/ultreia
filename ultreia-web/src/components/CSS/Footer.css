@@ -3,8 +3,6 @@ footer {
   color: var(--dark-brown-color);
   font-size: 0.875rem;
   line-height: 1.6;
-  position: absolute;
-  bottom: 0;
   width: 100%;
 }
 
