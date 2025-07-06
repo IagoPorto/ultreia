@@ -36,7 +36,7 @@
 
 .right-content {
   display: flex;
-  align-items: center; 
+  align-items: center;
   justify-content: space-between;
   padding-right: 1rem;
   gap: 2rem;
@@ -49,7 +49,6 @@
   max-height: 100%;
   object-fit: contain;
 }
-
 
 .hero {
   display: flex;

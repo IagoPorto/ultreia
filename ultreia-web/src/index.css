@@ -20,7 +20,7 @@ body {
   background-color: var(--ultra-light-color);
   color: var(--dark-brown-color);
   margin: 0;
-  padding: 0;;
+  padding: 0;
 }
 
 ::selection {

@@ -2,7 +2,7 @@ import { useState, useRef, useCallback, useEffect } from "react";
 import "./CSS/Header.css";
 
 export default function Carousel() {
-const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const slides = [
@@ -38,23 +38,23 @@ const [activeIndex, setActiveIndex] = useState(0);
   };
   return (
     <div className="hero">
-        {slides.map((slide, i) => (
-          <div
-            key={slide.key}
-            className={`slide ${i === activeIndex ? "active" : ""}`}
-          >
-            <img src={slide.src} alt={slide.alt} className="media" />
-          </div>
-        ))}
-        <div className="carousel-dots">
-          {slides.map((_, i) => (
-            <div
-              key={i}
-              className={`dot ${i === activeIndex ? "active" : ""}`}
-              onClick={() => handleDotClick(i)}
-            />
-          ))}
+      {slides.map((slide, i) => (
+        <div
+          key={slide.key}
+          className={`slide ${i === activeIndex ? "active" : ""}`}
+        >
+          <img src={slide.src} alt={slide.alt} className="media" />
         </div>
+      ))}
+      <div className="carousel-dots">
+        {slides.map((_, i) => (
+          <div
+            key={i}
+            className={`dot ${i === activeIndex ? "active" : ""}`}
+            onClick={() => handleDotClick(i)}
+          />
+        ))}
       </div>
-  )
+    </div>
+  );
 }
