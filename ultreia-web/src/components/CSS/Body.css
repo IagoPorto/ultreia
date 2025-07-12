@@ -30,6 +30,7 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
   background-color: var(--white-color);
+  z-index: 101;
 }
 
 .product-info {
