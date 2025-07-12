@@ -71,14 +71,11 @@ img {
   background-color: var(--dark-brown-color);
   opacity: 0.5;
   cursor: pointer;
-  
 }
 
 .dot.active {
   opacity: 1;
   background-color: var(--ultra-dark-brown-color);
-  
-  
 }
 
 .media {
