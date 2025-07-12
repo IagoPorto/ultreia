@@ -10,6 +10,7 @@
   align-items: center;
   justify-content: space-between;
   position: relative;
+  z-index: 105;
 }
 
 .header-slot {
@@ -45,6 +46,7 @@ img {
   align-items: center;
   justify-content: center;
   background-color: var(--white-color);
+  z-index: 100;
 }
 
 .slide.active {
@@ -59,7 +61,7 @@ img {
   transform: translateX(-50%);
   display: flex;
   gap: 1rem;
-  z-index: 2;
+  z-index: 101;
 }
 
 .dot {
@@ -69,11 +71,14 @@ img {
   background-color: var(--dark-brown-color);
   opacity: 0.5;
   cursor: pointer;
+  
 }
 
 .dot.active {
   opacity: 1;
   background-color: var(--ultra-dark-brown-color);
+  
+  
 }
 
 .media {
@@ -81,4 +86,5 @@ img {
   height: 100%;
   object-fit: contain;
   display: block;
+  z-index: 101;
 }
