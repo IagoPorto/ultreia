@@ -8,6 +8,7 @@
   --brown-color: #776b5d;
   --dark-brown-color: #4d3b2a;
   --ultra-dark-brown-color: #2a1a0d;
+  --golden-color: #cfb14d;
 
   --shadow-color: #555;
   --border-color: #eee;
@@ -15,8 +16,14 @@
 
 body {
   font-family: "Open Sans", sans-serif;
-  background-color: var(--light-color);
+  font-size: 16px;
+  background-color: var(--ultra-light-color);
   color: var(--dark-brown-color);
   margin: 0;
   padding: 0;
+}
+
+::selection {
+  background: var(--dark-brown-color);
+  color: var(--light-color);
 }

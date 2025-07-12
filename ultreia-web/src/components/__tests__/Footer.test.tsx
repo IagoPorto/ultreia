@@ -5,10 +5,8 @@ describe("Footer Component", () => {
   it("renders the footer with correct content", () => {
     render(<Footer />);
 
-    // Check if the top bar is rendered
     expect(screen.getByText("ULTREIA ®")).toBeInTheDocument();
 
-    // Check contact information
     expect(
       screen.getByText("Santiago de Compostela, Spain"),
     ).toBeInTheDocument();
@@ -16,7 +14,6 @@ describe("Footer Component", () => {
     expect(screen.getByText("+34 981 56 39 59")).toBeInTheDocument();
     expect(screen.getByText("@ultreia.joyeria")).toBeInTheDocument();
 
-    // Check designed by section
     expect(screen.getByText("Iago Porto")).toBeInTheDocument();
     expect(screen.getByText("Laura Blanco")).toBeInTheDocument();
   });
