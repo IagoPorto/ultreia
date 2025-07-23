@@ -36,6 +36,10 @@
   justify-content: flex-end;
 }
 
+.header-slot.center {
+  height: 10vh;
+}
+
 .right-content {
   display: flex;
   align-items: center;
