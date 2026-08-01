@@ -1,0 +1,170 @@
+---
+/**
+ * Footer (§6.6) — dark band, gold hairline top, 3 columns (5/4/3),
+ * scallop watermark bottom-right, bottom bar with © year.
+ */
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import Scallop from './Scallop.astro';
+import Link from './Link.astro';
+import LanguageSelector from './LanguageSelector.astro';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+const year = new Intl.DateTimeFormat(locale, { year: 'numeric' }).format(new Date());
+const email = 'hello@ultreia.gal';
+
+const explore = [
+  { label: t.nav.collections, href: localizedPath(locale, '/collections') },
+  { label: t.nav.about, href: localizedPath(locale, '/about-us') },
+  { label: t.nav.contact, href: localizedPath(locale, '/contact') },
+];
+---
+
+<footer class="footer band-dark">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__wordmark" href={localizedPath(locale, '/')}>Ultreia</a>
+      <p class="footer__descriptor">{t.footer.descriptor}</p>
+      <p class="footer__city">{t.footer.city}</p>
+    </div>
+
+    <nav class="footer__col" aria-label={t.footer.explore}>
+      <h2 class="footer__heading">{t.footer.explore}</h2>
+      <ul>
+        {explore.map((item) => (
+          <li>
+            <Link href={item.href}>{item.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__heading">{t.footer.contact}</h2>
+      <ul>
+        <li>
+          <Link href={`mailto:${email}`}>{email}</Link>
+        </li>
+        <li class="footer__hours">{t.footer.hours}</li>
+      </ul>
+      <div class="footer__lang"><LanguageSelector /></div>
+    </div>
+  </div>
+
+  <div class="footer__watermark" aria-hidden="true">
+    <Scallop size={96} watermark />
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-row">
+      <p class="footer__meta">© {year} Ultreia. {t.footer.rights}</p>
+      <p class="footer__meta">{t.footer.credits}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid color-mix(in srgb, var(--color-gold-600) 40%, transparent);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .footer__wordmark {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: var(--type-display-md);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--color-silver-100);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+  }
+
+  .footer__descriptor {
+    margin-top: var(--space-3);
+    font-size: var(--type-body-sm);
+    color: var(--color-silver-300);
+    max-width: 24ch;
+  }
+
+  .footer__city {
+    margin-top: var(--space-2);
+    font-size: var(--type-body-xs);
+    color: var(--color-silver-500);
+  }
+
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-300);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .footer__col :global(.text-link) {
+    color: var(--color-silver-300);
+  }
+
+  .footer__hours {
+    font-size: var(--type-body-sm);
+    color: var(--color-silver-300);
+  }
+
+  .footer__lang {
+    margin-top: var(--space-4);
+  }
+
+  .footer__watermark {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  .footer__bottom {
+    border-top: var(--border-width-hairline) solid var(--color-border-default);
+  }
+
+  .footer__bottom-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    justify-content: space-between;
+    padding-block: var(--space-4);
+  }
+
+  .footer__meta {
+    font-size: var(--type-body-xs);
+    color: var(--color-silver-500);
+  }
+
+  @media (min-width: 640px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer__grid {
+      grid-template-columns: 5fr 4fr 3fr;
+      gap: var(--space-8);
+      padding-block: var(--space-9);
+    }
+  }
+</style>

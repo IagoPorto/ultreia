@@ -1,0 +1,121 @@
+---
+/**
+ * LanguageSelector (§6.5) — compact button + popover with the four locales
+ * in native names; current marked with a gold dot. Closes on selection,
+ * Escape, or outside click. Selection persists to localStorage.
+ * ponytail: only Home exists — each locale link points to that locale's homepage.
+ */
+import { getDictionary, isLocale, locales, localizedPath, type Locale } from '../i18n';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+---
+
+<div class="lang" data-lang-root>
+  <button
+    class="lang__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-haspopup="listbox"
+    data-lang-toggle
+  >
+    <span>{t.languages[locale]}</span>
+    <svg class="lang__chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <path d="M1.5 3.5 L5 7 L8.5 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div class="lang__popover" role="listbox" aria-label={t.common.changeLanguage} data-lang-popover hidden>
+    {locales.map((option) => (
+      <a
+        class={['lang__option', option === locale && 'lang__option--current'].filter(Boolean).join(' ')}
+        href={localizedPath(option, '/')}
+        role="option"
+        aria-selected={option === locale}
+        data-locale={option}
+        lang={option}
+      >
+        {option === locale && <span class="lang__dot" aria-hidden="true"></span>}
+        {t.languages[option]}
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initLanguageSelector } from '../scripts/languageSelector';
+  // Astro includes this script once per page, so wire every instance (header + footer).
+  document.querySelectorAll<HTMLElement>('[data-lang-root]').forEach((root) => initLanguageSelector(root));
+</script>
+
+<style>
+  .lang {
+    position: relative;
+  }
+
+  .lang__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--touch-min);
+    padding-inline: var(--space-2);
+    font-size: var(--type-body-sm);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+  }
+
+  .lang__toggle:hover {
+    background: var(--color-bg-inset);
+    color: var(--color-text-primary);
+  }
+
+  .lang__chevron {
+    transition: transform var(--motion-duration-base) var(--motion-easing-standard);
+  }
+
+  .lang__toggle[aria-expanded='true'] .lang__chevron {
+    transform: rotate(180deg);
+  }
+
+  .lang__popover {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: 70;
+    min-width: 160px;
+    padding: var(--space-2);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .lang__option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-min);
+    padding-inline: var(--space-3);
+    font-size: var(--type-body-sm);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .lang__option:hover {
+    background: var(--color-bg-inset);
+  }
+
+  .lang__option--current {
+    font-weight: 600;
+  }
+
+  .lang__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--color-gold-600);
+    flex-shrink: 0;
+  }
+</style>

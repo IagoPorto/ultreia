@@ -1,0 +1,39 @@
+---
+/**
+ * SectionHead (§6.15) — centered cluster: Waymark + title + lead, max 720px.
+ */
+import Waymark from './Waymark.astro';
+
+interface Props {
+  waymarkNumber: string;
+  waymarkLabel: string;
+  lead?: string;
+}
+
+const { waymarkNumber, waymarkLabel, lead } = Astro.props;
+---
+
+<div class="section-head">
+  <Waymark number={waymarkNumber} label={waymarkLabel} />
+  <h2 class="display-xl section-head__title"><slot /></h2>
+  {lead && <p class="body-lg section-head__lead">{lead}</p>}
+</div>
+
+<style>
+  .section-head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    max-width: var(--layout-prose-max);
+    margin-inline: auto;
+  }
+
+  .section-head__title {
+    color: var(--color-text-primary);
+  }
+
+  .section-head__lead {
+    color: var(--color-text-secondary);
+  }
+</style>

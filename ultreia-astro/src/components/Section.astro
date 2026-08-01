@@ -1,0 +1,47 @@
+---
+/**
+ * Section — horizontal band (§6.15). Variants: light | stone | dark.
+ * Dark bands carry the dark semantic tokens locally (see .band-dark in tokens.css).
+ */
+interface Props {
+  variant?: 'light' | 'stone' | 'dark';
+  id?: string;
+  class?: string;
+}
+
+const { variant = 'light', id, class: className } = Astro.props;
+
+const classes = ['section', `section--${variant}`, variant === 'dark' && 'band-dark', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<section class={classes} id={id}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    padding-block: var(--layout-section-padding-mobile);
+  }
+
+  .section--light {
+    background: var(--color-bg-base);
+  }
+
+  .section--stone {
+    background: var(--color-bg-alt);
+  }
+
+  /* Dark band: always dark in both themes + gold hairline top (§6.15) */
+  .section--dark {
+    background: var(--color-bg-dark);
+    border-top: 1px solid color-mix(in srgb, var(--color-gold-600) 40%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .section {
+      padding-block: var(--layout-section-padding-desktop);
+    }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+/**
+ * Button (§6.2). Renders an <a> when `href` is set, else a <button>.
+ * Variants: primary | gold | secondary | ghost. Sizes: sm (44) | md (48) | lg (56).
+ * Gold is ONLY for dark bands/heroes — never on light backgrounds.
+ */
+interface Props {
+  variant?: 'primary' | 'gold' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  ariaLabel?: string;
+  class?: string;
+}
+
+const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, ariaLabel, class: className } = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, className].filter(Boolean).join(' ');
+
+const common = {
+  class: classes,
+  'aria-label': ariaLabel,
+};
+---
+
+{
+  href ? (
+    <a href={href} {...common}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} disabled={disabled} {...common}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-width: var(--space-8);
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-md);
+    font-size: var(--type-label);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    line-height: 1;
+    white-space: normal; /* §3.3: never nowrap on localized strings */
+    cursor: pointer;
+    transition:
+      background-color var(--motion-duration-fast) var(--motion-easing-standard),
+      transform var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Sizes */
+  .btn--sm {
+    min-height: var(--touch-min);
+  }
+  .btn--md {
+    min-height: 48px;
+  }
+  .btn--lg {
+    min-height: 56px;
+  }
+
+  /* Primary */
+  .btn--primary {
+    background: var(--color-interactive-primary-bg);
+    color: var(--color-interactive-primary-text);
+  }
+  .btn--primary:hover {
+    background: var(--color-interactive-primary-hover);
+    transform: translateY(-1px);
+  }
+  .btn--primary:active {
+    transform: translateY(0);
+  }
+
+  /* Gold — dark bands only */
+  .btn--gold {
+    background: var(--color-interactive-gold-bg);
+    color: var(--color-interactive-gold-text);
+  }
+  .btn--gold:hover {
+    background: var(--color-interactive-gold-hover);
+    transform: translateY(-1px);
+  }
+  .btn--gold:active {
+    background: var(--color-gold-600);
+    transform: translateY(0);
+  }
+
+  /* Secondary */
+  .btn--secondary {
+    background: var(--color-interactive-secondary-bg);
+    color: var(--color-interactive-secondary-text);
+  }
+  .btn--secondary:hover {
+    background: var(--color-interactive-secondary-hover);
+  }
+
+  /* Ghost */
+  .btn--ghost {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: var(--border-width-hairline) solid var(--color-border-strong);
+  }
+  .btn--ghost:hover {
+    background: var(--color-bg-inset);
+    border-color: var(--color-text-primary);
+  }
+  .band-dark .btn--ghost {
+    border-color: var(--color-silver-300);
+    color: var(--color-silver-100);
+  }
+  .band-dark .btn--ghost:hover {
+    background: var(--color-azabache-700);
+  }
+
+  @media (max-width: 639px) {
+    .btn {
+      width: 100%; /* full-width on mobile in 1-col grids */
+    }
+  }
+</style>

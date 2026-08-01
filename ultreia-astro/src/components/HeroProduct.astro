@@ -1,0 +1,124 @@
+---
+/**
+ * HeroProduct (§6.8) — the flagship stage, dark band, copy left / photo right.
+ * Gold hairline offset frame + 12% scallop watermark behind the photo.
+ * Only one per site (Home). Mobile: stacked, CTAs full-width.
+ */
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import Waymark from './Waymark.astro';
+import Button from './Button.astro';
+import Scallop from './Scallop.astro';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+---
+
+<section class="hero-product band-dark">
+  <div class="container hero-product__grid">
+    <div class="hero-product__copy">
+      <Waymark number="01" label={t.home.ring.waymark} />
+      <h2 class="display-2xl hero-product__name">
+        {t.home.ring.name} <em class="hero-product__accent">{t.home.ring.accent}</em>
+      </h2>
+      <p class="body-lg hero-product__lead">{t.home.ring.lead}</p>
+      <div class="hero-product__ctas">
+        <Button variant="gold" size="lg" href={localizedPath(locale, '/products/ultreia-ring')}>
+          {t.home.ring.ctaPrimary}
+        </Button>
+        <Button variant="ghost" size="lg" href={localizedPath(locale, '/collections')}>
+          {t.home.ring.ctaGhost}
+        </Button>
+      </div>
+    </div>
+
+    <div class="hero-product__media">
+      <div class="hero-product__frame" aria-hidden="true"></div>
+      <Scallop size={96} watermark class="hero-product__watermark" />
+      <img class="hero-product__img" src="/media/ring.svg" alt={t.home.ring.photoAlt} width="800" height="800" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-product {
+    background: var(--color-bg-dark);
+    /* §6.8: a single gold hairline closes the stage */
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold-600) 40%, transparent);
+  }
+
+  .hero-product__grid {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .hero-product__copy {
+    display: grid;
+    gap: var(--space-5);
+    align-content: center;
+    max-width: var(--layout-prose-max);
+  }
+
+  .hero-product__name {
+    color: var(--color-silver-100);
+  }
+
+  .hero-product__accent {
+    color: var(--color-gold-300);
+  }
+
+  .hero-product__lead {
+    color: var(--color-silver-300);
+  }
+
+  .hero-product__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero-product__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  /* The only permitted double-frame: gold hairline offset 8px behind the photo */
+  .hero-product__frame {
+    position: absolute;
+    inset: -8px 8px 8px -8px;
+    border: var(--border-width-hairline) solid var(--color-gold-400);
+  }
+
+  .hero-product__watermark {
+    position: absolute;
+    right: calc(-1 * var(--space-4));
+    bottom: calc(-1 * var(--space-4));
+    width: 40%;
+    height: auto;
+  }
+
+  .hero-product__img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-product__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+      padding-block: var(--space-9);
+    }
+
+    .hero-product__media {
+      /* Photo bleeds to the right viewport edge exactly: media is the right grid
+         column of a centered container, so it must extend the half-empty gutter
+         plus the container padding. */
+      margin-inline-end: calc(
+        -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
+      );
+    }
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+/**
+ * Arrow — "Continue the way" directional CTA link (§6.1).
+ * Only ever points onward; chevron shifts 4px right on hover, never rotates.
+ */
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a class="arrow" href={href}>
+  <span class="arrow__label">{label}</span>
+  <svg
+    class="arrow__chevron"
+    width="14"
+    height="14"
+    viewBox="0 0 14 14"
+    fill="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M4 2.5 L 10.5 7 L 4 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</a>
+
+<style>
+  .arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--touch-min);
+    color: var(--color-arrow);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--radius-xs);
+  }
+
+  .arrow__chevron {
+    transition: transform var(--motion-duration-base) var(--motion-easing-standard);
+  }
+
+  .arrow:hover .arrow__chevron,
+  .arrow:focus-visible .arrow__chevron {
+    transform: translateX(var(--motion-arrow-shift));
+  }
+</style>

@@ -1,0 +1,362 @@
+---
+/**
+ * Header (§6.4) — sticky, 3 zones, wordmark, mobile overlay menu.
+ * Active route: gold dot under the nav item (exact pathname match).
+ */
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import LanguageSelector from './LanguageSelector.astro';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+
+const nav = [
+  { label: t.nav.collections, href: localizedPath(locale, '/collections') },
+  { label: t.nav.about, href: localizedPath(locale, '/about-us') },
+];
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const wordmarkHref = localizedPath(locale, '/');
+---
+
+<header class="header">
+  <div class="container header__row">
+    <!-- Left: hamburger (mobile) + nav (desktop) -->
+    <div class="header__zone header__zone--left">
+      <button
+        class="header__burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-overlay"
+        data-menu-toggle
+      >
+        <span class="header__burger-line" aria-hidden="true"></span>
+        <span class="header__burger-line" aria-hidden="true"></span>
+        <span class="header__burger-line" aria-hidden="true"></span>
+        <span class="sr-only">{t.common.openMenu}</span>
+      </button>
+      <nav class="header__nav" aria-label={t.nav.main}>
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a
+                class={['header__nav-link', pathname === item.href && 'is-active'].filter(Boolean).join(' ')}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Center: wordmark -->
+    <div class="header__zone header__zone--center">
+      <a class="wordmark" href={wordmarkHref}>Ultreia</a>
+    </div>
+
+    <!-- Right: contact + language -->
+    <div class="header__zone header__zone--right">
+      <a class="header__contact" href={localizedPath(locale, '/contact')}>{t.nav.contact}</a>
+      <LanguageSelector />
+    </div>
+  </div>
+</header>
+
+<!-- Mobile overlay menu -->
+<div class="menu-overlay band-dark" id="menu-overlay" data-menu-overlay hidden>
+  <div class="menu-overlay__top">
+    <a class="wordmark" href={wordmarkHref}>Ultreia</a>
+    <button class="menu-overlay__close" type="button" aria-label={t.common.closeMenu} data-menu-close>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M4 4 L16 16 M16 4 L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+  <nav class="menu-overlay__nav" aria-label={t.nav.main}>
+    <ul>
+      {nav.map((item, index) => (
+        <li
+          style={`--stagger-index: ${index}`}
+          class={['menu-overlay__item', index < 4 && 'menu-overlay__item--stagger'].filter(Boolean).join(' ')}
+        >
+          <a class="menu-overlay__link" href={item.href}>
+            <span class="menu-overlay__number" aria-hidden="true">0{index + 1}</span>
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li style="--stagger-index: 2" class="menu-overlay__item menu-overlay__item--stagger">
+        <a class="menu-overlay__link" href={localizedPath(locale, '/contact')}>
+          <span class="menu-overlay__number" aria-hidden="true">03</span>
+          {t.nav.contact}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  import { initHeaderMenu } from '../scripts/headerMenu';
+  initHeaderMenu();
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--layout-header-height-mobile);
+    background: color-mix(in srgb, var(--color-bg-base) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+  }
+
+  .header__row {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .header__zone {
+    display: flex;
+    align-items: center;
+  }
+
+  .header__zone--left {
+    justify-self: start;
+  }
+
+  .header__zone--center {
+    justify-self: center;
+  }
+
+  .header__zone--right {
+    justify-self: end;
+    gap: var(--space-2);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--type-display-md);
+    font-weight: 600;
+    font-style: italic;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    line-height: 1;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Desktop nav */
+  .header__nav {
+    display: none;
+  }
+
+  .header__nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+  }
+
+  .header__nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    font-size: var(--type-body-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+  }
+
+  .header__nav-link:hover {
+    color: var(--color-text-primary);
+  }
+
+  .header__nav-link.is-active {
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .header__nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--color-gold-600);
+    transform: translateX(-50%);
+  }
+
+  .header__contact {
+    display: none;
+    min-height: var(--touch-min);
+    align-items: center;
+    font-size: var(--type-body-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+  }
+
+  .header__contact:hover {
+    color: var(--color-text-primary);
+  }
+
+  /* Hamburger (mobile only) */
+  .header__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    border-radius: var(--radius-xs);
+  }
+
+  .header__burger-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-text-primary);
+    transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .header__burger[aria-expanded='true'] .header__burger-line {
+    background: var(--color-gold-400);
+  }
+
+  /* Desktop layout */
+  @media (min-width: 1024px) {
+    .header {
+      height: var(--layout-header-height-desktop);
+    }
+
+    .header__nav {
+      display: block;
+    }
+
+    .header__contact {
+      display: inline-flex;
+    }
+
+    .header__burger {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Mobile overlay menu (§6.4): bg.dark, display.lg links, stagger 60ms */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    background: var(--color-bg-dark);
+    animation: menu-fade var(--motion-duration-slow) var(--motion-easing-standard) both;
+  }
+
+  .menu-overlay[hidden] {
+    display: none;
+  }
+
+  .menu-overlay__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--layout-header-height-mobile);
+  }
+
+  .menu-overlay__top .wordmark {
+    color: var(--color-silver-100);
+  }
+
+  .menu-overlay__close {
+    display: grid;
+    place-items: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    color: var(--color-silver-100);
+    border-radius: var(--radius-xs);
+  }
+
+  .menu-overlay__nav ul {
+    list-style: none;
+    margin: var(--space-9) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .menu-overlay__item--stagger {
+    opacity: 0;
+    animation: menu-item-in var(--motion-duration-slow) var(--motion-easing-standard) forwards;
+    animation-delay: calc(60ms * var(--stagger-index, 0));
+  }
+
+  .menu-overlay__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--type-display-lg);
+    color: var(--color-silver-100);
+    text-decoration: none;
+    min-height: var(--touch-min);
+    border-radius: var(--radius-xs);
+  }
+
+  .menu-overlay__number {
+    font-family: var(--font-body);
+    font-size: var(--type-body-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-gold-300);
+  }
+
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes menu-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-reveal-distance));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .menu-overlay {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-overlay__item--stagger {
+      animation: menu-fade var(--motion-duration-fast) var(--motion-easing-standard) forwards;
+    }
+  }
+</style>

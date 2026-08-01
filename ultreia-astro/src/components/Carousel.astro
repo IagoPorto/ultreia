@@ -1,0 +1,241 @@
+---
+/**
+ * Carousel (§6.9) — CSS scroll-snap hero strip. Slides: 16:7 desktop, 4:5 mobile.
+ * Scrim + tagline/CTA overlay (slot). aria-live region, no autoplay.
+ */
+import { getDictionary, isLocale, type Locale } from '../i18n';
+import Button from './Button.astro';
+import Waymark from './Waymark.astro';
+
+interface Slide {
+  image: string;
+  alt: string;
+}
+
+interface Props {
+  slides: Slide[];
+  tagline: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { slides, tagline, ctaLabel, ctaHref } = Astro.props;
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+---
+
+<section class="carousel" aria-roledescription="carousel" aria-label={t.home.hero.waymark} aria-live="polite" data-carousel>
+  <div class="carousel__track" data-carousel-track>
+    {slides.map((slide) => (
+      <figure class="carousel__slide" data-carousel-slide>
+        <img class="carousel__img" src={slide.image} alt={slide.alt} width="1600" height="700" fetchpriority={slide === slides[0] ? 'high' : undefined} />
+      </figure>
+    ))}
+  </div>
+
+  <div class="carousel__scrim" aria-hidden="true"></div>
+
+  <div class="container carousel__overlay">
+    <Waymark number="00" label={t.home.hero.waymark} />
+    <div class="carousel__copy">
+      <h1 class="display-3xl carousel__tagline">
+        Ultreia — <em class="carousel__em">{tagline}</em>
+      </h1>
+      <div class="carousel__cta">
+        <Button variant="gold" size="lg" href={ctaHref}>{ctaLabel}</Button>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label={t.home.hero.prev} data-carousel-prev>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M12 4 L6 10 L12 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+  <button class="carousel__arrow carousel__arrow--next" type="button" aria-label={t.home.hero.next} data-carousel-next>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d="M8 4 L14 10 L8 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div class="carousel__dots">
+    {slides.map((slide, index) => (
+      <button
+        class="carousel__dot"
+        type="button"
+        aria-label={slide.alt}
+        data-carousel-dot
+        aria-current={index === 0 ? 'true' : 'false'}
+      ></button>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initCarousel } from '../scripts/carousel';
+  const root = document.querySelector('[data-carousel]');
+  if (root instanceof HTMLElement) initCarousel(root);
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg-dark);
+    aspect-ratio: 4 / 5;
+  }
+
+  .carousel__track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel__slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    margin: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .carousel__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(23, 18, 14, 0.72), rgba(23, 18, 14, 0.12) 55%);
+  }
+
+  .carousel__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: var(--space-6) var(--space-8);
+    pointer-events: none;
+  }
+
+  .carousel__overlay > * {
+    pointer-events: auto;
+  }
+
+  .carousel__overlay :global(.waymark) {
+    color: var(--color-gold-300);
+  }
+
+  .carousel__overlay :global(.waymark) :global(.scallop) {
+    color: var(--color-gold-400);
+  }
+
+  .carousel__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .carousel__tagline {
+    color: var(--color-silver-100);
+    max-width: 16ch;
+    text-shadow: 0 2px 24px rgba(23, 18, 14, 0.45);
+  }
+
+  .carousel__em {
+    font-style: italic;
+    color: var(--color-gold-300);
+  }
+
+  .carousel__cta {
+    display: flex;
+  }
+
+  .carousel__arrow {
+    display: none;
+  }
+
+  .carousel__dots {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+
+  /* §9: 44×44 hit area; the visible pill is a centered ::after (8px, 24px gold when active) */
+  .carousel__dot {
+    width: var(--touch-min);
+    height: var(--touch-min);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .carousel__dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-silver-400);
+    transition:
+      width var(--motion-duration-base) var(--motion-easing-standard),
+      background-color var(--motion-duration-base) var(--motion-easing-standard);
+  }
+
+  .carousel__dot[aria-current='true']::after {
+    width: 24px;
+    background: var(--color-gold-400);
+  }
+
+  @media (min-width: 640px) {
+    .carousel {
+      aspect-ratio: 16 / 7;
+    }
+
+    .carousel__arrow {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--touch-min);
+      height: var(--touch-min);
+      border-radius: var(--radius-full);
+      background: rgba(23, 18, 14, 0.35);
+      color: var(--color-silver-100);
+      border: var(--border-width-hairline) solid var(--color-silver-500);
+      backdrop-filter: blur(4px);
+    }
+
+    .carousel__arrow:hover {
+      background: rgba(23, 18, 14, 0.6);
+    }
+
+    .carousel__arrow--prev {
+      left: var(--space-4);
+    }
+
+    .carousel__arrow--next {
+      right: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel__track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

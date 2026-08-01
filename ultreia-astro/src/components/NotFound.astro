@@ -1,0 +1,58 @@
+---
+/**
+ * NotFound (§12.1) — the pilgrim off the Way. Calm, minimal stage: 96px
+ * Scallop in a bg.inset frame (§6.13), title, short lead, ghost button home.
+ * Deliberately not a numbered etapa — being lost is off the path.
+ */
+import Layout from '../layouts/Layout.astro';
+import Section from './Section.astro';
+import Scallop from './Scallop.astro';
+import Button from './Button.astro';
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+---
+
+<Layout title={t.notFound.docTitle} description={t.notFound.metaDescription} robots="noindex">
+  <Section variant="light">
+    <div class="container notfound">
+      <div class="notfound__frame">
+        <Scallop size={96} />
+      </div>
+      <h1 class="display-2xl notfound__title">{t.notFound.title}</h1>
+      <p class="body-lg notfound__lead">{t.notFound.lead}</p>
+      <Button variant="ghost" href={localizedPath(locale, '/')}>
+        {t.notFound.cta}
+      </Button>
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    max-width: var(--layout-prose-max);
+  }
+
+  .notfound__frame {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: var(--color-bg-inset);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-xs);
+    color: var(--color-scallop); /* gold.600 light / gold.400 dark (§6.1) */
+  }
+
+  .notfound__title {
+    color: var(--color-text-primary);
+  }
+
+  .notfound__lead {
+    color: var(--color-text-secondary);
+  }
+</style>
