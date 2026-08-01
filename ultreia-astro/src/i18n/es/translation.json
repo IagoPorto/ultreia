@@ -1,0 +1,116 @@
+{
+  "waymark": {
+    "prefix": "Etapa"
+  },
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "changeLanguage": "Cambiar idioma",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "viewPiece": "Ver pieza",
+    "badges": {
+      "new": "Nuevo",
+      "bestseller": "Más vendido",
+      "limited": "Edición limitada"
+    },
+    "materials": {
+      "silver": "Plata",
+      "leather": "Cuero",
+      "azabache": "Azabache",
+      "gold": "Oro",
+      "steel": "Acero"
+    },
+    "docTitle": {
+      "home": "Joyería Inspirada en el Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "home": "Taller familiar de joyería en Santiago de Compostela. Anillos, pulseras y colgantes hechos a mano inspirados en el Camino de Santiago — en plata, cuero y azabache."
+    },
+    "ogImageAlt": "Ultreia — joyería del Camino de Santiago"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "collections": "Colección",
+    "about": "Nosotros",
+    "contact": "Contacto"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "gl": "Galego",
+    "fr": "Français"
+  },
+  "footer": {
+    "descriptor": "Joyería inspirada en el Camino de Santiago",
+    "city": "Santiago de Compostela · Galicia · España",
+    "explore": "Explora",
+    "contact": "Contacto",
+    "hours": "Lun–Sáb · 10:00–14:00 y 17:00–20:30",
+    "rights": "Todos los derechos reservados",
+    "credits": "Diseñado y elaborado en Santiago de Compostela"
+  },
+  "home": {
+    "metaDescription": "Joyería artesanal en plata y azabache inspirada en el Camino de Santiago — el anillo Ultreia. Taller familiar en Santiago de Compostela, Galicia.",
+    "hero": {
+      "waymark": "El comienzo del camino",
+      "tagline": "el anillo de tu camino",
+      "cta": "Descubrir el anillo",
+      "prev": "Diapositiva anterior",
+      "next": "Diapositiva siguiente",
+      "slides": [
+        "El Camino de Santiago serpenteando por las colinas al amanecer",
+        "Las manos de un platero dando forma a un anillo en el taller",
+        "Una concha de peregrino desgastada sobre piedra de río"
+      ]
+    },
+    "ring": {
+      "waymark": "La pieza insignia",
+      "name": "El anillo Ultreia",
+      "accent": "siempre adelante",
+      "lead": "Forjado a mano en nuestro taller de Santiago, el anillo Ultreia lleva el grito del peregrino en cada curva — una pieza hecha para llevarse en el viaje de una vida.",
+      "ctaPrimary": "Descubrir el anillo",
+      "ctaGhost": "Explorar colecciones",
+      "photoAlt": "El anillo Ultreia sobre roble envejecido"
+    },
+    "collections": {
+      "waymark": "Las piezas",
+      "title": "Piezas para el camino",
+      "lead": "Anillos, pulseras y colgantes en plata, cuero y azabache — cada uno hecho para caminar contigo.",
+      "cta": "Ver todas las colecciones"
+    },
+    "story": {
+      "waymark": "El camino",
+      "title": "El Camino hecho joya",
+      "lead": "Para nosotros, el Camino de Santiago no es un motivo para decorar. Es la razón por la que creamos — plata para el camino, cuero para las correas gastadas, azabache para la protección. Cada pieza guarda esa memoria.",
+      "link": "Leer nuestra historia",
+      "photoAlt": "Una concha de peregrino desgastada en un muro de piedra"
+    },
+    "join": {
+      "waymark": "La invitación",
+      "title": "Únete al camino",
+      "lead": "Encargos, preguntas o simplemente una palabra desde el camino — el taller está siempre abierto.",
+      "cta": "Escribir al taller",
+      "arrow": "Continuar el camino"
+    }
+  },
+  "product": {
+    "request": "Solicitar esta pieza",
+    "handmade": "Hecho a mano por encargo · enviamos desde Santiago",
+    "ultreiaRing": {
+      "name": "Anillo Ultreia"
+    },
+    "caminoBracelet": {
+      "name": "Pulsera Camino"
+    },
+    "azabachePendant": {
+      "name": "Colgante de azabache"
+    }
+  },
+  "notFound": {
+    "docTitle": "Ultreia — Te has desviado del Camino",
+    "metaDescription": "Esta página se ha desviado del Camino. Vuelve al camino con Ultreia — taller familiar de joyería en Santiago de Compostela, Galicia.",
+    "title": "Te has desviado del Camino",
+    "lead": "La flecha señaló otro rumbo — déjanos acompañarte de vuelta al Camino.",
+    "cta": "Volver al Camino"
+  }
+}
