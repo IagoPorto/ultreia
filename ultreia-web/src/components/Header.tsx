@@ -10,7 +10,10 @@ export default function Header() {
       <div className="header-slot left" />
 
       <Link to="/" className="header-slot center">
-        <img src="/ultreia-logo.png" alt="Ultreia Logo" />
+        <img
+          src={`${import.meta.env.BASE_URL}ultreia-logo.png`}
+          alt="Ultreia Logo"
+        />
       </Link>
 
       <div className="header-slot right">

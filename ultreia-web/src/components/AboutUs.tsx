@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import "./CSS/AboutUs.css";
 import artesania3 from "@assets/img/artesania3.webp";
