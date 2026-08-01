@@ -1,0 +1,173 @@
+---
+/**
+ * Home (§7.1) — the pilgrim's doorstep. Etapas 00–04, each waymarked.
+ */
+import Layout from '../layouts/Layout.astro';
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Carousel from './Carousel.astro';
+import HeroProduct from './HeroProduct.astro';
+import ProductCard from './ProductCard.astro';
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import Link from './Link.astro';
+import Waymark from './Waymark.astro';
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { featuredProducts } from '../data/products';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+
+const slides = t.home.hero.slides.map((alt) => ({ image: '/media/way.svg', alt }));
+---
+
+<Layout description={t.home.metaDescription}>
+  <!-- Etapa 00 · Carousel (full-bleed 16:7) -->
+  <Carousel
+    slides={slides}
+    tagline={t.home.hero.tagline}
+    ctaLabel={t.home.hero.cta}
+    ctaHref={localizedPath(locale, '/products/ultreia-ring')}
+  />
+
+  <!-- Etapa 01 · HeroProduct — the flagship stage -->
+  <HeroProduct />
+
+  <!-- Etapa 02 · Collections preview -->
+  <Section variant="light">
+    <div class="container" data-reveal>
+      <SectionHead waymarkNumber="02" waymarkLabel={t.home.collections.waymark} lead={t.home.collections.lead}>
+        {t.home.collections.title}
+      </SectionHead>
+      <div class="home-collections__grid">
+        {featuredProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="home-collections__cta">
+        <Button variant="ghost" href={localizedPath(locale, '/collections')}>
+          {t.home.collections.cta}
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 03 · The Way — story band (stone) -->
+  <Section variant="stone">
+    <div class="container home-story__grid" data-reveal>
+      <div class="home-story__media">
+        <img class="home-story__img" src="/media/way.svg" alt={t.home.story.photoAlt} width="1200" height="800" loading="lazy" />
+      </div>
+      <div class="home-story__copy">
+        <Waymark number="03" label={t.home.story.waymark} />
+        <h2 class="display-xl home-story__title">{t.home.story.title}</h2>
+        <p class="body-lg home-story__lead">{t.home.story.lead}</p>
+        <Link href={localizedPath(locale, '/about-us')}>{t.home.story.link}</Link>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 04 · Join the way (dark) -->
+  <Section variant="dark">
+    <div class="container home-join" data-reveal>
+      <Waymark number="04" label={t.home.join.waymark} />
+      <h2 class="display-xl home-join__title">{t.home.join.title}</h2>
+      <p class="body-lg home-join__lead">{t.home.join.lead}</p>
+      <div class="home-join__cta">
+        <Button variant="gold" size="lg" href={localizedPath(locale, '/contact')}>
+          {t.home.join.cta}
+        </Button>
+      </div>
+      <Arrow href={localizedPath(locale, '/contact')} label={t.home.join.arrow} />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .home-collections__grid {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  .home-collections__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+  }
+
+  /* Etapa 03 · story split (5 + 7 with photo bleed) */
+  .home-story__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .home-story__media {
+    order: 1;
+  }
+
+  .home-story__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .home-story__copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--layout-prose-max);
+  }
+
+  .home-story__title {
+    color: var(--color-text-primary);
+  }
+
+  .home-story__lead {
+    color: var(--color-text-secondary);
+  }
+
+  /* Etapa 04 · join the way (dark) */
+  .home-join {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .home-join__title {
+    color: var(--color-text-primary);
+  }
+
+  .home-join__lead {
+    color: var(--color-text-secondary);
+    max-width: var(--layout-prose-max);
+  }
+
+  .home-join__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .home-collections__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-collections__grid {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: var(--space-8);
+    }
+
+    .home-story__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+    }
+
+    .home-story__media {
+      order: 0;
+    }
+  }
+</style>

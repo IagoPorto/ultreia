@@ -1,0 +1,50 @@
+---
+/**
+ * Scallop — the shell glyph (§6.1). Continuous 1.5px stroke, never filled.
+ * Sizes: 16 / 24 / 48 / 96. Never rotate, never animate.
+ */
+interface Props {
+  size?: 16 | 24 | 48 | 96;
+  class?: string;
+  /** Watermark mode (12% white on dark bands) */
+  watermark?: boolean;
+}
+
+const { size = 24, class: className, watermark = false } = Astro.props;
+---
+
+<svg
+  class={['scallop', watermark && 'scallop--watermark', className].filter(Boolean).join(' ')}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  style="stroke-width: 1.5"
+  data-scallop
+>
+  <path
+    d="M24 44 C 19 32 8 30 8 22 C 8 12 15 8 24 8 C 33 8 40 12 40 22 C 40 30 29 32 24 44 Z"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M24 44 L 24 13 M24 44 L 15.5 14 M24 44 L 32.5 14 M24 44 L 10 23.5 M24 44 L 38 23.5"
+    stroke="currentColor"
+    stroke-linecap="round"
+  />
+</svg>
+
+<style>
+  .scallop {
+    color: var(--color-scallop);
+    flex-shrink: 0;
+  }
+
+  .scallop--watermark {
+    color: #ffffff;
+    opacity: 0.12;
+  }
+</style>

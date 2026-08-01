@@ -1,0 +1,136 @@
+---
+/**
+ * ProductCard (§6.7) — grid card, whole card links to /products/:slug.
+ * Hover: lift -2px + shadow.md, image scales 1.03, "View piece" fades up.
+ */
+import { getDictionary, isLocale, localizedPath, type Locale, type Dictionary } from '../i18n';
+import { formatPrice, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t: Dictionary = getDictionary(locale);
+
+const name = t.product[product.nameKey].name;
+const materials = product.materials
+  .map((material) => t.common.materials[material])
+  .join(' · ');
+---
+
+<a class="card" href={localizedPath(locale, `/products/${product.slug}`)}>
+  <div class="card__media">
+    {product.badge && <span class="card__badge">{t.common.badges[product.badge]}</span>}
+    <img class="card__img" src={product.image} alt={name} width="800" height="1000" loading="lazy" />
+    <span class="card__view" aria-hidden="true">{t.common.viewPiece}</span>
+  </div>
+  <div class="card__body">
+    <h3 class="display-sm card__name">{name}</h3>
+    <p class="body-xs card__materials">{materials}</p>
+    <p class="label card__price">{formatPrice(locale, product.price)}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-text-primary);
+    border-radius: var(--radius-md);
+    transition:
+      transform var(--motion-duration-base) var(--motion-easing-standard),
+      box-shadow var(--motion-duration-base) var(--motion-easing-standard);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card:active {
+    transform: translateY(0);
+  }
+
+  /* Photography is never rounded (§5.1): radius on the frame, not the image */
+  .card__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    aspect-ratio: 4 / 5;
+    background: var(--color-bg-inset);
+  }
+
+  .card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--motion-duration-image) var(--motion-easing-standard);
+  }
+
+  .card:hover .card__img {
+    transform: scale(1.03);
+  }
+
+  .card__badge {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 1;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-strong);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .card__view {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-2) var(--space-3);
+    background: linear-gradient(to top, rgba(23, 18, 14, 0.85), rgba(23, 18, 14, 0));
+    color: var(--color-silver-100);
+    font-size: var(--type-body-sm);
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+  }
+
+  .card:hover .card__view,
+  .card:focus-visible .card__view {
+    opacity: 1;
+  }
+
+  .card__body {
+    display: grid;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+  }
+
+  .card__name {
+    color: var(--color-text-primary);
+  }
+
+  .card__materials {
+    color: var(--color-text-secondary);
+  }
+
+  .card__price {
+    color: var(--color-text-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card__img {
+      transform: none; /* §8.4: no image zoom, hover still lifts */
+    }
+  }
+</style>

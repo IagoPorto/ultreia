@@ -1,0 +1,299 @@
+/*
+ * Ultreia design tokens — DESIGN_SYSTEM.md §2–§5, §8.
+ * Naming: `namespace.name` → `--namespace-name` (dots to dashes).
+ * Breakpoints are CSS comments only (custom properties cannot be used in media queries).
+ */
+
+:root {
+  /* ---------- 2.1 Material scales (raw) ---------- */
+  --color-silver-100: #f5f4f2;
+  --color-silver-200: #e6e4e0;
+  --color-silver-300: #d2cfca;
+  --color-silver-400: #b4b0a9;
+  --color-silver-500: #938e86;
+  --color-silver-600: #746f68;
+  --color-silver-700: #57534d;
+  --color-silver-800: #3d3a35;
+  --color-silver-900: #26231f;
+
+  --color-azabache-900: #17120e;
+  --color-azabache-800: #211b15;
+  --color-azabache-700: #2e261f;
+  --color-azabache-500: #4c4136;
+
+  --color-leather-100: #efe6da;
+  --color-leather-200: #decdb8;
+  --color-leather-300: #c8af92;
+  --color-leather-400: #ac8d6c;
+  --color-leather-500: #8f7152;
+  --color-leather-600: #71593e;
+  --color-leather-700: #56432e;
+  --color-leather-800: #3f3021;
+  --color-leather-900: #2c2015;
+
+  --color-gold-200: #f0dfb4;
+  --color-gold-300: #e6cc8c;
+  --color-gold-400: #d8b568;
+  --color-gold-500: #c69c45;
+  --color-gold-600: #a67e32;
+  --color-gold-700: #856226;
+
+  --color-camino-300: #f9e29b;
+  --color-camino-400: #f4cc5f;
+  --color-camino-500: #edb52b;
+  --color-camino-600: #c89217;
+  --color-camino-700: #9c700f;
+
+  /* ---------- 4.1 Spacing (base 4) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ---------- 4.2/4.3 Layout (breakpoints are documented, not var-driven) ---------- */
+  /* bp.mobile: < 640px · bp.tablet: 640–1023px · bp.desktop: >= 1024px */
+  --layout-container-max: 1200px;
+  --layout-prose-max: 720px;
+  --layout-section-padding-mobile: var(--space-7);
+  --layout-section-padding-desktop: var(--space-9);
+  --layout-header-height-mobile: 64px;
+  --layout-header-height-desktop: 72px;
+  --container-padding-mobile: var(--space-4);
+  --container-padding-tablet: var(--space-5);
+  --container-padding-desktop: var(--space-6);
+
+  /* ---------- 5.1 Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ---------- 5.2 Borders ---------- */
+  --border-width-hairline: 1px;
+  --border-width-focus: 2px;
+
+  /* ---------- 5.3 Shadows ---------- */
+  --shadow-xs: 0 1px 2px rgba(26, 21, 18, 0.06);
+  --shadow-md:
+    0 4px 16px rgba(26, 21, 18, 0.1),
+    0 1px 3px rgba(26, 21, 18, 0.06);
+  --shadow-lg: 0 12px 32px rgba(26, 21, 18, 0.16);
+  --shadow-focus-light: 0 0 0 2px #faf6f0, 0 0 0 4px var(--color-gold-600);
+  --shadow-focus-dark: 0 0 0 2px var(--color-azabache-900), 0 0 0 4px var(--color-gold-300);
+
+  /* ---------- 3.2 Type scale ---------- */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --type-display-3xl: clamp(2.75rem, 6vw, 4rem);
+  --type-display-2xl: clamp(2.25rem, 4.5vw, 3rem);
+  --type-display-xl: clamp(2rem, 3.6vw, 2.5rem);
+  --type-display-lg: clamp(1.75rem, 3vw, 2.125rem);
+  --type-display-md: 1.625rem;
+  --type-display-sm: 1.375rem;
+  --type-body-lg: 1.25rem;
+  --type-body-md: 1.0625rem;
+  --type-body-sm: 0.9375rem;
+  --type-body-xs: 0.8125rem;
+  --type-eyebrow: 0.75rem;
+  --type-label: 0.875rem;
+
+  /* ---------- 8.2 Motion ---------- */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 250ms;
+  --motion-duration-slow: 400ms;
+  --motion-duration-image: 600ms;
+  --motion-easing-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-reveal-distance: 12px;
+  --motion-reveal-stagger: 60ms;
+  --motion-arrow-shift: 4px;
+
+  /* ---------- 9. Touch ---------- */
+  --touch-min: 44px;
+}
+
+/* ---------- 2.2 Semantic tokens — Light theme (default) ---------- */
+:root,
+.theme-light {
+  color-scheme: light;
+
+  --color-bg-base: #faf6f0;
+  --color-bg-alt: #f1eae0;
+  --color-bg-surface: #ffffff;
+  --color-bg-inset: var(--color-silver-100);
+  --color-bg-dark: var(--color-azabache-900);
+
+  --color-text-primary: var(--color-azabache-900);
+  --color-text-secondary: var(--color-leather-700);
+  --color-text-muted: var(--color-silver-600);
+  --color-text-muted-strong: var(--color-silver-700);
+  --color-text-gold: var(--color-gold-700);
+
+  --color-border-default: var(--color-silver-200);
+  --color-border-strong: var(--color-silver-300);
+
+  --color-interactive-primary-bg: var(--color-azabache-900);
+  --color-interactive-primary-hover: var(--color-azabache-700);
+  --color-interactive-primary-text: #ffffff;
+
+  --color-interactive-secondary-bg: var(--color-leather-700);
+  --color-interactive-secondary-hover: var(--color-leather-800);
+  --color-interactive-secondary-text: #ffffff;
+
+  --color-interactive-gold-bg: var(--color-gold-500);
+  --color-interactive-gold-hover: var(--color-gold-400);
+  --color-interactive-gold-text: var(--color-azabache-900);
+
+  --color-focus-ring: var(--color-gold-600);
+
+  --color-semantic-error: #a03b2b;
+  --color-semantic-success: #4a5d3a;
+
+  --color-scallop: var(--color-gold-600);
+  --color-waymark: var(--color-gold-700);
+  --color-arrow: var(--color-camino-700);
+
+  --shadow-focus: var(--shadow-focus-light);
+}
+
+/* ---------- 2.3 Semantic tokens — Dark theme (auto via prefers-color-scheme) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) {
+    color-scheme: dark;
+
+    --color-bg-base: var(--color-azabache-900);
+    --color-bg-alt: var(--color-azabache-800);
+    --color-bg-surface: var(--color-azabache-700);
+    --color-bg-inset: #100c09;
+    --color-bg-dark: var(--color-azabache-900);
+
+    --color-text-primary: var(--color-silver-100);
+    --color-text-secondary: var(--color-silver-300);
+    --color-text-muted: var(--color-silver-500);
+    --color-text-muted-strong: var(--color-silver-300);
+    --color-text-gold: var(--color-gold-300);
+
+    --color-border-default: var(--color-azabache-700);
+    --color-border-strong: var(--color-azabache-500);
+
+    --color-interactive-primary-bg: var(--color-gold-500);
+    --color-interactive-primary-hover: var(--color-gold-400);
+    --color-interactive-primary-text: var(--color-azabache-900);
+
+    --color-interactive-secondary-bg: var(--color-silver-100);
+    --color-interactive-secondary-hover: var(--color-silver-300);
+    --color-interactive-secondary-text: var(--color-azabache-900);
+
+    --color-interactive-gold-bg: var(--color-gold-500);
+    --color-interactive-gold-hover: var(--color-gold-400);
+    --color-interactive-gold-text: var(--color-azabache-900);
+
+    --color-focus-ring: var(--color-gold-300);
+
+    --color-semantic-error: #d9735a;
+    --color-semantic-success: #9cb38a;
+
+    --color-scallop: var(--color-gold-400);
+    --color-waymark: var(--color-gold-300);
+    --color-arrow: var(--color-camino-500);
+
+    --shadow-focus: var(--shadow-focus-dark);
+  }
+}
+
+.theme-dark {
+  color-scheme: dark;
+
+  --color-bg-base: var(--color-azabache-900);
+  --color-bg-alt: var(--color-azabache-800);
+  --color-bg-surface: var(--color-azabache-700);
+  --color-bg-inset: #100c09;
+  --color-bg-dark: var(--color-azabache-900);
+
+  --color-text-primary: var(--color-silver-100);
+  --color-text-secondary: var(--color-silver-300);
+  --color-text-muted: var(--color-silver-500);
+  --color-text-muted-strong: var(--color-silver-300);
+  --color-text-gold: var(--color-gold-300);
+
+  --color-border-default: var(--color-azabache-700);
+  --color-border-strong: var(--color-azabache-500);
+
+  --color-interactive-primary-bg: var(--color-gold-500);
+  --color-interactive-primary-hover: var(--color-gold-400);
+  --color-interactive-primary-text: var(--color-azabache-900);
+
+  --color-interactive-secondary-bg: var(--color-silver-100);
+  --color-interactive-secondary-hover: var(--color-silver-300);
+  --color-interactive-secondary-text: var(--color-azabache-900);
+
+  --color-interactive-gold-bg: var(--color-gold-500);
+  --color-interactive-gold-hover: var(--color-gold-400);
+  --color-interactive-gold-text: var(--color-azabache-900);
+
+  --color-focus-ring: var(--color-gold-300);
+
+  --color-semantic-error: #d9735a;
+  --color-semantic-success: #9cb38a;
+
+  --color-scallop: var(--color-gold-400);
+  --color-waymark: var(--color-gold-300);
+  --color-arrow: var(--color-camino-500);
+
+  --shadow-focus: var(--shadow-focus-dark);
+}
+
+/*
+ * Dark bands (§2.3: always dark in both themes) — applied to any element with
+ * this class; the band scope carries the dark semantic tokens locally.
+ */
+.band-dark {
+  color-scheme: dark;
+
+  --color-bg-base: var(--color-azabache-900);
+  --color-bg-alt: var(--color-azabache-800);
+  --color-bg-surface: var(--color-azabache-700);
+  --color-bg-inset: #100c09;
+  --color-bg-dark: var(--color-azabache-900);
+
+  --color-text-primary: var(--color-silver-100);
+  --color-text-secondary: var(--color-silver-300);
+  --color-text-muted: var(--color-silver-500);
+  --color-text-muted-strong: var(--color-silver-300);
+  --color-text-gold: var(--color-gold-300);
+
+  --color-border-default: var(--color-azabache-700);
+  --color-border-strong: var(--color-azabache-500);
+
+  --color-interactive-primary-bg: var(--color-gold-500);
+  --color-interactive-primary-hover: var(--color-gold-400);
+  --color-interactive-primary-text: var(--color-azabache-900);
+
+  --color-interactive-secondary-bg: var(--color-silver-100);
+  --color-interactive-secondary-hover: var(--color-silver-300);
+  --color-interactive-secondary-text: var(--color-azabache-900);
+
+  --color-interactive-gold-bg: var(--color-gold-500);
+  --color-interactive-gold-hover: var(--color-gold-400);
+  --color-interactive-gold-text: var(--color-azabache-900);
+
+  --color-focus-ring: var(--color-gold-300);
+
+  --color-semantic-error: #d9735a;
+  --color-semantic-success: #9cb38a;
+
+  --color-scallop: var(--color-gold-400);
+  --color-waymark: var(--color-gold-300);
+  --color-arrow: var(--color-camino-500);
+
+  --shadow-focus: var(--shadow-focus-dark);
+}

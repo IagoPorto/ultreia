@@ -1,0 +1,166 @@
+---
+/**
+ * Shared template (§7): SkipLink → Header → main → Footer.
+ * Sets <html lang>, document title/meta, the full SEO head (canonical,
+ * hreflang, Open Graph, Twitter, robots, JSON-LD), fonts, and global scripts.
+ * All URLs derive from SITE_URL in ../config — never hardcode the domain.
+ */
+import '../styles/fraunces.css';
+import '@fontsource/public-sans/latin-ext-400.css';
+import '@fontsource/public-sans/latin-ext-500.css';
+import '@fontsource/public-sans/latin-ext-600.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import { getDictionary, isLocale, localizedPath, locales, type Locale } from '../i18n';
+import { SITE_URL } from '../config';
+import { getProduct } from '../data/products';
+import SkipLink from '../components/SkipLink.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  /** Per-page meta description; falls back to the brand description. */
+  description?: string;
+  /** Robots meta; 404 passes "noindex". Indexable pages get the default. */
+  robots?: string;
+}
+
+const { title, description, robots } = Astro.props;
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+
+const docTitle = title ?? t.common.docTitle.home;
+const metaDescription = description ?? t.common.metaDescription.home;
+const robotsContent = robots ?? 'index, follow, max-image-preview:large';
+
+/* ---- URL derivation (everything derives from SITE_URL) ---- */
+
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+// Self-referencing canonical: this page's own URL (locale prefix included).
+const canonical = new URL(pathname, SITE_URL).toString();
+
+// Strip the locale prefix to get the unlocalized route (keeps trailing slash),
+// so hreflang alternates work for future pages (e.g. /collections ×4) too.
+let route = pathname;
+for (const candidate of locales) {
+  if (candidate !== 'en' && (route === `/${candidate}` || route.startsWith(`/${candidate}/`))) {
+    route = route.slice(candidate.length + 1);
+    break;
+  }
+}
+
+const alternates = locales.map((loc) => ({
+  hreflang: loc,
+  href: new URL(localizedPath(loc, route), SITE_URL).toString(),
+}));
+const xDefault = new URL(localizedPath('en', route), SITE_URL).toString();
+const ogImage = new URL('/og-image.svg', SITE_URL).toString();
+
+const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES', fr: 'fr_FR' };
+
+/* ---- Structured data (JSON-LD) ---- */
+
+const isHome = route === '/';
+const ring = getProduct('ultreia-ring');
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'JewelryStore',
+    name: 'Ultreia',
+    url: SITE_URL,
+    logo: new URL('/favicon.svg', SITE_URL).toString(),
+    description: t.common.metaDescription.home,
+    image: ogImage,
+    // City/region/country only — the street address in the Contact copy is
+    // unconfirmed and no phone/socials exist, so NAP data is not fabricated.
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Santiago de Compostela',
+      addressRegion: 'Galicia',
+      addressCountry: 'ES',
+    },
+    priceRange: '€€',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Ultreia',
+    url: SITE_URL,
+    inLanguage: locale,
+  },
+];
+
+// Product schema lives on Home only; the Product Detail page gets its own
+// (richer) schema when built.
+if (isHome && ring) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: t.home.ring.name,
+    image: new URL(ring.image, SITE_URL).toString(),
+    description: t.home.ring.lead,
+    brand: { '@type': 'Brand', name: 'Ultreia' },
+    offers: {
+      '@type': 'Offer',
+      price: String(ring.price),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/MakeToOrder',
+      url: new URL('/products/ultreia-ring', SITE_URL).toString(),
+    },
+  });
+}
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{docTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Ultreia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={docTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.common.ogImageAlt} />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={docTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>
+    ))}
+  </head>
+  <body>
+    <SkipLink />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<script>
+  import { initReveal } from '../scripts/reveal';
+  import { initMouseFollower } from '../scripts/mouseFollower';
+  initReveal();
+  initMouseFollower();
+</script>

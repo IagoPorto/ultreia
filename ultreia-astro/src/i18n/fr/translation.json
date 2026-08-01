@@ -1,0 +1,116 @@
+{
+  "waymark": {
+    "prefix": "Étape"
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "changeLanguage": "Changer de langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "viewPiece": "Voir la pièce",
+    "badges": {
+      "new": "Nouveau",
+      "bestseller": "Meilleure vente",
+      "limited": "Édition limitée"
+    },
+    "materials": {
+      "silver": "Argent",
+      "leather": "Cuir",
+      "azabache": "Azabache",
+      "gold": "Or",
+      "steel": "Acier"
+    },
+    "docTitle": {
+      "home": "Bijoux Inspirés du Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "home": "Atelier familial de bijouterie à Santiago de Compostela. Bagues, bracelets et pendentifs faits main inspirés du Camino de Santiago — en argent, cuir et azabache."
+    },
+    "ogImageAlt": "Ultreia — bijoux du Camino de Santiago"
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "collections": "Collections",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "gl": "Galego",
+    "fr": "Français"
+  },
+  "footer": {
+    "descriptor": "Bijoux inspirés du Camino de Santiago",
+    "city": "Santiago de Compostela · Galicia · España",
+    "explore": "Explorer",
+    "contact": "Contact",
+    "hours": "Lun–Sam · 10h–14h & 17h–20h30",
+    "rights": "Tous droits réservés",
+    "credits": "Conçu et fabriqué à Santiago de Compostela"
+  },
+  "home": {
+    "metaDescription": "Bijoux artisanaux en argent et azabache inspirés du Camino de Santiago — la bague Ultreia. Atelier familial à Santiago de Compostela, Galicia.",
+    "hero": {
+      "waymark": "Le début du chemin",
+      "tagline": "la bague du chemin",
+      "cta": "Découvrir la bague",
+      "prev": "Diapositive précédente",
+      "next": "Diapositive suivante",
+      "slides": [
+        "Le Camino de Santiago serpenteant dans les collines à l'aube",
+        "Les mains d'un orfèvre façonnant une bague à l'établi",
+        "Une coquille de pèlerin usée posée sur une pierre de rivière"
+      ]
+    },
+    "ring": {
+      "waymark": "La pièce phare",
+      "name": "La bague Ultreia",
+      "accent": "toujours plus loin",
+      "lead": "Forgée à la main dans notre atelier de Santiago de Compostela, la bague Ultreia porte le cri du pèlerin dans chaque courbe — une pièce faite pour être portée au long du voyage d'une vie.",
+      "ctaPrimary": "Découvrir la bague",
+      "ctaGhost": "Explorer les collections",
+      "photoAlt": "La bague Ultreia posée sur du chêne vieilli"
+    },
+    "collections": {
+      "waymark": "Les pièces",
+      "title": "Des pièces pour le chemin",
+      "lead": "Bagues, bracelets et pendentifs en argent, cuir et azabache — chacun fait pour marcher avec vous.",
+      "cta": "Voir toutes les collections"
+    },
+    "story": {
+      "waymark": "Le chemin",
+      "title": "Le Camino, porté en bijou",
+      "lead": "Pour nous, le Camino de Santiago n'est pas un thème à décorer. C'est la raison de notre travail — l'argent pour la route, le cuir pour les lanières usées, l'azabache pour la protection. Chaque pièce garde cette mémoire.",
+      "link": "Lire notre histoire",
+      "photoAlt": "Une coquille de pèlerin usée sur un muret de pierre"
+    },
+    "join": {
+      "waymark": "L'invitation",
+      "title": "Rejoignez le chemin",
+      "lead": "Commandes, questions, ou un simple mot depuis le chemin — l'atelier est toujours ouvert.",
+      "cta": "Écrire à l'atelier",
+      "arrow": "Continuer le chemin"
+    }
+  },
+  "product": {
+    "request": "Demander cette pièce",
+    "handmade": "Fait main sur commande · expédié depuis notre atelier de Santiago de Compostela",
+    "ultreiaRing": {
+      "name": "Bague Ultreia"
+    },
+    "caminoBracelet": {
+      "name": "Bracelet Camino"
+    },
+    "azabachePendant": {
+      "name": "Pendentif azabache"
+    }
+  },
+  "notFound": {
+    "docTitle": "Ultreia — Vous avez quitté le Chemin",
+    "metaDescription": "Cette page a quitté le Chemin. Revenez sur la route avec Ultreia — atelier familial de bijouterie à Santiago de Compostela, Galicia.",
+    "title": "Vous avez quitté le Chemin",
+    "lead": "La flèche indiquait une autre direction — laissez-nous vous ramener sur le Chemin.",
+    "cta": "Revenir sur le Chemin"
+  }
+}

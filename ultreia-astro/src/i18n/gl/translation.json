@@ -1,0 +1,116 @@
+{
+  "waymark": {
+    "prefix": "Etapa"
+  },
+  "common": {
+    "skipToContent": "Saltar ao contido",
+    "changeLanguage": "Cambiar idioma",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Pechar menú",
+    "viewPiece": "Ver peza",
+    "badges": {
+      "new": "Novo",
+      "bestseller": "Máis vendido",
+      "limited": "Edición limitada"
+    },
+    "materials": {
+      "silver": "Prata",
+      "leather": "Coiro",
+      "azabache": "Azabache",
+      "gold": "Ouro",
+      "steel": "Aceiro"
+    },
+    "docTitle": {
+      "home": "Xoiaría Inspirada no Camiño de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "home": "Obradoiro familiar de xoiaría en Santiago de Compostela. Aneis, pulseiras e colgantes feitos a man inspirados no Camiño de Santiago — en prata, coiro e azabache."
+    },
+    "ogImageAlt": "Ultreia — xoiaría do Camiño de Santiago"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "collections": "Coleccións",
+    "about": "Nós",
+    "contact": "Contacto"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "gl": "Galego",
+    "fr": "Français"
+  },
+  "footer": {
+    "descriptor": "Xoiaría inspirada no Camiño de Santiago",
+    "city": "Santiago de Compostela · Galicia · España",
+    "explore": "Explora",
+    "contact": "Contacto",
+    "hours": "Lun–Sáb · 10:00–14:00 e 17:00–20:30",
+    "rights": "Todos os dereitos reservados",
+    "credits": "Deseñado e elaborado en Santiago de Compostela"
+  },
+  "home": {
+    "metaDescription": "Xoiaría artesanal en prata e azabache inspirada no Camiño de Santiago — o anel Ultreia. Obradoiro familiar en Santiago de Compostela, Galicia.",
+    "hero": {
+      "waymark": "O comezo do camiño",
+      "tagline": "o anel do teu camiño",
+      "cta": "Descubrir o anel",
+      "prev": "Diapositiva anterior",
+      "next": "Diapositiva seguinte",
+      "slides": [
+        "O Camiño de Santiago serpenteando polos outeiros ao amencer",
+        "As mans dun prateiro dando forma a un anel no obradoiro",
+        "Unha cuncha de peregrino desgastada sobre pedra de río"
+      ]
+    },
+    "ring": {
+      "waymark": "A peza insignia",
+      "name": "O anel Ultreia",
+      "accent": "sempre adiante",
+      "lead": "Forxado a man no noso obradoiro de Santiago, o anel Ultreia leva o berro do peregrino en cada curva — unha peza feita para levarse na viaxe dunha vida.",
+      "ctaPrimary": "Descubrir o anel",
+      "ctaGhost": "Explorar coleccións",
+      "photoAlt": "O anel Ultreia sobre carballo envellecido"
+    },
+    "collections": {
+      "waymark": "As pezas",
+      "title": "Pezas para o camiño",
+      "lead": "Aneis, pulseiras e colgantes en prata, coiro e azabache — cada un feito para camiñar contigo.",
+      "cta": "Ver todas as coleccións"
+    },
+    "story": {
+      "waymark": "O camiño",
+      "title": "O Camiño feito xoia",
+      "lead": "Para nós, o Camiño de Santiago non é un motivo para decorar. É a razón pola que creamos — prata para o camiño, coiro para as correas gastadas, azabache para a protección. Cada peza garda esa memoria.",
+      "link": "Ler a nosa historia",
+      "photoAlt": "Unha cuncha de peregrino desgastada nun muro de pedra"
+    },
+    "join": {
+      "waymark": "O convite",
+      "title": "Únete ao camiño",
+      "lead": "Encargos, preguntas ou só unha palabra desde o camiño — o obradoiro está sempre aberto.",
+      "cta": "Escribir ao obradoiro",
+      "arrow": "Continuar o camiño"
+    }
+  },
+  "product": {
+    "request": "Solicitar esta peza",
+    "handmade": "Feito a man por encarga · enviamos desde Santiago",
+    "ultreiaRing": {
+      "name": "Anel Ultreia"
+    },
+    "caminoBracelet": {
+      "name": "Pulseira Camiño"
+    },
+    "azabachePendant": {
+      "name": "Colgante de azabache"
+    }
+  },
+  "notFound": {
+    "docTitle": "Ultreia — Afastácheste do Camiño",
+    "metaDescription": "Esta páxina afastouse do Camiño. Volve ao camiño con Ultreia — obradoiro familiar de xoiaría en Santiago de Compostela, Galicia.",
+    "title": "Afastácheste do Camiño",
+    "lead": "A frecha apuntou noutra dirección — déixanos acompañarte de volta ao Camiño.",
+    "cta": "Volver ao Camiño"
+  }
+}

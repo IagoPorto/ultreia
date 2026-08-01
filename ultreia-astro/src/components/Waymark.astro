@@ -1,0 +1,39 @@
+---
+/**
+ * Waymark — section signpost (§6.1): scallop 16px + "Etapa 0X — <label>".
+ * One per section; numbering restarts per page. Decorative glyph is aria-hidden.
+ */
+import Scallop from './Scallop.astro';
+import { getDictionary } from '../i18n';
+
+interface Props {
+  number: string;
+  label: string;
+}
+
+const { number, label } = Astro.props;
+const t = getDictionary(Astro.currentLocale);
+---
+
+<p class="waymark">
+  <Scallop size={16} />
+  <span class="waymark__text">{t.waymark.prefix} {number} — {label}</span>
+</p>
+
+<style>
+  .waymark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-waymark);
+    margin: 0;
+  }
+
+  .waymark__text {
+    font-size: var(--type-eyebrow);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+</style>

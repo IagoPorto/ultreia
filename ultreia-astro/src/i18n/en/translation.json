@@ -1,0 +1,116 @@
+{
+  "waymark": {
+    "prefix": "Etapa"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "changeLanguage": "Change language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "viewPiece": "View piece",
+    "badges": {
+      "new": "New",
+      "bestseller": "Bestseller",
+      "limited": "Limited"
+    },
+    "materials": {
+      "silver": "Silver",
+      "leather": "Leather",
+      "azabache": "Azabache",
+      "gold": "Gold",
+      "steel": "Steel"
+    },
+    "docTitle": {
+      "home": "Jewelry Inspired by the Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "home": "Family jewelry workshop in Santiago de Compostela. Handmade rings, bracelets and pendants inspired by the Camino de Santiago — in silver, leather and azabache."
+    },
+    "ogImageAlt": "Ultreia — jewelry of the Camino de Santiago"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "collections": "Collections",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "gl": "Galego",
+    "fr": "Français"
+  },
+  "footer": {
+    "descriptor": "Jewelry inspired by the Camino de Santiago",
+    "city": "Santiago de Compostela · Galicia · España",
+    "explore": "Explore",
+    "contact": "Contact",
+    "hours": "Mon–Sat · 10:00–14:00 & 17:00–20:30",
+    "rights": "All rights reserved",
+    "credits": "Designed & crafted in Santiago de Compostela"
+  },
+  "home": {
+    "metaDescription": "Handcrafted silver & azabache jewelry inspired by the Camino de Santiago — the Ultreia ring. Family workshop in Santiago de Compostela, Galicia.",
+    "hero": {
+      "waymark": "The start of the way",
+      "tagline": "the ring of your way",
+      "cta": "Discover the ring",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "slides": [
+        "The Camino de Santiago winding through hills at dawn",
+        "A silversmith's hands shaping a ring at the workbench",
+        "A worn pilgrim scallop shell resting on river stone"
+      ]
+    },
+    "ring": {
+      "waymark": "The flagship",
+      "name": "The Ultreia ring",
+      "accent": "onward",
+      "lead": "Hand-forged in our Santiago workshop, the Ultreia ring carries the pilgrim's cry in every curve — a piece made to be worn on a life's journey.",
+      "ctaPrimary": "Discover the ring",
+      "ctaGhost": "Explore collections",
+      "photoAlt": "The Ultreia ring resting on aged oak"
+    },
+    "collections": {
+      "waymark": "The pieces",
+      "title": "Pieces for the way",
+      "lead": "Rings, bracelets and pendants in silver, leather and azabache — each one made to walk with you.",
+      "cta": "View all collections"
+    },
+    "story": {
+      "waymark": "The way",
+      "title": "The Camino made wearable",
+      "lead": "For us, the Way of Saint James is not a theme to decorate with. It is the reason we make — silver for the road, leather for worn straps, azabache for protection. Every piece carries that memory.",
+      "link": "Read our story",
+      "photoAlt": "A worn pilgrim shell on a stone wall"
+    },
+    "join": {
+      "waymark": "The invitation",
+      "title": "Join the way",
+      "lead": "Commissions, questions, or simply a word from the road — the workshop is always open.",
+      "cta": "Write to the workshop",
+      "arrow": "Continue the way"
+    }
+  },
+  "product": {
+    "request": "Request this piece",
+    "handmade": "Handmade to order · ships from Santiago",
+    "ultreiaRing": {
+      "name": "Ultreia ring"
+    },
+    "caminoBracelet": {
+      "name": "Camino bracelet"
+    },
+    "azabachePendant": {
+      "name": "Azabache pendant"
+    }
+  },
+  "notFound": {
+    "docTitle": "Ultreia — You've wandered off the Way",
+    "metaDescription": "This page is off the Way. Walk back to the road with Ultreia — family jewelry workshop in Santiago de Compostela, Galicia.",
+    "title": "You've wandered off the Way",
+    "lead": "The arrow pointed elsewhere — let us walk you back to the road.",
+    "cta": "Back to the road"
+  }
+}

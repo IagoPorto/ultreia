@@ -9,13 +9,13 @@ export default function Body() {
     <body id="body">
       <div className="photo-row">
         <PhotoCard
-          imageSrc="/Ultrei-main-ring-without-bg.png"
+          imageSrc={`${import.meta.env.BASE_URL}Ultrei-main-ring-without-bg.png`}
           altText={t("UltreiaMainRing")}
           name={t("RingOfTheWay")}
           price="30€"
         />
         <PhotoCard
-          imageSrc="/bracelet.webp"
+          imageSrc={`${import.meta.env.BASE_URL}bracelet.webp`}
           altText={t("UltreiaBracelet")}
           name={t("UltreiaBracelet")}
           price="20€"

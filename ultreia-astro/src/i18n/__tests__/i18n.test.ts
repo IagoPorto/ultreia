@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import en from '../en/translation.json';
+import es from '../es/translation.json';
+import gl from '../gl/translation.json';
+import fr from '../fr/translation.json';
+import { getDictionary, isLocale, localizedPath } from '../index';
+
+/** Collect the set of dot-separated leaf paths in a nested dictionary. */
+function keyPaths(value: object, prefix = ''): Set<string> {
+  const paths = new Set<string>();
+  for (const [key, entry] of Object.entries(value)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (entry !== null && typeof entry === 'object') {
+      keyPaths(entry, path).forEach((nested) => paths.add(nested));
+    } else {
+      paths.add(path);
+    }
+  }
+  return paths;
+}
+
+describe('i18n parity', () => {
+  const dictionaries = { en, es, gl, fr };
+
+  it('es, gl and fr have exactly the same keys as en (no missing, no extra)', () => {
+    const enPaths = keyPaths(en);
+    for (const [locale, dictionary] of Object.entries(dictionaries)) {
+      if (locale === 'en') continue;
+      const paths = keyPaths(dictionary);
+      expect([...paths].sort(), `${locale} missing keys`).toEqual([...enPaths].sort());
+    }
+  });
+
+  it('falls back to en for unknown locales', () => {
+    expect(getDictionary('xx')).toBe(en);
+    expect(getDictionary(undefined)).toBe(en);
+  });
+
+  it('localizedPath prefixes every locale but en', () => {
+    expect(localizedPath('en', '/collections')).toBe('/collections');
+    expect(localizedPath('es', '/collections')).toBe('/es/collections');
+    expect(localizedPath('gl', '/')).toBe('/gl/');
+    expect(localizedPath('fr', '/')).toBe('/fr/');
+  });
+
+  it('recognizes the four configured locales', () => {
+    for (const locale of ['en', 'es', 'gl', 'fr']) expect(isLocale(locale)).toBe(true);
+    expect(isLocale('de')).toBe(false);
+    expect(isLocale(undefined)).toBe(false);
+  });
+});

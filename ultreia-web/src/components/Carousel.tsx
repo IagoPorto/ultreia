@@ -8,12 +8,12 @@ export default function Carousel() {
   const slides = [
     {
       key: "imageRing",
-      src: "/Ultrei-main-ring-without-bg.png",
+      src: `${import.meta.env.BASE_URL}Ultrei-main-ring-without-bg.png`,
       alt: "Ultrei Main Ring, the ring of your way",
     },
     {
       key: "imagePilgrim",
-      src: "/pilgrim.jpg",
+      src: `${import.meta.env.BASE_URL}pilgrim.jpg`,
       alt: "Ultrei Pilgrim Logo, the ring of your way",
     },
   ];
