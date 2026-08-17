@@ -50,11 +50,11 @@
     "credits": "Deseñado e elaborado en Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Xoiaría artesanal en prata e azabache inspirada no Camiño de Santiago — o anel Ultreia. Obradoiro familiar en Santiago de Compostela, Galicia.",
+    "metaDescription": "Compra xoiaría artesanal en prata e azabache inspirada no Camiño de Santiago — pide o anel Ultreia no noso obradoiro familiar de Santiago de Compostela.",
     "hero": {
       "waymark": "O comezo do camiño",
       "tagline": "o anel do teu camiño",
-      "cta": "Descubrir o anel",
+      "cta": "Comprar o anel",
       "prev": "Diapositiva anterior",
       "next": "Diapositiva seguinte",
       "slides": [
@@ -68,7 +68,7 @@
       "name": "O anel Ultreia",
       "accent": "sempre adiante",
       "lead": "Forxado a man no noso obradoiro de Santiago, o anel Ultreia leva o berro do peregrino en cada curva — unha peza feita para levarse na viaxe dunha vida.",
-      "ctaPrimary": "Descubrir o anel",
+      "ctaPrimary": "Comprar o anel",
       "ctaGhost": "Explorar coleccións",
       "photoAlt": "O anel Ultreia sobre carballo envellecido"
     },
@@ -91,16 +91,30 @@
       "lead": "Encargos, preguntas ou só unha palabra desde o camiño — o obradoiro está sempre aberto.",
       "cta": "Escribir ao obradoiro",
       "arrow": "Continuar o camiño"
+    },
+    "trust": {
+      "waymark": "Por que Ultreia",
+      "title": "Por que Ultreia",
+      "items": [
+        { "title": "Feito en Santiago", "text": "Cada peza cósease a man no noso obradoiro familiar no corazón de Santiago de Compostela." },
+        { "title": "Envío internacional", "text": "Entregamos a peregrinos de todo o mundo — envío gratuito en pedidos superiores a 50 €." },
+        { "title": "Feito para durar", "text": "Prata de lei, coiro e azabache — materiais elixidos para toda unha vida de camiño." }
+      ]
     }
   },
   "product": {
-    "request": "Solicitar esta peza",
-    "handmade": "Prata de Lei 925 · Todas as tallas · Feito a man por encargo",
+    "request": "Pedir agora",
+    "handmade": "Prata de Lei 925 · Todas as tallas · Feito a man en Santiago de Compostela",
+    "trust": {
+      "shipping": "Envío internacional",
+      "returns": "Devolucións en 30 días",
+      "handmadeBadge": "Feito en Santiago"
+    },
     "docTitle": {
       "ring": "Anel Ultreia — Xoiaría artesanal en prata | Camiño de Santiago | Ultreia"
     },
     "metaDescription": {
-      "ring": "O anel Ultreia: xoiaría artesanal en prata de liga inspirada no Camiño de Santiago. Obradoiro artesanal en Santiago de Compostela, Galicia. Feito a man por encarga."
+      "ring": "Compra o anel Ultreia — xoiaría artesanal en prata de liga inspirada no Camiño de Santiago. Pide en liña, envío internacional desde Santiago de Compostela."
     },
     "ultreiaRing": {
       "name": "Anel Ultreia",

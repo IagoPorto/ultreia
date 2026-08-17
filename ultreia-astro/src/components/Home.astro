@@ -66,10 +66,27 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
     </div>
   </Section>
 
-  <!-- Etapa 04 · Join the way (dark) -->
+  <!-- Etapa 04 · Trust signals -->
+  <Section variant="light">
+    <div class="container home-trust__grid" data-reveal>
+      <SectionHead waymarkNumber="04" waymarkLabel={t.home.trust.waymark} lead={t.home.trust.items.map((item) => item.text).join(' — ')}>
+        {t.home.trust.title}
+      </SectionHead>
+      <div class="home-trust__badges">
+        {t.home.trust.items.map((item) => (
+          <div class="home-trust__badge">
+            <h3 class="display-sm home-trust__badge-title">{item.title}</h3>
+            <p class="body-sm home-trust__badge-text">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 05 · Join the way (dark) -->
   <Section variant="dark">
     <div class="container home-join" data-reveal>
-      <Waymark number="04" label={t.home.join.waymark} />
+      <Waymark number="05" label={t.home.join.waymark} />
       <h2 class="display-xl home-join__title">{t.home.join.title}</h2>
       <p class="body-lg home-join__lead">{t.home.join.lead}</p>
       <div class="home-join__cta">
@@ -126,7 +143,43 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
     color: var(--color-text-secondary);
   }
 
-  /* Etapa 04 · join the way (dark) */
+  /* Etapa 04 · trust badges */
+  .home-trust__grid {
+    display: grid;
+    gap: var(--space-7);
+    justify-items: center;
+  }
+
+  .home-trust__badges {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 960px;
+  }
+
+  .home-trust__badge {
+    text-align: center;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .home-trust__badge-title {
+    color: var(--color-text-primary);
+  }
+
+  .home-trust__badge-text {
+    color: var(--color-text-secondary);
+    max-width: 40ch;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 640px) {
+    .home-trust__badges {
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+  }
+
+  /* Etapa 05 · join the way (dark) */
   .home-join {
     display: grid;
     justify-items: center;

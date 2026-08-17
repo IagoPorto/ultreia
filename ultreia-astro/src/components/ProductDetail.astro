@@ -37,6 +37,11 @@ const ring = getProduct('ultreia-ring')!;
         {ring.materials.map((m) => t.common.materials[m]).join(' · ')}
       </p>
       <p class="body-sm product-info__note">{t.product.handmade}</p>
+      <div class="product-info__trust">
+        <span class="product-info__trust-item">{t.product.trust.handmadeBadge}</span>
+        <span class="product-info__trust-item">{t.product.trust.shipping}</span>
+        <span class="product-info__trust-item">{t.product.trust.returns}</span>
+      </div>
       <div class="product-info__cta">
         <Button variant="gold" size="lg" href={localizedPath(locale, '/contact')}>
           {t.product.request}
@@ -108,6 +113,24 @@ const ring = getProduct('ultreia-ring')!;
 
   .product-info__note {
     color: var(--color-text-muted);
+  }
+
+  .product-info__trust {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .product-info__trust-item {
+    font-size: var(--type-body-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-pill);
   }
 
   .product-info__cta {

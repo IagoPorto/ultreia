@@ -50,11 +50,11 @@
     "credits": "Designed & crafted in Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Handcrafted silver & azabache jewelry inspired by the Camino de Santiago — the Ultreia ring. Family workshop in Santiago de Compostela, Galicia.",
+    "metaDescription": "Buy handmade silver & azabache jewelry inspired by the Camino de Santiago — order the Ultreia ring from our family workshop in Santiago de Compostela, Galicia.",
     "hero": {
       "waymark": "The start of the way",
       "tagline": "the ring of your way",
-      "cta": "Discover the ring",
+      "cta": "Shop the ring",
       "prev": "Previous slide",
       "next": "Next slide",
       "slides": [
@@ -68,7 +68,7 @@
       "name": "The Ultreia ring",
       "accent": "onward",
       "lead": "Hand-forged in our Santiago workshop, the Ultreia ring carries the pilgrim's cry in every curve — a piece made to be worn on a life's journey.",
-      "ctaPrimary": "Discover the ring",
+      "ctaPrimary": "Shop the ring",
       "ctaGhost": "Explore collections",
       "photoAlt": "The Ultreia ring resting on aged oak"
     },
@@ -91,16 +91,30 @@
       "lead": "Commissions, questions, or simply a word from the road — the workshop is always open.",
       "cta": "Write to the workshop",
       "arrow": "Continue the way"
+    },
+    "trust": {
+      "waymark": "Why Ultreia",
+      "title": "Why Ultreia",
+      "items": [
+        { "title": "Handmade in Santiago", "text": "Every piece is forged by hand in our family workshop in the heart of Santiago de Compostela." },
+        { "title": "Ships worldwide", "text": "We deliver to pilgrims everywhere — free shipping on orders over €50." },
+        { "title": "Made to last", "text": "Sterling silver, leather, and azabache — materials chosen for a lifetime on the road." }
+      ]
     }
   },
   "product": {
-    "request": "Request this piece",
-    "handmade": "Sterling Silver 925 · All sizes · Made to order",
+    "request": "Order now",
+    "handmade": "Sterling Silver 925 · All sizes · Made to order in Santiago de Compostela",
+    "trust": {
+      "shipping": "Ships worldwide",
+      "returns": "30-day returns",
+      "handmadeBadge": "Handmade in Santiago"
+    },
     "docTitle": {
       "ring": "The Ultreia Ring — Handmade Silver Jewelry | Camino de Santiago | Ultreia"
     },
     "metaDescription": {
-      "ring": "The Ultreia ring: hand-forged sterling silver jewelry inspired by the Camino de Santiago. Artisan workshop in Santiago de Compostela, Galicia. Made to order."
+      "ring": "Buy the Ultreia ring — hand-forged sterling silver jewelry inspired by the Camino de Santiago. Order online, ships worldwide from Santiago de Compostela."
     },
     "ultreiaRing": {
       "name": "Ultreia ring",
