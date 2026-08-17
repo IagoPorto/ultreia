@@ -103,12 +103,40 @@
     }
   },
   "product": {
-    "request": "Pedir agora",
+    "request": "Solicitar esta peza",
+    "madeToOrder": "Feito a encargo",
     "handmade": "Prata de Lei 925 · Todas as tallas · Feito a man en Santiago de Compostela",
     "trust": {
       "shipping": "Envío internacional",
+      "shippingDetail": "Envío gratuito en pedidos superiores a 50 €. Entregamos a peregrinos de todo o mundo.",
       "returns": "Devolucións en 30 días",
-      "handmadeBadge": "Feito en Santiago"
+      "returnsDetail": "¿Non é o que esperabas? Devólveo en 30 días, sen preguntas.",
+      "handmadeBadge": "Feito en Santiago",
+      "handmadeDetail": "Cada peza cósease a man no noso obradoiro familiar."
+    },
+    "story": {
+      "waymark": "A creación",
+      "title": "Nacida do Camiño"
+    },
+    "specs": {
+      "material": "Material",
+      "sizes": "Tallas",
+      "origin": "Orixe",
+      "care": "Coidado"
+    },
+    "specsValues": {
+      "material": "Prata de Lei 925",
+      "sizes": "Todas as tallas · Feito a encargo",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir cun pan suave. Evitar produtos químicos agresivos."
+    },
+    "gallery": {
+      "waymark": "En cada ángulo"
+    },
+    "cta": {
+      "waymark": "O convite",
+      "title": "Comeza o teu camiño",
+      "lead": "Feito a encargo no noso obradoiro de Santiago. Cada anel é único."
     },
     "docTitle": {
       "ring": "Anel Ultreia — Xoiaría artesanal en prata | Camiño de Santiago | Ultreia"

@@ -12,6 +12,7 @@ import Button from './Button.astro';
 import Arrow from './Arrow.astro';
 import Link from './Link.astro';
 import Waymark from './Waymark.astro';
+import Scallop from './Scallop.astro';
 import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
 import { featuredProducts } from '../data/products';
 
@@ -67,19 +68,25 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
   </Section>
 
   <!-- Etapa 04 · Trust signals -->
-  <Section variant="light">
-    <div class="container home-trust__grid" data-reveal>
-      <SectionHead waymarkNumber="04" waymarkLabel={t.home.trust.waymark} lead={t.home.trust.items.map((item) => item.text).join(' — ')}>
+  <Section variant="dark" class="home-trust">
+    <div class="container home-trust__inner" data-reveal>
+      <SectionHead
+        waymarkNumber="04"
+        waymarkLabel={t.home.trust.waymark}
+        lead={t.home.trust.items.map((item) => item.text).join(' — ')}
+      >
         {t.home.trust.title}
       </SectionHead>
       <div class="home-trust__badges">
         {t.home.trust.items.map((item) => (
           <div class="home-trust__badge">
+            <Scallop size={24} class="home-trust__badge-icon" />
             <h3 class="display-sm home-trust__badge-title">{item.title}</h3>
             <p class="body-sm home-trust__badge-text">{item.text}</p>
           </div>
         ))}
       </div>
+      <Scallop size={96} watermark class="home-trust__watermark" aria-hidden="true" />
     </div>
   </Section>
 
@@ -143,23 +150,35 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
     color: var(--color-text-secondary);
   }
 
-  /* Etapa 04 · trust badges */
-  .home-trust__grid {
+  /* Etapa 04 · trust signals (dark band) */
+  .home-trust__inner {
+    position: relative;
     display: grid;
     gap: var(--space-7);
     justify-items: center;
+    overflow: hidden;
   }
 
   .home-trust__badges {
     display: grid;
     gap: var(--space-5);
-    max-width: 960px;
+    width: 100%;
+    max-width: 1000px;
   }
 
   .home-trust__badge {
-    text-align: center;
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    justify-items: center;
+    text-align: center;
+    padding: var(--space-5) var(--space-4);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+
+  .home-trust__badge-icon {
+    color: var(--color-gold-400);
   }
 
   .home-trust__badge-title {
@@ -168,14 +187,41 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
 
   .home-trust__badge-text {
     color: var(--color-text-secondary);
-    max-width: 40ch;
-    margin-inline: auto;
+    max-width: 32ch;
+  }
+
+  .home-trust__watermark {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 120px;
+    height: auto;
+    pointer-events: none;
   }
 
   @media (min-width: 640px) {
     .home-trust__badges {
       grid-template-columns: repeat(3, 1fr);
-      text-align: center;
+    }
+
+    .home-trust__badge + .home-trust__badge::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: var(--border-width-hairline);
+      background: var(--color-gold-400);
+    }
+
+    .home-trust__badge {
+      position: relative;
+    }
+
+    .home-trust__watermark {
+      width: 240px;
+      right: var(--space-2);
+      bottom: var(--space-2);
     }
   }
 

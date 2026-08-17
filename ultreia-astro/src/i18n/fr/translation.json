@@ -103,12 +103,40 @@
     }
   },
   "product": {
-    "request": "Commander maintenant",
+    "request": "Demander cette pièce",
+    "madeToOrder": "Fabriqué sur commande",
     "handmade": "Argent Sterling 925 · Toutes tailles · Fabriqué à la main à Santiago de Compostela",
     "trust": {
       "shipping": "Livraison mondiale",
+      "shippingDetail": "Livraison gratuite pour les commandes de plus de 50 €. Livré aux pèlerins du monde entier.",
       "returns": "Retours sous 30 jours",
-      "handmadeBadge": "Fait à Santiago"
+      "returnsDetail": "Pas tout à fait ce que vous vouliez ? Retournez-le sous 30 jours, sans question.",
+      "handmadeBadge": "Fait à Santiago",
+      "handmadeDetail": "Chaque pièce est forgée à la main dans notre atelier familial."
+    },
+    "story": {
+      "waymark": "La fabrication",
+      "title": "Née du Chemin"
+    },
+    "specs": {
+      "material": "Matériau",
+      "sizes": "Tailles",
+      "origin": "Origine",
+      "care": "Entretien"
+    },
+    "specsValues": {
+      "material": "Argent Sterling 925",
+      "sizes": "Toutes tailles · Fabriqué sur commande",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux. Éviter les produits chimiques agressifs."
+    },
+    "gallery": {
+      "waymark": "Sous tous les angles"
+    },
+    "cta": {
+      "waymark": "L'invitation",
+      "title": "Commencez votre chemin",
+      "lead": "Fabriqué sur commande dans notre atelier de Santiago. Chaque bague est unique."
     },
     "docTitle": {
       "ring": "La Bague Ultreia — Bijoux artisanaux en argent | Camino de Santiago | Ultreia"

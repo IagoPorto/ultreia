@@ -103,12 +103,40 @@
     }
   },
   "product": {
-    "request": "Order now",
+    "request": "Request this piece",
+    "madeToOrder": "Made to order",
     "handmade": "Sterling Silver 925 · All sizes · Made to order in Santiago de Compostela",
     "trust": {
       "shipping": "Ships worldwide",
+      "shippingDetail": "Free shipping on orders over €50. Delivered to pilgrims everywhere.",
       "returns": "30-day returns",
-      "handmadeBadge": "Handmade in Santiago"
+      "returnsDetail": "Not quite right? Return within 30 days, no questions asked.",
+      "handmadeBadge": "Handmade in Santiago",
+      "handmadeDetail": "Every piece is forged by hand in our family workshop."
+    },
+    "story": {
+      "waymark": "The making",
+      "title": "Born from the Way"
+    },
+    "specs": {
+      "material": "Material",
+      "sizes": "Sizes",
+      "origin": "Origin",
+      "care": "Care"
+    },
+    "specsValues": {
+      "material": "Sterling Silver 925",
+      "sizes": "All sizes · Made to order",
+      "origin": "Santiago de Compostela",
+      "care": "Polish with a soft cloth. Avoid harsh chemicals."
+    },
+    "gallery": {
+      "waymark": "In every angle"
+    },
+    "cta": {
+      "waymark": "The invitation",
+      "title": "Start your journey",
+      "lead": "Made to order in our Santiago workshop. Every ring is unique."
     },
     "docTitle": {
       "ring": "The Ultreia Ring — Handmade Silver Jewelry | Camino de Santiago | Ultreia"
