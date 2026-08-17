@@ -63,6 +63,7 @@ const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES'
 /* ---- Structured data (JSON-LD) ---- */
 
 const isHome = route === '/';
+const isRing = /^\/products\/ultreia-ring\/?$/.test(route);
 const ring = getProduct('ultreia-ring');
 
 const jsonLd: Record<string, unknown>[] = [
@@ -110,6 +111,44 @@ if (isHome && ring) {
       availability: 'https://schema.org/MakeToOrder',
       url: new URL('/products/ultreia-ring', SITE_URL).toString(),
     },
+  });
+}
+
+if (isRing && ring) {
+  const ringUrl = new URL('/products/ultreia-ring', SITE_URL).toString();
+  const ringImage = new URL(ring.image, SITE_URL).toString();
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: t.product.ultreiaRing.name,
+    image: ringImage,
+    description: t.product.metaDescription.ring,
+    brand: { '@type': 'Brand', name: 'Ultreia' },
+    offers: {
+      '@type': 'Offer',
+      price: String(ring.price),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/MakeToOrder',
+      url: ringUrl,
+    },
+  });
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: t.nav.collections,
+        item: new URL(localizedPath(locale, '/'), SITE_URL).toString(),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: t.product.ultreiaRing.name,
+        item: ringUrl,
+      },
+    ],
   });
 }
 ---
