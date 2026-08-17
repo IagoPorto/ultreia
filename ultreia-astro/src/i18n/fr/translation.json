@@ -96,8 +96,15 @@
   "product": {
     "request": "Demander cette pièce",
     "handmade": "Fait main sur commande · expédié depuis notre atelier de Santiago de Compostela",
+    "docTitle": {
+      "ring": "La Bague Ultreia — Bijoux artisanaux en argent | Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "La bague Ultreia : bijoux artisanaux en argent inspirés du Camino de Santiago. Atelier artisanal à Santiago de Compostela, Galice. Fabriquée sur commande."
+    },
     "ultreiaRing": {
-      "name": "Bague Ultreia"
+      "name": "Bague Ultreia",
+      "story": "Le grand-père de notre fondateur a marché le Camino jeune et a gardé une pierre de rivière dans sa poche tout au long du chemin. Cette pierre repose encore sur notre établi. Nous forgeons chaque bague pour porter ce même poids silencieux — un morceau du chemin, porté près de soi."
     },
     "caminoBracelet": {
       "name": "Bracelet Camino"

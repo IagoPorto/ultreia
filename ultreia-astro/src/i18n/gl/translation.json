@@ -96,8 +96,15 @@
   "product": {
     "request": "Solicitar esta peza",
     "handmade": "Feito a man por encarga · enviamos desde Santiago",
+    "docTitle": {
+      "ring": "Anel Ultreia — Xoiaría artesanal en prata | Camiño de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "O anel Ultreia: xoiaría artesanal en prata de liga inspirada no Camiño de Santiago. Obradoiro artesanal en Santiago de Compostela, Galicia. Feito a man por encarga."
+    },
     "ultreiaRing": {
-      "name": "Anel Ultreia"
+      "name": "Anel Ultreia",
+      "story": "O avó do noso fundador camiñou o Camiño de mozo e levou unha pedra de río no peto durante todo o camiño. Esa pedra aínda descansa no noso banco de traballo. Forxamos cada anel para levar ese mesmo peso silencioso — un trozo do camiño, levado preto."
     },
     "caminoBracelet": {
       "name": "Pulseira Camiño"

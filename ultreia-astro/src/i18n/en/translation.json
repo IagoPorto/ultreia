@@ -96,8 +96,15 @@
   "product": {
     "request": "Request this piece",
     "handmade": "Handmade to order · ships from Santiago",
+    "docTitle": {
+      "ring": "The Ultreia Ring — Handmade Silver Jewelry | Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "The Ultreia ring: hand-forged sterling silver jewelry inspired by the Camino de Santiago. Artisan workshop in Santiago de Compostela, Galicia. Made to order."
+    },
     "ultreiaRing": {
-      "name": "Ultreia ring"
+      "name": "Ultreia ring",
+      "story": "Our founder's grandfather walked the Camino as a young man and kept a river stone in his pocket the whole way. That stone still sits on our workbench. We forge each ring to carry that same quiet weight — a piece of the journey, worn close."
     },
     "caminoBracelet": {
       "name": "Camino bracelet"

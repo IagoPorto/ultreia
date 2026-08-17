@@ -96,8 +96,15 @@
   "product": {
     "request": "Solicitar esta pieza",
     "handmade": "Hecho a mano por encargo · enviamos desde Santiago",
+    "docTitle": {
+      "ring": "Anillo Ultreia — Joyería artesanal en plata | Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "El anillo Ultreia: joyería artesanal en plata de ley inspirada en el Camino de Santiago. Taller artesanal en Santiago de Compostela, Galicia. Hecho a mano por encargo."
+    },
     "ultreiaRing": {
-      "name": "Anillo Ultreia"
+      "name": "Anillo Ultreia",
+      "story": "El abuelo de nuestro fundador caminó el Camino de joven y llevó una piedra de río en el bolsillo durante todo el camino. Esa piedra aún descansa en nuestro banco de trabajo. Forjamos cada anillo para llevar ese mismo peso silencioso — un trozo del camino, llevado cerca."
     },
     "caminoBracelet": {
       "name": "Pulsera Camino"
