@@ -14,7 +14,7 @@
       "limited": "Edición limitada"
     },
     "materials": {
-      "silver": "Plata",
+      "silver": "Plata de Ley 925",
       "leather": "Cuero",
       "azabache": "Azabache",
       "gold": "Oro",
@@ -50,11 +50,11 @@
     "credits": "Diseñado y elaborado en Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Joyería artesanal en plata y azabache inspirada en el Camino de Santiago — el anillo Ultreia. Taller familiar en Santiago de Compostela, Galicia.",
+    "metaDescription": "Compra joyería artesanal en plata y azabache inspirada en el Camino de Santiago — pide el anillo Ultreia en nuestro taller familiar de Santiago de Compostela.",
     "hero": {
       "waymark": "El comienzo del camino",
       "tagline": "el anillo de tu camino",
-      "cta": "Descubrir el anillo",
+      "cta": "Comprar el anillo",
       "prev": "Diapositiva anterior",
       "next": "Diapositiva siguiente",
       "slides": [
@@ -68,7 +68,7 @@
       "name": "El anillo Ultreia",
       "accent": "siempre adelante",
       "lead": "Forjado a mano en nuestro taller de Santiago, el anillo Ultreia lleva el grito del peregrino en cada curva — una pieza hecha para llevarse en el viaje de una vida.",
-      "ctaPrimary": "Descubrir el anillo",
+      "ctaPrimary": "Comprar el anillo",
       "ctaGhost": "Explorar colecciones",
       "photoAlt": "El anillo Ultreia sobre roble envejecido"
     },
@@ -91,13 +91,62 @@
       "lead": "Encargos, preguntas o simplemente una palabra desde el camino — el taller está siempre abierto.",
       "cta": "Escribir al taller",
       "arrow": "Continuar el camino"
+    },
+    "trust": {
+      "waymark": "Por qué Ultreia",
+      "title": "Por qué Ultreia",
+      "items": [
+        { "title": "Hecho en Santiago", "text": "Cada pieza se forja a mano en nuestro taller familiar en el corazón de Santiago de Compostela." },
+        { "title": "Envío internacional", "text": "Entregamos a peregrinos de todo el mundo — envío gratuito en pedidos superiores a 50 €." },
+        { "title": "Hecho para durar", "text": "Plata de ley, cuero y azabache — materiales elegidos para toda una vida de camino." }
+      ]
     }
   },
   "product": {
     "request": "Solicitar esta pieza",
-    "handmade": "Hecho a mano por encargo · enviamos desde Santiago",
+    "madeToOrder": "Hecho a encargo",
+    "handmade": "Plata de Ley 925 · Todas las tallas · Hecho a mano en Santiago de Compostela",
+    "trust": {
+      "shipping": "Envío internacional",
+      "shippingDetail": "Envío gratuito en pedidos superiores a 50 €. Entregamos a peregrinos de todo el mundo.",
+      "returns": "Devoluciones en 30 días",
+      "returnsDetail": "¿No es lo que esperabas? Devuélvelo en 30 días, sin preguntas.",
+      "handmadeBadge": "Hecho en Santiago",
+      "handmadeDetail": "Cada pieza se forja a mano en nuestro taller familiar."
+    },
+    "story": {
+      "waymark": "La creación",
+      "title": "Nacida del Camino"
+    },
+    "specs": {
+      "material": "Material",
+      "sizes": "Tallas",
+      "origin": "Origen",
+      "care": "Cuidado"
+    },
+    "specsValues": {
+      "material": "Plata de Ley 925",
+      "sizes": "Todas las tallas · Hecho a encargo",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir con un paño suave. Evitar productos químicos agresivos."
+    },
+    "gallery": {
+      "waymark": "En cada ángulo"
+    },
+    "cta": {
+      "waymark": "La invitación",
+      "title": "Empieza tu camino",
+      "lead": "Hecho a encargo en nuestro taller de Santiago. Cada anillo es único."
+    },
+    "docTitle": {
+      "ring": "Anillo Ultreia — Joyería artesanal en plata | Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "Compra el anillo Ultreia — joyería artesanal en plata de ley inspirada en el Camino de Santiago. Pide online, envío internacional desde Santiago de Compostela."
+    },
     "ultreiaRing": {
-      "name": "Anillo Ultreia"
+      "name": "Anillo Ultreia",
+      "story": "El Camino de Santiago ha llamado a peregrinos durante más de mil años. Caminaban bajo la lluvia y el silencio, por colinas verdes y senderos de piedra, sin llevar más que fe y una concha de vieira. Santiago de Compostela era su destino: la catedral donde descansa el Apóstol Santiago. Hoy el Camino sigue atrayendo a quienes buscan algo más allá de lo común. Este anillo nació de ese mismo espíritu: una banda simple e ininterrumpida hecha para recordarte el camino, adonde sea que te lleve."
     },
     "caminoBracelet": {
       "name": "Pulsera Camino"

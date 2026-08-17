@@ -1,0 +1,403 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from './Section.astro';
+import Button from './Button.astro';
+import Link from './Link.astro';
+import Waymark from './Waymark.astro';
+import Arrow from './Arrow.astro';
+import Scallop from './Scallop.astro';
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { getProduct, formatPrice } from '../data/products';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+const ring = getProduct('ultreia-ring')!;
+const contactHref = localizedPath(locale, '/contact');
+const collectionsHref = localizedPath(locale, '/collections');
+const aboutHref = localizedPath(locale, '/about-us');
+
+const trustCards = [
+  { title: t.product.trust.handmadeBadge, detail: t.product.trust.handmadeDetail },
+  { title: t.product.trust.shipping, detail: t.product.trust.shippingDetail },
+  { title: t.product.trust.returns, detail: t.product.trust.returnsDetail },
+];
+
+const specs = [
+  { label: t.product.specs.material, value: t.product.specsValues.material },
+  { label: t.product.specs.sizes, value: t.product.specsValues.sizes },
+  { label: t.product.specs.origin, value: t.product.specsValues.origin },
+  { label: t.product.specs.care, value: t.product.specsValues.care },
+];
+
+const galleryImages = [
+  { src: '/media/alianza-camino-foto-principal.jpg', alt: t.home.ring.photoAlt },
+  { src: '/media/alianza-camino-parte-de-atrás.jpg', alt: t.home.ring.photoAlt },
+  { src: '/media/artesania4.jpg', alt: t.home.ring.photoAlt },
+];
+---
+
+<Layout title={t.product.docTitle.ring} description={t.product.metaDescription.ring}>
+  <!-- Etapa 01 · Hero Split -->
+  <section class="pd-hero band-dark">
+    <div class="container pd-hero__grid">
+      <div class="pd-hero__copy">
+        <Link href={collectionsHref}>{t.nav.collections}</Link>
+        <Waymark number="01" label={t.home.ring.waymark} />
+        <h1 class="display-2xl pd-hero__name">
+          {t.product.ultreiaRing.name} <em class="pd-hero__accent">{t.home.ring.accent}</em>
+        </h1>
+        <p class="display-lg pd-hero__price">{formatPrice(locale, ring.price)}</p>
+        <p class="body-sm pd-hero__materials">
+          {ring.materials.map((m) => t.common.materials[m]).join(' · ')}
+        </p>
+        <p class="body-xs pd-hero__note">{t.product.madeToOrder}</p>
+        {ring.badge && <span class="pd-hero__badge">{t.common.badges[ring.badge]}</span>}
+        <div class="pd-hero__ctas">
+          <Button variant="gold" size="lg" href={contactHref}>{t.product.request}</Button>
+          <Button variant="ghost" size="lg" href={collectionsHref}>{t.home.ring.ctaGhost}</Button>
+        </div>
+      </div>
+
+      <div class="pd-hero__media">
+        <div class="pd-hero__frame" aria-hidden="true"></div>
+        <Scallop size={96} watermark class="pd-hero__watermark" />
+        <img class="pd-hero__img" src={ring.image} alt={t.home.ring.photoAlt} width="800" height="800" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Etapa 02 · Details + Trust -->
+  <Section variant="light">
+    <div class="container pd-details__grid" data-reveal>
+      <div class="pd-details__trust">
+        {trustCards.map((card) => (
+          <div class="pd-details__card">
+            <Scallop size={24} class="pd-details__card-icon" />
+            <div>
+              <h3 class="label pd-details__card-title">{card.title}</h3>
+              <p class="body-sm pd-details__card-text">{card.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="pd-details__specs">
+        {specs.map((spec) => (
+          <div class="pd-details__spec">
+            <span class="body-xs pd-details__spec-label">{spec.label}</span>
+            <span class="label pd-details__spec-value">{spec.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 03 · Story -->
+  <Section variant="stone">
+    <div class="container pd-story__grid" data-reveal>
+      <div class="pd-story__media">
+        <img class="pd-story__img" src="/media/artesania3.jpg" alt={t.home.story.photoAlt} width="1200" height="800" loading="lazy" />
+      </div>
+      <div class="pd-story__copy">
+        <Waymark number="03" label={t.product.story.waymark} />
+        <h2 class="display-xl pd-story__title">{t.product.story.title}</h2>
+        <p class="body-lg pd-story__lead">{t.product.ultreiaRing.story}</p>
+        <Link href={aboutHref}>{t.home.story.link}</Link>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 04 · Gallery -->
+  <Section variant="dark">
+    <div class="container pd-gallery" data-reveal>
+      <Waymark number="04" label={t.product.gallery.waymark} />
+      <div class="pd-gallery__strip">
+        {galleryImages.map((img) => (
+          <img class="pd-gallery__img" src={img.src} alt={img.alt} width="600" height="600" loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 05 · Final CTA -->
+  <Section variant="dark">
+    <div class="container pd-cta" data-reveal>
+      <Waymark number="05" label={t.product.cta.waymark} />
+      <h2 class="display-xl pd-cta__title">{t.product.cta.title}</h2>
+      <p class="body-lg pd-cta__lead">{t.product.cta.lead}</p>
+      <div class="pd-cta__actions">
+        <Button variant="gold" size="lg" href={contactHref}>{t.product.request}</Button>
+      </div>
+      <Arrow href={contactHref} label={t.home.join.arrow} />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  /* Etapa 01 · Hero */
+  .pd-hero {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold-600) 40%, transparent);
+  }
+
+  .pd-hero__grid {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .pd-hero__copy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-hero__name {
+    color: var(--color-silver-100);
+  }
+
+  .pd-hero__accent {
+    color: var(--color-gold-300);
+  }
+
+  .pd-hero__price {
+    font-family: var(--font-display);
+    font-size: var(--type-display-lg);
+    color: var(--color-text-gold);
+  }
+
+  .pd-hero__materials {
+    color: var(--color-silver-300);
+    text-transform: capitalize;
+  }
+
+  .pd-hero__note {
+    color: var(--color-silver-500);
+  }
+
+  .pd-hero__badge {
+    display: inline-flex;
+    align-self: start;
+    font-size: var(--type-body-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-azabache-900);
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-gold-400);
+    border-radius: var(--radius-pill);
+    width: fit-content;
+  }
+
+  .pd-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
+  }
+
+  .pd-hero__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .pd-hero__frame {
+    position: absolute;
+    inset: -8px 8px 8px -8px;
+    border: var(--border-width-hairline) solid var(--color-gold-400);
+  }
+
+  .pd-hero__watermark {
+    position: absolute;
+    right: calc(-1 * var(--space-4));
+    bottom: calc(-1 * var(--space-4));
+    width: 40%;
+    height: auto;
+  }
+
+  .pd-hero__img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  /* Etapa 02 · Details */
+  .pd-details__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .pd-details__trust {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pd-details__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+
+  .pd-details__card-icon {
+    color: var(--color-gold-400);
+    margin-top: 2px;
+  }
+
+  .pd-details__card-title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-details__card-text {
+    color: var(--color-text-secondary);
+  }
+
+  .pd-details__specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .pd-details__spec {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .pd-details__spec-label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .pd-details__spec-value {
+    color: var(--color-text-primary);
+  }
+
+  /* Etapa 03 · Story */
+  .pd-story__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .pd-story__media {
+    order: 1;
+  }
+
+  .pd-story__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .pd-story__copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-story__title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-story__lead {
+    color: var(--color-text-secondary);
+  }
+
+  /* Etapa 04 · Gallery */
+  .pd-gallery {
+    display: grid;
+    gap: var(--space-7);
+    justify-items: center;
+  }
+
+  .pd-gallery__strip {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pd-gallery__img {
+    flex: 0 0 80%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    scroll-snap-align: center;
+    border-radius: var(--radius-md);
+  }
+
+  /* Etapa 05 · Final CTA */
+  .pd-cta {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .pd-cta__title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-cta__lead {
+    color: var(--color-text-secondary);
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .pd-gallery__img {
+      flex: 0 0 60%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pd-hero__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+      padding-block: var(--space-9);
+    }
+
+    .pd-hero__media {
+      margin-inline-end: calc(
+        -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
+      );
+    }
+
+    .pd-details__grid {
+      grid-template-columns: 6fr 6fr;
+      gap: var(--space-8);
+    }
+
+    .pd-story__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+    }
+
+    .pd-story__media {
+      order: 0;
+    }
+
+    .pd-gallery__strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow-x: visible;
+    }
+
+    .pd-gallery__img {
+      flex: none;
+      scroll-snap-align: unset;
+    }
+  }
+</style>

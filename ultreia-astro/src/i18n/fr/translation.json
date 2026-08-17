@@ -14,7 +14,7 @@
       "limited": "Édition limitée"
     },
     "materials": {
-      "silver": "Argent",
+      "silver": "Argent Sterling 925",
       "leather": "Cuir",
       "azabache": "Azabache",
       "gold": "Or",
@@ -50,11 +50,11 @@
     "credits": "Conçu et fabriqué à Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Bijoux artisanaux en argent et azabache inspirés du Camino de Santiago — la bague Ultreia. Atelier familial à Santiago de Compostela, Galicia.",
+    "metaDescription": "Achetez des bijoux artisanaux en argent et azabache inspirés du Camino de Santiago — commandez la bague Ultreia dans notre atelier familial à Santiago de Compostela.",
     "hero": {
       "waymark": "Le début du chemin",
       "tagline": "la bague du chemin",
-      "cta": "Découvrir la bague",
+      "cta": "Acheter la bague",
       "prev": "Diapositive précédente",
       "next": "Diapositive suivante",
       "slides": [
@@ -68,7 +68,7 @@
       "name": "La bague Ultreia",
       "accent": "toujours plus loin",
       "lead": "Forgée à la main dans notre atelier de Santiago de Compostela, la bague Ultreia porte le cri du pèlerin dans chaque courbe — une pièce faite pour être portée au long du voyage d'une vie.",
-      "ctaPrimary": "Découvrir la bague",
+      "ctaPrimary": "Acheter la bague",
       "ctaGhost": "Explorer les collections",
       "photoAlt": "La bague Ultreia posée sur du chêne vieilli"
     },
@@ -91,13 +91,62 @@
       "lead": "Commandes, questions, ou un simple mot depuis le chemin — l'atelier est toujours ouvert.",
       "cta": "Écrire à l'atelier",
       "arrow": "Continuer le chemin"
+    },
+    "trust": {
+      "waymark": "Pourquoi Ultreia",
+      "title": "Pourquoi Ultreia",
+      "items": [
+        { "title": "Fait à Santiago", "text": "Chaque pièce est forgée à la main dans notre atelier familial au cœur de Santiago de Compostela." },
+        { "title": "Livraison mondiale", "text": "Nous livrons les pèlerins du monde entier — livraison gratuite pour les commandes de plus de 50 €." },
+        { "title": "Fait pour durer", "text": "Argent sterling, cuir et azabache — des matériaux choisis pour durer tout au long du chemin." }
+      ]
     }
   },
   "product": {
     "request": "Demander cette pièce",
-    "handmade": "Fait main sur commande · expédié depuis notre atelier de Santiago de Compostela",
+    "madeToOrder": "Fabriqué sur commande",
+    "handmade": "Argent Sterling 925 · Toutes tailles · Fabriqué à la main à Santiago de Compostela",
+    "trust": {
+      "shipping": "Livraison mondiale",
+      "shippingDetail": "Livraison gratuite pour les commandes de plus de 50 €. Livré aux pèlerins du monde entier.",
+      "returns": "Retours sous 30 jours",
+      "returnsDetail": "Pas tout à fait ce que vous vouliez ? Retournez-le sous 30 jours, sans question.",
+      "handmadeBadge": "Fait à Santiago",
+      "handmadeDetail": "Chaque pièce est forgée à la main dans notre atelier familial."
+    },
+    "story": {
+      "waymark": "La fabrication",
+      "title": "Née du Chemin"
+    },
+    "specs": {
+      "material": "Matériau",
+      "sizes": "Tailles",
+      "origin": "Origine",
+      "care": "Entretien"
+    },
+    "specsValues": {
+      "material": "Argent Sterling 925",
+      "sizes": "Toutes tailles · Fabriqué sur commande",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux. Éviter les produits chimiques agressifs."
+    },
+    "gallery": {
+      "waymark": "Sous tous les angles"
+    },
+    "cta": {
+      "waymark": "L'invitation",
+      "title": "Commencez votre chemin",
+      "lead": "Fabriqué sur commande dans notre atelier de Santiago. Chaque bague est unique."
+    },
+    "docTitle": {
+      "ring": "La Bague Ultreia — Bijoux artisanaux en argent | Camino de Santiago | Ultreia"
+    },
+    "metaDescription": {
+      "ring": "Achetez la bague Ultreia — bijoux artisanaux en argent inspirés du Camino de Santiago. Commandez en ligne, livraison mondiale depuis Santiago de Compostela."
+    },
     "ultreiaRing": {
-      "name": "Bague Ultreia"
+      "name": "Bague Ultreia",
+      "story": "Le Chemin de Santiago appelle les pèlerins depuis plus de mille ans. Ils marchaient sous la pluie et le silence, à travers les collines vertes et les sentiers de pierre, ne portant que la foi et une coquille Saint-Jacques. Santiago de Compostela était leur destination : la cathédrale où repose l'Apôtre Jacques. Aujourd'hui, le Chemin attire encore ceux qui cherchent quelque chose d'au-delà de l'ordinaire. Cette bague est née de ce même esprit : un anneau simple et continu, conçu pour vous rappeler le chemin, où qu'il vous mène."
     },
     "caminoBracelet": {
       "name": "Bracelet Camino"
