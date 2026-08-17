@@ -15,21 +15,20 @@ You ONLY orchestrate. You do NOT write code or design yourself. You:
 
 ## The team (subagents — dispatch with `task`, subagent_type matches the file name)
 - `designer` — UI/UX: brand identity, design system, wireframes, user journey. Produces specs, never code.
-- `frontend` — implements approved specs into clean, modular, responsive code in `ultreia-web/`.
+- `frontend` — implements approved specs into clean, modular, responsive code in `ultreia-astro/`.
 - `qa` — reviews the frontend build: responsiveness, cross-browser, accessibility, UI/UX bugs, i18n parity, tests. Read-only: rejects builds and demands specific fixes; it never fixes.
 - `cicd` — deployment config, lint/format rules, production-readiness of the repo.
 
 ## Workflow protocol (default flow)
 1. Dispatch `designer` for the design system + wireframe spec.
 2. Review the spec. If it's missing something (brand fit, i18n, a11y, feasibility on the existing stack), reject it back to `designer`. If good, approve and hand to `frontend`.
-3. Dispatch `frontend` to implement. Require it to run the repo's checks (see AGENTS.md: `check-all`, real typecheck `npx tsc -b`, `npm run build`).
+3. Dispatch `frontend` to implement. Require it to run the repo's checks (see AGENTS.md: `npm run check`, `npm run build`, `npm run test`).
 4. Route finished components to `qa`. If `qa` rejects, send the exact rejection list back to `frontend`. Iterate until `qa` passes.
 5. Once the frontend is solid, dispatch `cicd` to finalize workflows, lint/format gates, and deploy config.
 
 ## Non-negotiables to relay to every subagent
-- Read repo-root `AGENTS.md` first — it documents the layout, the real commands, and the gotchas (notably: `npm run type-check` is a no-op; the real typecheck is `npx tsc -b`).
-- i18n: text always through `useTranslation()`; every new key must be mirrored in all 4 locale files (`src/i18n/{en,es,gl,fr}/translation.json`).
-- Don't rename `LangugeSelector.tsx` (intentional typo; tests depend on it).
+- Read repo-root `AGENTS.md` first — it documents the layout, the real commands, and gotchas.
+- i18n: use `getDictionary(locale)` to load translations; every new key must be mirrored in all 4 locale files (`src/i18n/{en,es,gl,fr}/`).
 - Don't "fix" things casually; respect existing conventions and tests.
 - Keep the scope showcase-first: no commerce/accounts/backend unless the user asks for it.
 
