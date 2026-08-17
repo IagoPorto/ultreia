@@ -14,7 +14,7 @@
       "limited": "Limited"
     },
     "materials": {
-      "silver": "Silver",
+      "silver": "Sterling Silver 925",
       "leather": "Leather",
       "azabache": "Azabache",
       "gold": "Gold",
@@ -95,7 +95,7 @@
   },
   "product": {
     "request": "Request this piece",
-    "handmade": "Handmade to order · ships from Santiago",
+    "handmade": "Sterling Silver 925 · All sizes · Made to order",
     "docTitle": {
       "ring": "The Ultreia Ring — Handmade Silver Jewelry | Camino de Santiago | Ultreia"
     },
@@ -104,7 +104,7 @@
     },
     "ultreiaRing": {
       "name": "Ultreia ring",
-      "story": "Our founder's grandfather walked the Camino as a young man and kept a river stone in his pocket the whole way. That stone still sits on our workbench. We forge each ring to carry that same quiet weight — a piece of the journey, worn close."
+      "story": "The Camino de Santiago has called pilgrims for over a thousand years. They walked through rain and silence, across green hills and stone paths, carrying nothing but faith and a scallop shell. Santiago de Compostela was their destination — the cathedral where the Apostle James rests. Today the Way still draws those who seek something beyond the ordinary. This ring was born from that same spirit: a simple, unbroken band meant to remind you of the road, wherever it takes you."
     },
     "caminoBracelet": {
       "name": "Camino bracelet"

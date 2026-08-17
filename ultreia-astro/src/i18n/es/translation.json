@@ -14,7 +14,7 @@
       "limited": "Edición limitada"
     },
     "materials": {
-      "silver": "Plata",
+      "silver": "Plata de Ley 925",
       "leather": "Cuero",
       "azabache": "Azabache",
       "gold": "Oro",
@@ -95,7 +95,7 @@
   },
   "product": {
     "request": "Solicitar esta pieza",
-    "handmade": "Hecho a mano por encargo · enviamos desde Santiago",
+    "handmade": "Plata de Ley 925 · Todas las tallas · Hecho a mano por encargo",
     "docTitle": {
       "ring": "Anillo Ultreia — Joyería artesanal en plata | Camino de Santiago | Ultreia"
     },
@@ -104,7 +104,7 @@
     },
     "ultreiaRing": {
       "name": "Anillo Ultreia",
-      "story": "El abuelo de nuestro fundador caminó el Camino de joven y llevó una piedra de río en el bolsillo durante todo el camino. Esa piedra aún descansa en nuestro banco de trabajo. Forjamos cada anillo para llevar ese mismo peso silencioso — un trozo del camino, llevado cerca."
+      "story": "El Camino de Santiago ha llamado a peregrinos durante más de mil años. Caminaban bajo la lluvia y el silencio, por colinas verdes y senderos de piedra, sin llevar más que fe y una concha de vieira. Santiago de Compostela era su destino: la catedral donde descansa el Apóstol Santiago. Hoy el Camino sigue atrayendo a quienes buscan algo más allá de lo común. Este anillo nació de ese mismo espíritu: una banda simple e ininterrumpida hecha para recordarte el camino, adonde sea que te lleve."
     },
     "caminoBracelet": {
       "name": "Pulsera Camino"

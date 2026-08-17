@@ -10,10 +10,6 @@ import { getProduct, formatPrice } from '../data/products';
 const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = getDictionary(locale);
 const ring = getProduct('ultreia-ring')!;
-
-const gallery = [
-  { src: '/media/alianza-camino.jpg', alt: t.home.ring.photoAlt },
-];
 ---
 
 <Layout title={t.product.docTitle.ring} description={t.product.metaDescription.ring}>
@@ -62,9 +58,7 @@ const gallery = [
   <!-- Gallery -->
   <Section variant="stone">
     <div class="container product-gallery" data-reveal>
-      {gallery.map((img) => (
-        <img class="product-gallery__img" src={img.src} alt={img.alt} width="600" height="600" loading="lazy" />
-      ))}
+      <img class="product-gallery__img" src="/media/alianza-camino.jpg" alt={t.home.ring.photoAlt} width="600" height="600" loading="lazy" />
     </div>
   </Section>
 </Layout>

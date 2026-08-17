@@ -26,7 +26,7 @@ export const products: Product[] = [
     slug: 'ultreia-ring',
     nameKey: 'ultreiaRing',
     category: 'rings',
-    price: 40,
+    price: 46.9,
     materials: ['silver'],
     image: '/media/alianza-camino-foto-principal.jpg',
     badge: 'bestseller',

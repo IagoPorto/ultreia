@@ -14,7 +14,7 @@
       "limited": "Edición limitada"
     },
     "materials": {
-      "silver": "Prata",
+      "silver": "Prata de Lei 925",
       "leather": "Coiro",
       "azabache": "Azabache",
       "gold": "Ouro",
@@ -95,7 +95,7 @@
   },
   "product": {
     "request": "Solicitar esta peza",
-    "handmade": "Feito a man por encarga · enviamos desde Santiago",
+    "handmade": "Prata de Lei 925 · Todas as tallas · Feito a man por encargo",
     "docTitle": {
       "ring": "Anel Ultreia — Xoiaría artesanal en prata | Camiño de Santiago | Ultreia"
     },
@@ -104,7 +104,7 @@
     },
     "ultreiaRing": {
       "name": "Anel Ultreia",
-      "story": "O avó do noso fundador camiñou o Camiño de mozo e levou unha pedra de río no peto durante todo o camiño. Esa pedra aínda descansa no noso banco de traballo. Forxamos cada anel para levar ese mesmo peso silencioso — un trozo do camiño, levado preto."
+      "story": "O Camino de Santiago chamou a peregrinos durante máis de mil anos. Caminaban baixo a chuvia e o silencio, por colinas verdes e sendeiros de pedra, sen levar máis que fe e unha concha de vieira. Santiago de Compostela era o seu destino: a catedral onde descansa o Apóstolo Santiago. Hoxe o Camino segue atraendo a quen buscan algo máis alá do común. Este anilo naceu dese mesmo espírito: unha banda simple e ininterrompida feita para recordarche o camiño, onde sexa que te leve."
     },
     "caminoBracelet": {
       "name": "Pulseira Camiño"
