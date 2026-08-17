@@ -1,0 +1,159 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from './Section.astro';
+import Button from './Button.astro';
+import Link from './Link.astro';
+import Waymark from './Waymark.astro';
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { getProduct, formatPrice } from '../data/products';
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+const ring = getProduct('ultreia-ring')!;
+
+const gallery = [
+  { src: '/media/alianza-camino.jpg', alt: t.home.ring.photoAlt },
+];
+---
+
+<Layout title={t.product.docTitle.ring} description={t.product.metaDescription.ring}>
+  <!-- Hero image -->
+  <div class="product-hero band-dark">
+    <div class="container product-hero__inner">
+      <Link href={localizedPath(locale, '/')}>{t.nav.collections}</Link>
+      <img
+        class="product-hero__img"
+        src={ring.image}
+        alt={t.home.ring.photoAlt}
+        width="1080"
+        height="1080"
+      />
+    </div>
+  </div>
+
+  <!-- Product info -->
+  <Section variant="light">
+    <div class="container product-info" data-reveal>
+      <Waymark number="01" label={ring.category} />
+      <h1 class="display-xl product-info__name">{t.product.ultreiaRing.name}</h1>
+      <p class="product-info__price">{formatPrice(locale, ring.price)}</p>
+      <p class="body-sm product-info__materials">
+        {ring.materials.map((m) => t.common.materials[m]).join(' · ')}
+      </p>
+      <p class="body-sm product-info__note">{t.product.handmade}</p>
+      <div class="product-info__cta">
+        <Button variant="gold" size="lg" href={localizedPath(locale, '/contact')}>
+          {t.product.request}
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Story -->
+  <Section variant="dark">
+    <div class="container product-story" data-reveal>
+      <Waymark number="✦" label={t.home.ring.accent} />
+      <blockquote class="product-story__text">
+        <p class="body-lg">{t.product.ultreiaRing.story}</p>
+      </blockquote>
+    </div>
+  </Section>
+
+  <!-- Gallery -->
+  <Section variant="stone">
+    <div class="container product-gallery" data-reveal>
+      {gallery.map((img) => (
+        <img class="product-gallery__img" src={img.src} alt={img.alt} width="600" height="600" loading="lazy" />
+      ))}
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .product-hero {
+    padding-block: var(--layout-section-padding-mobile);
+  }
+
+  .product-hero__inner {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+  }
+
+  .product-hero__img {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+  }
+
+  .product-info {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    text-align: center;
+    max-width: var(--layout-prose-max);
+    margin-inline: auto;
+  }
+
+  .product-info__name {
+    color: var(--color-text-primary);
+  }
+
+  .product-info__price {
+    font-family: var(--font-display);
+    font-size: var(--type-display-lg);
+    color: var(--color-text-gold);
+  }
+
+  .product-info__materials {
+    color: var(--color-text-muted-strong);
+    text-transform: capitalize;
+  }
+
+  .product-info__note {
+    color: var(--color-text-muted);
+  }
+
+  .product-info__cta {
+    margin-top: var(--space-2);
+  }
+
+  .product-gallery {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+  }
+
+  .product-gallery__img {
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+
+  .product-story {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+    text-align: center;
+    max-width: var(--layout-prose-max);
+    margin-inline: auto;
+  }
+
+  .product-story__text {
+    border: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-primary);
+    font-style: normal;
+  }
+
+  @media (min-width: 1024px) {
+    .product-hero {
+      padding-block: var(--layout-section-padding-desktop);
+    }
+  }
+</style>
