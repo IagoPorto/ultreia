@@ -42,7 +42,10 @@ export function initMouseFollower() {
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
-    if (!target?.closest('.wordmark')) return;
+    const wordmark = target?.closest('.wordmark') as HTMLAnchorElement | null;
+    if (!wordmark) return;
+
+    event.preventDefault();
 
     const count = (Number(localStorage.getItem(LS_KEY)) || 0) + 1;
     localStorage.setItem(LS_KEY, String(count));
@@ -53,8 +56,9 @@ export function initMouseFollower() {
     }, 2000);
 
     if (count >= 3 && !active) {
-      event.preventDefault();
       activate();
+    } else {
+      window.location.href = wordmark.href;
     }
   });
 
