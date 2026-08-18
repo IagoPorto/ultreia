@@ -19,6 +19,7 @@ export interface Product {
   /** Public asset path; rendered at 4:5 */
   image: string;
   badge?: Badge;
+  cardAlign?: 'left' | 'right';
 }
 
 export const products: Product[] = [
@@ -44,8 +45,9 @@ export const products: Product[] = [
     nameKey: 'azabachePendant',
     category: 'pendants',
     price: 60,
-    materials: ['azabache', 'silver'],
+    materials: ['leather', 'silver'],
     image: '/media/collar-camino.jpg',
+    cardAlign: 'left',
   },
 ];
 
