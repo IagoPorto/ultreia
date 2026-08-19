@@ -63,8 +63,8 @@ const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES'
 /* ---- Structured data (JSON-LD) ---- */
 
 const isHome = route === '/';
-const isRing = /^\/products\/ultreia-ring\/?$/.test(route);
-const ring = getProduct('ultreia-ring');
+const currentProductSlugMatch = route.match(/^\/products\/([^/]+)\/?$/);
+const currentProduct = currentProductSlugMatch ? getProduct(currentProductSlugMatch[1]) : null;
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -94,19 +94,18 @@ const jsonLd: Record<string, unknown>[] = [
   },
 ];
 
-// Product schema lives on Home only; the Product Detail page gets its own
-// (richer) schema when built.
-if (isHome && ring) {
+const homeRing = getProduct('ultreia-ring');
+if (isHome && homeRing) {
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: t.home.ring.name,
-    image: new URL(ring.image, SITE_URL).toString(),
+    image: new URL(homeRing.image, SITE_URL).toString(),
     description: t.home.ring.lead,
     brand: { '@type': 'Brand', name: 'Ultreia' },
     offers: {
       '@type': 'Offer',
-      price: String(ring.price),
+      price: String(homeRing.price),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/MakeToOrder',
       url: new URL('/products/ultreia-ring', SITE_URL).toString(),
@@ -114,22 +113,23 @@ if (isHome && ring) {
   });
 }
 
-if (isRing && ring) {
-  const ringUrl = new URL('/products/ultreia-ring', SITE_URL).toString();
-  const ringImage = new URL(ring.image, SITE_URL).toString();
+if (currentProduct) {
+  const productUrl = new URL(localizedPath(locale, `/products/${currentProduct.slug}`), SITE_URL).toString();
+  const productImage = new URL(currentProduct.image, SITE_URL).toString();
+  const productDict = t.product[currentProduct.nameKey];
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: t.product.ultreiaRing.name,
-    image: ringImage,
-    description: t.product.metaDescription.ring,
+    name: productDict.name,
+    image: productImage,
+    description: productDict.metaDescription,
     brand: { '@type': 'Brand', name: 'Ultreia' },
     offers: {
       '@type': 'Offer',
-      price: String(ring.price),
+      price: String(currentProduct.price),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/MakeToOrder',
-      url: ringUrl,
+      url: productUrl,
     },
   });
   jsonLd.push({
@@ -145,8 +145,8 @@ if (isRing && ring) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: t.product.ultreiaRing.name,
-        item: ringUrl,
+        name: productDict.name,
+        item: productUrl,
       },
     ],
   });
