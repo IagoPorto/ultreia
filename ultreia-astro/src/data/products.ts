@@ -37,6 +37,8 @@ export interface Product {
   image: string;
   badge?: Badge;
   cardAlign?: 'left' | 'right';
+  /** Optional gallery images for Etapa 04 (hidden when absent) */
+  gallery?: string[];
 }
 
 export const products: Product[] = [
@@ -48,6 +50,7 @@ export const products: Product[] = [
     materials: ['silver'],
     image: '/media/alianza-camino-foto-principal.jpg',
     badge: 'bestseller',
+    gallery: ['/media/alianza-camino-parte-de-atrás.jpg', '/media/artesania4.jpg'],
   },
   {
     slug: 'camino-bracelet',
