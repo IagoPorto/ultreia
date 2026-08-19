@@ -160,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Colgante de azabache"
+    },
+    "botafumeiroCharm": {
+      "name": "Charm Botafumeiro"
+    },
+    "caminoChainNecklace": {
+      "name": "Collar cadena Camino"
+    },
+    "goldCrossPendant": {
+      "name": "Cruz de oro"
+    },
+    "shellCufflinks": {
+      "name": "Gemelos de concha"
+    },
+    "shellDropBracelet": {
+      "name": "Pulsera colgante de concha"
+    },
+    "shellThreadBracelet": {
+      "name": "Pulsera concha con hilos"
+    },
+    "crossShellBracelet": {
+      "name": "Pulsera cruz y concha"
+    },
+    "leatherShellBracelet": {
+      "name": "Pulsera cuero y concha"
+    },
+    "blueRectangularBracelet": {
+      "name": "Pulsera rectangular azul"
+    },
+    "rectangularBracelet": {
+      "name": "Pulsera rectangular"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Pulsera con charms"
+    },
+    "allShellsBracelet": {
+      "name": "Pulsera todo conchas"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Pulsera conchas y azabache"
+    },
+    "tripleShellsBracelet": {
+      "name": "Pulsera triple conchas"
     }
   },
   "notFound": {

@@ -160,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Pendentif azabache"
+    },
+    "botafumeiroCharm": {
+      "name": "Charm Botafumeiro"
+    },
+    "caminoChainNecklace": {
+      "name": "Collier chaîne Camino"
+    },
+    "goldCrossPendant": {
+      "name": "Croix dorée"
+    },
+    "shellCufflinks": {
+      "name": "Manchettes coquille"
+    },
+    "shellDropBracelet": {
+      "name": "Bracelet pendentif coquille"
+    },
+    "shellThreadBracelet": {
+      "name": "Bracelet coquille fils"
+    },
+    "crossShellBracelet": {
+      "name": "Bracelet croix et coquille"
+    },
+    "leatherShellBracelet": {
+      "name": "Bracelet cuir et coquille"
+    },
+    "blueRectangularBracelet": {
+      "name": "Bracelet rectangulaire bleu"
+    },
+    "rectangularBracelet": {
+      "name": "Bracelet rectangulaire"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Bracelet à charms"
+    },
+    "allShellsBracelet": {
+      "name": "Bracelet toutes coquilles"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Bracelet coquilles et azabache"
+    },
+    "tripleShellsBracelet": {
+      "name": "Bracelet triple coquilles"
     }
   },
   "notFound": {

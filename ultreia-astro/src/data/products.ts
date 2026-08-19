@@ -2,12 +2,29 @@
  * Static product data (DESIGN_SYSTEM.md §12.3, adapted to Astro).
  * Locale-neutral: display copy lives in the i18n dictionaries under `product.<slug>.name`.
  */
-export type Category = 'rings' | 'bracelets' | 'pendants' | 'earrings';
+export type Category = 'rings' | 'bracelets' | 'pendants' | 'earrings' | 'charms' | 'cufflinks';
 export type Material = 'silver' | 'leather' | 'azabache' | 'gold' | 'steel';
 export type Badge = 'new' | 'bestseller' | 'limited';
 
 /** Key into `product.<nameKey>.name` in the i18n dictionaries (§12.4). */
-export type ProductNameKey = 'ultreiaRing' | 'caminoBracelet' | 'azabachePendant';
+export type ProductNameKey =
+  | 'ultreiaRing'
+  | 'caminoBracelet'
+  | 'azabachePendant'
+  | 'botafumeiroCharm'
+  | 'caminoChainNecklace'
+  | 'goldCrossPendant'
+  | 'shellCufflinks'
+  | 'shellDropBracelet'
+  | 'shellThreadBracelet'
+  | 'crossShellBracelet'
+  | 'leatherShellBracelet'
+  | 'blueRectangularBracelet'
+  | 'rectangularBracelet'
+  | 'pandoraCharmBracelet'
+  | 'allShellsBracelet'
+  | 'shellsAzabacheBracelet'
+  | 'tripleShellsBracelet';
 
 export interface Product {
   slug: string;
@@ -48,6 +65,118 @@ export const products: Product[] = [
     materials: ['leather', 'silver'],
     image: '/media/collar-camino.jpg',
     cardAlign: 'left',
+  },
+  {
+    slug: 'botafumeiro-charm',
+    nameKey: 'botafumeiroCharm',
+    category: 'charms',
+    price: 25,
+    materials: ['silver'],
+    image: '/media/charm-botafumeiro.jpg',
+  },
+  {
+    slug: 'camino-chain-necklace',
+    nameKey: 'caminoChainNecklace',
+    category: 'pendants',
+    price: 55,
+    materials: ['silver'],
+    image: '/media/collar-camino-cadena.jpg',
+  },
+  {
+    slug: 'gold-cross-pendant',
+    nameKey: 'goldCrossPendant',
+    category: 'pendants',
+    price: 75,
+    materials: ['gold'],
+    image: '/media/cruz-oro-rubis-sintetico.jpg',
+  },
+  {
+    slug: 'shell-cufflinks',
+    nameKey: 'shellCufflinks',
+    category: 'cufflinks',
+    price: 45,
+    materials: ['silver'],
+    image: '/media/gemelos-concha.jpg',
+  },
+  {
+    slug: 'shell-drop-bracelet',
+    nameKey: 'shellDropBracelet',
+    category: 'bracelets',
+    price: 52,
+    materials: ['silver'],
+    image: '/media/pulsera-cadena-colgate-concha.jpg',
+  },
+  {
+    slug: 'shell-thread-bracelet',
+    nameKey: 'shellThreadBracelet',
+    category: 'bracelets',
+    price: 38,
+    materials: ['silver'],
+    image: '/media/pulsera-concha-hilos.jpg',
+  },
+  {
+    slug: 'cross-shell-bracelet',
+    nameKey: 'crossShellBracelet',
+    category: 'bracelets',
+    price: 58,
+    materials: ['silver', 'azabache'],
+    image: '/media/pulsera-con-cruz-concha-bota-fumeiro.jpg',
+  },
+  {
+    slug: 'leather-shell-bracelet',
+    nameKey: 'leatherShellBracelet',
+    category: 'bracelets',
+    price: 42,
+    materials: ['leather', 'silver'],
+    image: '/media/pulsera-cuero-concha.jpg',
+  },
+  {
+    slug: 'blue-rectangular-bracelet',
+    nameKey: 'blueRectangularBracelet',
+    category: 'bracelets',
+    price: 48,
+    materials: ['silver'],
+    image: '/media/pulsera-rectangular-azul.jpg',
+  },
+  {
+    slug: 'rectangular-bracelet',
+    nameKey: 'rectangularBracelet',
+    category: 'bracelets',
+    price: 48,
+    materials: ['silver'],
+    image: '/media/pulsera-rectangular.jpg',
+  },
+  {
+    slug: 'pandora-charm-bracelet',
+    nameKey: 'pandoraCharmBracelet',
+    category: 'bracelets',
+    price: 65,
+    materials: ['silver'],
+    image: '/media/pulsera-tipo-pandora-con-charms.jpg',
+  },
+  {
+    slug: 'all-shells-bracelet',
+    nameKey: 'allShellsBracelet',
+    category: 'bracelets',
+    price: 50,
+    materials: ['silver'],
+    image: '/media/pulsera-todo-conchas.jpg',
+  },
+  {
+    slug: 'shells-azabache-bracelet',
+    nameKey: 'shellsAzabacheBracelet',
+    category: 'bracelets',
+    price: 55,
+    materials: ['silver', 'azabache'],
+    image: '/media/pulsera-todo-conchas-mas-azabache.jpg',
+  },
+  {
+    slug: 'triple-shells-bracelet',
+    nameKey: 'tripleShellsBracelet',
+    category: 'bracelets',
+    price: 52,
+    materials: ['silver'],
+    image: '/media/pulsera-triple-conchas.jpg',
   },
 ];
 

@@ -160,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Colgante de azabache"
+    },
+    "botafumeiroCharm": {
+      "name": "Charm Botafumeiro"
+    },
+    "caminoChainNecklace": {
+      "name": "Colar cadea Camiño"
+    },
+    "goldCrossPendant": {
+      "name": "Cruz de ouro"
+    },
+    "shellCufflinks": {
+      "name": "Xemelos de cuncha"
+    },
+    "shellDropBracelet": {
+      "name": "Pulseira colgante de cuncha"
+    },
+    "shellThreadBracelet": {
+      "name": "Pulseira cuncha con fíos"
+    },
+    "crossShellBracelet": {
+      "name": "Pulseira cruz e cuncha"
+    },
+    "leatherShellBracelet": {
+      "name": "Pulseira coiro e cuncha"
+    },
+    "blueRectangularBracelet": {
+      "name": "Pulseira rectangular azul"
+    },
+    "rectangularBracelet": {
+      "name": "Pulseira rectangular"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Pulseira con charms"
+    },
+    "allShellsBracelet": {
+      "name": "Pulseira todo cunchas"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Pulseira cunchas e azabache"
+    },
+    "tripleShellsBracelet": {
+      "name": "Pulseira tripla cunchas"
     }
   },
   "notFound": {

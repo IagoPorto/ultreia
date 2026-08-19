@@ -160,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Azabache pendant"
+    },
+    "botafumeiroCharm": {
+      "name": "Botafumeiro charm"
+    },
+    "caminoChainNecklace": {
+      "name": "Camino chain necklace"
+    },
+    "goldCrossPendant": {
+      "name": "Gold cross pendant"
+    },
+    "shellCufflinks": {
+      "name": "Shell cufflinks"
+    },
+    "shellDropBracelet": {
+      "name": "Shell drop bracelet"
+    },
+    "shellThreadBracelet": {
+      "name": "Shell thread bracelet"
+    },
+    "crossShellBracelet": {
+      "name": "Cross & shell bracelet"
+    },
+    "leatherShellBracelet": {
+      "name": "Leather shell bracelet"
+    },
+    "blueRectangularBracelet": {
+      "name": "Blue rectangular bracelet"
+    },
+    "rectangularBracelet": {
+      "name": "Rectangular bracelet"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Charm bracelet"
+    },
+    "allShellsBracelet": {
+      "name": "All-shells bracelet"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Shells & azabache bracelet"
+    },
+    "tripleShellsBracelet": {
+      "name": "Triple shells bracelet"
     }
   },
   "notFound": {
