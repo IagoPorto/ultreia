@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Collections — Handmade Camino Jewelry | Ultreia",
+    "metaDescription": "Explore all Ultreia jewelry collections — handmade rings, bracelets and pendants in sterling silver, leather and azabache, inspired by the Camino de Santiago.",
+    "waymark": "The collections",
+    "title": "All pieces",
+    "lead": "Every piece is forged by hand in our Santiago de Compostela workshop — silver, leather and azabache for the pilgrim's journey."
+  },
   "product": {
     "request": "Request this piece",
     "madeToOrder": "Made to order",

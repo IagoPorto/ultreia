@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Colección — Joyería artesanal del Camino | Ultreia",
+    "metaDescription": "Explora todas las colecciones de joyería Ultreia — anillos, pulseras y colgantes hechos a mano en plata de ley, cuero y azabache, inspirados en el Camino de Santiago.",
+    "waymark": "La colección",
+    "title": "Todas las piezas",
+    "lead": "Cada pieza se forja a mano en nuestro taller de Santiago de Compostela — plata, cuero y azabache para el camino del peregrino."
+  },
   "product": {
     "request": "Solicitar esta pieza",
     "madeToOrder": "Hecho a encargo",

@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Coleccións — Xoiaría artesanal do Camiño | Ultreia",
+    "metaDescription": "Explora todas as coleccións de xoiaría Ultreia — aneis, pulseiras e colgantes feitos a man en prata de lei, coiro e azabache, inspirados no Camiño de Santiago.",
+    "waymark": "As coleccións",
+    "title": "Todas as pezas",
+    "lead": "Cada peza cósease a man no noso obradoiro de Santiago de Compostela — prata, coiro e azabache para o camiño do peregrino."
+  },
   "product": {
     "request": "Solicitar esta peza",
     "madeToOrder": "Feito a encargo",
