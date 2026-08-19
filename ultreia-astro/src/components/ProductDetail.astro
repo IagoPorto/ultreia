@@ -9,12 +9,20 @@ import Scallop from './Scallop.astro';
 import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
 import { getProduct, formatPrice } from '../data/products';
 
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+
 const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = getDictionary(locale);
-const ring = getProduct('ultreia-ring')!;
+const product = getProduct(slug)!;
 const contactHref = localizedPath(locale, '/contact');
 const collectionsHref = localizedPath(locale, '/collections');
 const aboutHref = localizedPath(locale, '/about-us');
+
+const productDict = t.product[product.nameKey];
 
 const trustCards = [
   { title: t.product.trust.handmadeBadge, detail: t.product.trust.handmadeDetail },
@@ -23,35 +31,34 @@ const trustCards = [
 ];
 
 const specs = [
-  { label: t.product.specs.material, value: t.product.specsValues.material },
-  { label: t.product.specs.sizes, value: t.product.specsValues.sizes },
-  { label: t.product.specs.origin, value: t.product.specsValues.origin },
-  { label: t.product.specs.care, value: t.product.specsValues.care },
+  { label: t.product.specs.material, value: productDict.specs.material },
+  { label: t.product.specs.sizes, value: productDict.specs.sizes },
+  { label: t.product.specs.origin, value: productDict.specs.origin },
+  { label: t.product.specs.care, value: productDict.specs.care },
 ];
 
-const galleryImages = [
-  { src: '/media/alianza-camino-foto-principal.jpg', alt: t.home.ring.photoAlt },
-  { src: '/media/alianza-camino-parte-de-atrás.jpg', alt: t.home.ring.photoAlt },
-  { src: '/media/artesania4.jpg', alt: t.home.ring.photoAlt },
-];
+const galleryImages = product.gallery?.map((src) => ({
+  src,
+  alt: productDict.photoAlt,
+}));
 ---
 
-<Layout title={t.product.docTitle.ring} description={t.product.metaDescription.ring}>
+<Layout title={productDict.docTitle} description={productDict.metaDescription}>
   <!-- Etapa 01 · Hero Split -->
   <section class="pd-hero band-dark">
-    <div class="container pd-hero__grid">
+    <div class:list={['container', 'pd-hero__grid', product.cardAlign === 'left' && 'pd-hero__grid--reversed']}>
       <div class="pd-hero__copy">
         <Link href={collectionsHref}>{t.nav.collections}</Link>
         <Waymark number="01" label={t.home.ring.waymark} />
         <h1 class="display-2xl pd-hero__name">
-          {t.product.ultreiaRing.name} <em class="pd-hero__accent">{t.home.ring.accent}</em>
+          {productDict.name} <em class="pd-hero__accent">{productDict.heroAccent}</em>
         </h1>
-        <p class="display-lg pd-hero__price">{formatPrice(locale, ring.price)}</p>
+        <p class="display-lg pd-hero__price">{formatPrice(locale, product.price)}</p>
         <p class="body-sm pd-hero__materials">
-          {ring.materials.map((m) => t.common.materials[m]).join(' · ')}
+          {product.materials.map((m) => t.common.materials[m]).join(' · ')}
         </p>
         <p class="body-xs pd-hero__note">{t.product.madeToOrder}</p>
-        {ring.badge && <span class="pd-hero__badge">{t.common.badges[ring.badge]}</span>}
+        {product.badge && <span class="pd-hero__badge">{t.common.badges[product.badge]}</span>}
         <div class="pd-hero__ctas">
           <Button variant="gold" size="lg" href={contactHref}>{t.product.request}</Button>
           <Button variant="ghost" size="lg" href={collectionsHref}>{t.home.ring.ctaGhost}</Button>
@@ -61,7 +68,7 @@ const galleryImages = [
       <div class="pd-hero__media">
         <div class="pd-hero__frame" aria-hidden="true"></div>
         <Scallop size={96} watermark class="pd-hero__watermark" />
-        <img class="pd-hero__img" src={ring.image} alt={t.home.ring.photoAlt} width="800" height="800" />
+        <img class="pd-hero__img" src={product.image} alt={productDict.photoAlt} width="800" height="800" />
       </div>
     </div>
   </section>
@@ -100,23 +107,25 @@ const galleryImages = [
       <div class="pd-story__copy">
         <Waymark number="03" label={t.product.story.waymark} />
         <h2 class="display-xl pd-story__title">{t.product.story.title}</h2>
-        <p class="body-lg pd-story__lead">{t.product.ultreiaRing.story}</p>
+        <p class="body-lg pd-story__lead">{productDict.story}</p>
         <Link href={aboutHref}>{t.home.story.link}</Link>
       </div>
     </div>
   </Section>
 
-  <!-- Etapa 04 · Gallery -->
-  <Section variant="dark">
-    <div class="container pd-gallery" data-reveal>
-      <Waymark number="04" label={t.product.gallery.waymark} />
-      <div class="pd-gallery__strip">
-        {galleryImages.map((img) => (
-          <img class="pd-gallery__img" src={img.src} alt={img.alt} width="600" height="600" loading="lazy" />
-        ))}
+  <!-- Etapa 04 · Gallery (conditional) -->
+  {galleryImages && galleryImages.length > 0 && (
+    <Section variant="dark">
+      <div class="container pd-gallery" data-reveal>
+        <Waymark number="04" label={t.product.gallery.waymark} />
+        <div class="pd-gallery__strip">
+          {galleryImages.map((img) => (
+            <img class="pd-gallery__img" src={img.src} alt={img.alt} width="600" height="600" loading="lazy" />
+          ))}
+        </div>
       </div>
-    </div>
-  </Section>
+    </Section>
+  )}
 
   <!-- Etapa 05 · Final CTA -->
   <Section variant="dark">
@@ -369,8 +378,23 @@ const galleryImages = [
       padding-block: var(--space-9);
     }
 
+    .pd-hero__grid--reversed {
+      grid-template-columns: 7fr 5fr;
+    }
+
+    .pd-hero__grid--reversed .pd-hero__media {
+      order: -1;
+    }
+
     .pd-hero__media {
       margin-inline-end: calc(
+        -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
+      );
+    }
+
+    .pd-hero__grid--reversed .pd-hero__media {
+      margin-inline-end: 0;
+      margin-inline-start: calc(
         -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
       );
     }
