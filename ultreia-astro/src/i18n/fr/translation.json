@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Collections — Bijoux artisanaux du Camino | Ultreia",
+    "metaDescription": "Découvrez toutes les collections de bijoux Ultreia — bagues, bracelets et pendentifs faits main en argent sterling, cuir et azabache, inspirés du Camino de Santiago.",
+    "waymark": "Les collections",
+    "title": "Toutes les pièces",
+    "lead": "Chaque pièce est forgée à la main dans notre atelier de Santiago de Compostela — argent, cuir et azabache pour le chemin du pèlerin."
+  },
   "product": {
     "request": "Demander cette pièce",
     "madeToOrder": "Fabriqué sur commande",
@@ -153,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Pendentif azabache"
+    },
+    "botafumeiroCharm": {
+      "name": "Charm Botafumeiro"
+    },
+    "caminoChainNecklace": {
+      "name": "Collier chaîne Camino"
+    },
+    "goldCrossPendant": {
+      "name": "Croix dorée"
+    },
+    "shellCufflinks": {
+      "name": "Manchettes coquille"
+    },
+    "shellDropBracelet": {
+      "name": "Bracelet pendentif coquille"
+    },
+    "shellThreadBracelet": {
+      "name": "Bracelet coquille fils"
+    },
+    "crossShellBracelet": {
+      "name": "Bracelet croix et coquille"
+    },
+    "leatherShellBracelet": {
+      "name": "Bracelet cuir et coquille"
+    },
+    "blueRectangularBracelet": {
+      "name": "Bracelet rectangulaire bleu"
+    },
+    "rectangularBracelet": {
+      "name": "Bracelet rectangulaire"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Bracelet à charms"
+    },
+    "allShellsBracelet": {
+      "name": "Bracelet toutes coquilles"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Bracelet coquilles et azabache"
+    },
+    "tripleShellsBracelet": {
+      "name": "Bracelet triple coquilles"
     }
   },
   "notFound": {

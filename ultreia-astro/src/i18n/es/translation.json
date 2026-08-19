@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Colección — Joyería artesanal del Camino | Ultreia",
+    "metaDescription": "Explora todas las colecciones de joyería Ultreia — anillos, pulseras y colgantes hechos a mano en plata de ley, cuero y azabache, inspirados en el Camino de Santiago.",
+    "waymark": "La colección",
+    "title": "Todas las piezas",
+    "lead": "Cada pieza se forja a mano en nuestro taller de Santiago de Compostela — plata, cuero y azabache para el camino del peregrino."
+  },
   "product": {
     "request": "Solicitar esta pieza",
     "madeToOrder": "Hecho a encargo",
@@ -153,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Colgante de azabache"
+    },
+    "botafumeiroCharm": {
+      "name": "Charm Botafumeiro"
+    },
+    "caminoChainNecklace": {
+      "name": "Collar cadena Camino"
+    },
+    "goldCrossPendant": {
+      "name": "Cruz de oro"
+    },
+    "shellCufflinks": {
+      "name": "Gemelos de concha"
+    },
+    "shellDropBracelet": {
+      "name": "Pulsera colgante de concha"
+    },
+    "shellThreadBracelet": {
+      "name": "Pulsera concha con hilos"
+    },
+    "crossShellBracelet": {
+      "name": "Pulsera cruz y concha"
+    },
+    "leatherShellBracelet": {
+      "name": "Pulsera cuero y concha"
+    },
+    "blueRectangularBracelet": {
+      "name": "Pulsera rectangular azul"
+    },
+    "rectangularBracelet": {
+      "name": "Pulsera rectangular"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Pulsera con charms"
+    },
+    "allShellsBracelet": {
+      "name": "Pulsera todo conchas"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Pulsera conchas y azabache"
+    },
+    "tripleShellsBracelet": {
+      "name": "Pulsera triple conchas"
     }
   },
   "notFound": {

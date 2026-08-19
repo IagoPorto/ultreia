@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { getProduct, products, formatPrice, featuredProducts } from '../products';
 import en from '../../i18n/en/translation.json';
 
-const categories = ['rings', 'bracelets', 'pendants', 'earrings'];
+const categories = ['rings', 'bracelets', 'pendants', 'earrings', 'charms', 'cufflinks'];
 const materials = ['silver', 'leather', 'azabache', 'gold', 'steel'];
 const badges = ['new', 'bestseller', 'limited'];
 

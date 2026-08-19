@@ -102,6 +102,13 @@
       ]
     }
   },
+  "collections": {
+    "docTitle": "Collections — Handmade Camino Jewelry | Ultreia",
+    "metaDescription": "Explore all Ultreia jewelry collections — handmade rings, bracelets and pendants in sterling silver, leather and azabache, inspired by the Camino de Santiago.",
+    "waymark": "The collections",
+    "title": "All pieces",
+    "lead": "Every piece is forged by hand in our Santiago de Compostela workshop — silver, leather and azabache for the pilgrim's journey."
+  },
   "product": {
     "request": "Request this piece",
     "madeToOrder": "Made to order",
@@ -153,6 +160,48 @@
     },
     "azabachePendant": {
       "name": "Azabache pendant"
+    },
+    "botafumeiroCharm": {
+      "name": "Botafumeiro charm"
+    },
+    "caminoChainNecklace": {
+      "name": "Camino chain necklace"
+    },
+    "goldCrossPendant": {
+      "name": "Gold cross pendant"
+    },
+    "shellCufflinks": {
+      "name": "Shell cufflinks"
+    },
+    "shellDropBracelet": {
+      "name": "Shell drop bracelet"
+    },
+    "shellThreadBracelet": {
+      "name": "Shell thread bracelet"
+    },
+    "crossShellBracelet": {
+      "name": "Cross & shell bracelet"
+    },
+    "leatherShellBracelet": {
+      "name": "Leather shell bracelet"
+    },
+    "blueRectangularBracelet": {
+      "name": "Blue rectangular bracelet"
+    },
+    "rectangularBracelet": {
+      "name": "Rectangular bracelet"
+    },
+    "pandoraCharmBracelet": {
+      "name": "Charm bracelet"
+    },
+    "allShellsBracelet": {
+      "name": "All-shells bracelet"
+    },
+    "shellsAzabacheBracelet": {
+      "name": "Shells & azabache bracelet"
+    },
+    "tripleShellsBracelet": {
+      "name": "Triple shells bracelet"
     }
   },
   "notFound": {
