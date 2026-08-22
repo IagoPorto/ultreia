@@ -6,6 +6,7 @@ import { SITE_URL } from './src/config.ts';
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  prefetch: true,
   i18n: {
     locales: ['en', 'es', 'gl', 'fr'],
     defaultLocale: 'en',
