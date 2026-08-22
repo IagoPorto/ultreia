@@ -39,6 +39,8 @@ export interface Product {
   cardAlign?: 'left' | 'right';
   /** Optional gallery images for Etapa 04 (hidden when absent) */
   gallery?: string[];
+  /** Slugs listed here are hidden from collections grids. */
+  variants?: string[];
 }
 
 export const products: Product[] = [
@@ -148,6 +150,7 @@ export const products: Product[] = [
     price: 48,
     materials: ['silver'],
     image: '/media/pulsera-rectangular.jpg',
+    variants: ['blue-rectangular-bracelet'],
   },
   {
     slug: 'pandora-charm-bracelet',
