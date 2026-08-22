@@ -112,6 +112,11 @@
   "product": {
     "request": "Demander cette pièce",
     "madeToOrder": "Fabriqué sur commande",
+    "variants": {
+      "label": "Coloris",
+      "silver": "Argent",
+      "blue": "Bleu cobalt"
+    },
     "trust": {
       "shipping": "Livraison mondiale",
       "shippingDetail": "Livraison gratuite pour les commandes de plus de 50 €. Livré aux pèlerins du monde entier.",

@@ -112,6 +112,11 @@
   "product": {
     "request": "Request this piece",
     "madeToOrder": "Made to order",
+    "variants": {
+      "label": "Colorway",
+      "silver": "Silver",
+      "blue": "Cobalt blue"
+    },
     "trust": {
       "shipping": "Ships worldwide",
       "shippingDetail": "Free shipping on orders over €50. Delivered to pilgrims everywhere.",

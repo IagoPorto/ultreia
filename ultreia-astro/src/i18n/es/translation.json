@@ -112,6 +112,11 @@
   "product": {
     "request": "Solicitar esta pieza",
     "madeToOrder": "Hecho a encargo",
+    "variants": {
+      "label": "Color",
+      "silver": "Plata",
+      "blue": "Azul cobalto"
+    },
     "trust": {
       "shipping": "Envío internacional",
       "shippingDetail": "Envío gratuito en pedidos superiores a 50 €. Entregamos a peregrinos de todo el mundo.",
