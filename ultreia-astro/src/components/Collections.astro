@@ -8,6 +8,10 @@ import { products } from '../data/products';
 
 const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = getDictionary(locale);
+
+// Colorway siblings listed in another product's `variants` are hidden here.
+const variantSlugs = new Set(products.flatMap((product) => product.variants ?? []));
+const collectionProducts = products.filter((product) => !variantSlugs.has(product.slug));
 ---
 
 <Layout title={t.collections.docTitle} description={t.collections.metaDescription}>
@@ -17,7 +21,7 @@ const t = getDictionary(locale);
         {t.collections.title}
       </SectionHead>
       <div class="collections-grid">
-        {products.map((product) => <ProductCard product={product} />)}
+        {collectionProducts.map((product) => <ProductCard product={product} />)}
       </div>
     </div>
   </Section>
