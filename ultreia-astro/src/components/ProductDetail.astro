@@ -6,6 +6,7 @@ import Link from './Link.astro';
 import Waymark from './Waymark.astro';
 import Arrow from './Arrow.astro';
 import Scallop from './Scallop.astro';
+import VariantSelector from './VariantSelector.astro';
 import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
 import { getProduct, formatPrice } from '../data/products';
 
@@ -58,6 +59,7 @@ const galleryImages = product.gallery?.map((src) => ({
           {product.materials.map((m) => t.common.materials[m]).join(' · ')}
         </p>
         <p class="body-xs pd-hero__note">{t.product.madeToOrder}</p>
+        <VariantSelector product={product} />
         {product.badge && <span class="pd-hero__badge">{t.common.badges[product.badge]}</span>}
         <div class="pd-hero__ctas">
           <Button variant="gold" size="lg" href={contactHref}>{t.product.request}</Button>

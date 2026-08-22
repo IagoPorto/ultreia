@@ -1,0 +1,108 @@
+---
+import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { products, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = getDictionary(locale);
+
+// ponytail: slug→colorway-name map hardcoded to the one variant group; generalize if a second group appears.
+const colorwayNames: Record<string, string> = {
+  'rectangular-bracelet': t.product.variants.silver,
+  'blue-rectangular-bracelet': t.product.variants.blue,
+};
+
+// ponytail: single canonical owns the variant list; resolve it from either side of the pair.
+const canonical = products.find((p) => p.variants?.includes(product.slug)) ?? product;
+const memberSlugs = new Set([canonical.slug, ...(canonical.variants ?? [])]);
+const members = products.filter((p) => memberSlugs.has(p.slug));
+---
+
+{members.length > 1 ? (
+  <nav class="variants" aria-label={t.product.variants.label}>
+    <span class="variants__label">{t.product.variants.label}</span>
+    <div class="variants__list">
+      {members.map((variant) =>
+        variant.slug === product.slug ? (
+          <span class="variants__chip variants__chip--current" aria-current="page">
+            <img
+              class="variants__img"
+              src={variant.image}
+              alt={colorwayNames[variant.slug]}
+              width="48"
+              height="48"
+            />
+          </span>
+        ) : (
+          <a
+            class="variants__chip"
+            href={localizedPath(locale, `/products/${variant.slug}`)}
+            title={colorwayNames[variant.slug]}
+          >
+            <img
+              class="variants__img"
+              src={variant.image}
+              alt={colorwayNames[variant.slug]}
+              width="48"
+              height="48"
+              loading="lazy"
+            />
+          </a>
+        )
+      )}
+    </div>
+  </nav>
+) : null}
+
+<style>
+  .variants {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .variants__label {
+    font-size: var(--type-body-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .variants__list {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .variants__chip {
+    display: block;
+    border: var(--border-width-hairline) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color var(--motion-duration-fast) var(--motion-easing-standard);
+  }
+
+  .variants__chip:hover {
+    border-color: var(--color-text-muted-strong);
+  }
+
+  .variants__chip--current {
+    border: 2px solid var(--color-gold-400);
+  }
+
+  .variants__chip:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .variants__img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+  }
+</style>
