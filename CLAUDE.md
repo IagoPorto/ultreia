@@ -8,7 +8,8 @@ Ultreia is a static showcase site for a family-owned Galician jewelry brand (Cam
 
 - The app is `ultreia-astro/` (Astro 7 + TypeScript, fully static). There is no root `package.json`; all commands run inside `ultreia-astro/`. Package manager is **pnpm** (pinned via `packageManager`; `esbuild` is the only dependency allowed to run build scripts, see `pnpm.onlyBuiltDependencies`).
 - Repo-root `photos/` is gitignored raw material, not used by the app. Served assets live in `ultreia-astro/public/media/`.
-- No deploy config and no CI are checked in (GitHub Actions, Renovate and `netlify.toml` were removed). `pnpm build` outputs a static site to `ultreia-astro/dist/`. Run `check`, `lint`, `format:check` and `test` locally.
+- CI: `.github/workflows/ci.yml` runs `lint`, `format:check`, `check`, `test` and `build` as parallel jobs (Node 24, pnpm from `packageManager`) on PRs and pushes to `main`. There is no deploy job or deploy config yet, and no Renovate. `pnpm build` outputs a static site to `ultreia-astro/dist/`.
+- PR template (`.github/pull_request_template.md`) asks for screenshots, technical debt added/resolved (keep `TECHNICAL_DEBT.md` in sync), and a Chrome/Firefox/Safari × desktop/mobile checklist.
 
 ## Commands (run from `ultreia-astro/`)
 
