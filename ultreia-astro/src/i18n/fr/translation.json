@@ -128,6 +128,9 @@
       "handmadeBadge": "Fait à Santiago",
       "handmadeDetail": "Chaque pièce est forgée à la main dans notre atelier familial."
     },
+    "hero": {
+      "waymark": "La pièce"
+    },
     "story": {
       "waymark": "La fabrication",
       "title": "Née du Chemin"

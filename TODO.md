@@ -12,7 +12,7 @@ The Ultreia ring is the main product, so it appearing several times on the home 
   - "30-day returns, no questions asked" (`product.trust.returnsDetail`). This is costly on made-to-order pieces, and EU law doesn't require returns for custom-made work.
   - the "Bestseller" badge on the ring
   - every price in `src/data/products.ts`
-- [ ] **Bug: every product page says "Etapa 01 — The flagship".** `ProductHero.astro` reuses `t.home.ring.waymark`. Give product pages their own waymark label (new key in all 4 locales).
+- [x] **Bug: every product page says "Etapa 01 — The flagship".** `ProductHero.astro` reuses `t.home.ring.waymark`. Give product pages their own waymark label (new key in all 4 locales).
 
 ## 2. Photography
 
