@@ -6,7 +6,6 @@ Website for **Ultreia**, a luxury family-owned jewelry brand inspired by the Cam
 
 - **[Astro 7](https://astro.build)** + TypeScript
 - i18n with four locales: `en`, `es`, `gl`, `fr`
-- GitHub Actions CI/CD
 
 ## Getting Started
 
@@ -36,8 +35,6 @@ ultreia-astro/
 ├── public/           # static assets
 └── astro.config.mjs
 ```
-
-> `ultreia-web/` is a legacy React app — no longer active.
 
 ## Scripts
 

@@ -6,9 +6,9 @@ Ultreia is a static showcase site for a family-owned Galician jewelry brand (Cam
 
 ## Layout
 
-- The real app is `ultreia-astro/` (Astro 7 + TypeScript, fully static). The root `package.json` is a legacy stub — ignore it. `ultreia-web/` is a legacy React app, no longer active.
+- The app is `ultreia-astro/` (Astro 7 + TypeScript, fully static). There is no root `package.json`; all npm commands run inside `ultreia-astro/`.
 - Repo-root `photos/` is gitignored raw material, not used by the app. Served assets live in `ultreia-astro/public/media/`.
-- Deploys via Netlify (`netlify.toml`: builds `ultreia-astro`, publishes `ultreia-astro/dist`). GitHub Actions and Renovate were removed, so there is no CI — run checks locally.
+- No deploy config and no CI are checked in (GitHub Actions, Renovate and `netlify.toml` were removed). `npm run build` outputs a static site to `ultreia-astro/dist/`. Run `check` and `test` locally.
 
 ## Commands (run from `ultreia-astro/`)
 

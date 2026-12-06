@@ -1,6 +1,6 @@
 /**
- * Footprint placement math — pure and testable, faithful to the legacy
- * MouseFollower (ultreia-web/src/components/MouseFollower.tsx).
+ * Footprint placement math — pure and testable, ported from the legacy
+ * React app's MouseFollower component.
  */
 export type Foot = 'left' | 'right';
 

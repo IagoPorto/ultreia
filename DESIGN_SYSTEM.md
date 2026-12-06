@@ -5,7 +5,7 @@
 **Audience:** Frontend Engineer (implementation), QA (verification), future features.
 **Scope:** Showcase-first. No commerce (no cart/checkout/accounts), no backend. Product data is a static module.
 
-> This document is the single source of truth for Ultreia's digital identity. Every future feature must honor it. It supersedes the current ad-hoc styling in `ultreia-web/src` (legacy class names, ad-hoc hex values) — existing markup may be re-architected to match, but repo conventions (i18n files, `@assets` alias, `basename` routing) are preserved.
+> This document is the single source of truth for Ultreia's digital identity. Every future feature must honor it. Repo conventions (i18n files, locale-prefixed routing) are preserved.
 
 ---
 

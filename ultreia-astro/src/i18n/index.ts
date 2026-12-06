@@ -32,8 +32,3 @@ export function getDictionary(locale: string | undefined): Dictionary {
 export function localizedPath(locale: Locale, path: string): string {
   return locale === 'en' ? path : `/${locale}${path}`;
 }
-
-/** Native-name label for a locale (labels come from the dict, not hardcoded). */
-export function localeLabel(dictionary: Dictionary, locale: Locale): string {
-  return dictionary.languages[locale];
-}

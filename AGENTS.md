@@ -2,7 +2,7 @@
 
 ## Layout
 
-- The real app is in `ultreia-astro/` (Astro 7 + TypeScript SPA). The root `package.json` is a legacy stub — ignore it. `ultreia-web/` is a legacy React app (no longer active).
+- The app is in `ultreia-astro/` (Astro 7 + TypeScript, static). There is no root `package.json`.
 - **Run all npm commands from `ultreia-astro/`.**
 
 ## Commands (run in `ultreia-astro/`)
@@ -15,7 +15,7 @@
 
 ## Gotchas
 
-- CI (`.github/workflows/main.yml`) runs on Node 24. Local dev Node is 22 (>= 22.12.0 required).
+- Node >= 22.12.0 required. There is no CI or deploy config; run `check`, `test` and `build` locally before merging.
 
 ## Conventions
 
@@ -25,4 +25,4 @@
 - Pages live in `src/pages/` with locale subfolders (`es/`, `gl/`, `fr/`).
 - Product data in `src/data/products.ts`.
 - Design tokens in `src/styles/`.
-- PRs merge from `feature/*` branches into `main`; Renovate opens dependency-update PRs.
+- PRs merge from `feature/*` branches into `main`.

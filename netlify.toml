@@ -1,3 +1,0 @@
-[build]
-  publish = "ultreia-astro/dist"
-  command = "cd ultreia-astro && npm ci && npm run build"
