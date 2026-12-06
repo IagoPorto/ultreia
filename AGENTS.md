@@ -23,7 +23,7 @@
 ## Conventions
 
 - i18n: locale files in `src/i18n/` (en/es/gl/fr). Use `getDictionary(locale)` to load translations. Adding/changing a key requires updating all 4 locale files (fallback is `en`).
-- Photography lives in `src/assets/media/` and is rendered with `<Image>` + `media(file)`. Give every `<Image>` explicit `width`/`height`. `public/` is only for favicons/OG image. Repo-root `photos/` is gitignored raw material (not used by the app).
+- Photography lives in `src/assets/media/` and is rendered with `<Image>` + `media(file)`. Give every `<Image>` explicit `width`/`height` in its box's ratio, and pair a CSS `aspect-ratio` with `height: auto`. `public/` is only for favicons/OG image. Repo-root `photos/` is gitignored raw material (not used by the app).
 - Components are `.astro` files in `src/components/`.
 - Import with the `@/*` alias (`@/i18n`, `@/components/Header.astro`); only same-folder imports stay relative.
 - Fonts are configured in `astro.config.mjs` (`fonts`, Astro Fonts API) and rendered by `<Font>` in `Layout.astro`. Do not import fontsource CSS directly.
