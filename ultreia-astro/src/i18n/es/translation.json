@@ -96,9 +96,18 @@
       "waymark": "Por qué Ultreia",
       "title": "Por qué Ultreia",
       "items": [
-        { "title": "Hecho en Santiago", "text": "Cada pieza se forja a mano en nuestro taller familiar en el corazón de Santiago de Compostela." },
-        { "title": "Envío internacional", "text": "Entregamos a peregrinos de todo el mundo — envío gratuito en pedidos superiores a 50 €." },
-        { "title": "Hecho para durar", "text": "Plata de ley, cuero y azabache — materiales elegidos para toda una vida de camino." }
+        {
+          "title": "Hecho en Santiago",
+          "text": "Cada pieza se forja a mano en nuestro taller familiar en el corazón de Santiago de Compostela."
+        },
+        {
+          "title": "Envío internacional",
+          "text": "Entregamos a peregrinos de todo el mundo — envío gratuito en pedidos superiores a 50 €."
+        },
+        {
+          "title": "Hecho para durar",
+          "text": "Plata de ley, cuero y azabache — materiales elegidos para toda una vida de camino."
+        }
       ]
     }
   },

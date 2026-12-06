@@ -27,7 +27,7 @@ describe('i18n parity', () => {
     for (const [locale, dictionary] of Object.entries(dictionaries)) {
       if (locale === 'en') continue;
       const paths = keyPaths(dictionary);
-      expect([...paths].sort(), `${locale} missing keys`).toEqual([...enPaths].sort());
+      expect([...paths].toSorted(), `${locale} missing keys`).toEqual([...enPaths].toSorted());
     }
   });
 

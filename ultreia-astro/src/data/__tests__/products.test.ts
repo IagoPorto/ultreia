@@ -18,7 +18,7 @@ describe('product data', () => {
       expect(categories).toContain(product.category);
       expect(product.price).toBeGreaterThan(0);
       for (const material of product.materials) expect(materials).toContain(material);
-      if (product.badge) expect(badges).toContain(product.badge);
+      expect([undefined, ...badges]).toContain(product.badge);
     }
     expect(slugs.size).toBe(products.length);
   });

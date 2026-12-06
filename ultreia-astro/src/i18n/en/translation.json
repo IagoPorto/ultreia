@@ -96,9 +96,15 @@
       "waymark": "Why Ultreia",
       "title": "Why Ultreia",
       "items": [
-        { "title": "Handmade in Santiago", "text": "Every piece is forged by hand in our family workshop in the heart of Santiago de Compostela." },
+        {
+          "title": "Handmade in Santiago",
+          "text": "Every piece is forged by hand in our family workshop in the heart of Santiago de Compostela."
+        },
         { "title": "Ships worldwide", "text": "We deliver to pilgrims everywhere — free shipping on orders over €50." },
-        { "title": "Made to last", "text": "Sterling silver, leather, and azabache — materials chosen for a lifetime on the road." }
+        {
+          "title": "Made to last",
+          "text": "Sterling silver, leather, and azabache — materials chosen for a lifetime on the road."
+        }
       ]
     }
   },

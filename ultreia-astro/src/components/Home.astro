@@ -19,7 +19,11 @@ import { featuredProducts } from '../data/products';
 const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = getDictionary(locale);
 
-const slideImages = ['/media/alianza-camino-foto-principal.jpg', '/media/imagen-fondo-pulsera-rectangular.jpg', '/media/artesania3.jpg'];
+const slideImages = [
+  '/media/alianza-camino-foto-principal.jpg',
+  '/media/imagen-fondo-pulsera-rectangular.jpg',
+  '/media/artesania3.jpg',
+];
 const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? slideImages[0], alt }));
 ---
 
@@ -42,7 +46,9 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
         {t.home.collections.title}
       </SectionHead>
       <div class="home-collections__grid">
-        {featuredProducts.map((product) => <ProductCard product={product} />)}
+        {featuredProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
       </div>
       <div class="home-collections__cta">
         <Button variant="ghost" href={localizedPath(locale, '/collections')}>
@@ -56,7 +62,14 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
   <Section variant="stone">
     <div class="container home-story__grid" data-reveal>
       <div class="home-story__media">
-        <img class="home-story__img" src="/media/artesania2.jpg" alt={t.home.story.photoAlt} width="1200" height="800" loading="lazy" />
+        <img
+          class="home-story__img"
+          src="/media/artesania2.jpg"
+          alt={t.home.story.photoAlt}
+          width="1200"
+          height="800"
+          loading="lazy"
+        />
       </div>
       <div class="home-story__copy">
         <Waymark number="03" label={t.home.story.waymark} />

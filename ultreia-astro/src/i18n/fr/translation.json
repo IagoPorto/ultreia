@@ -96,9 +96,18 @@
       "waymark": "Pourquoi Ultreia",
       "title": "Pourquoi Ultreia",
       "items": [
-        { "title": "Fait à Santiago", "text": "Chaque pièce est forgée à la main dans notre atelier familial au cœur de Santiago de Compostela." },
-        { "title": "Livraison mondiale", "text": "Nous livrons les pèlerins du monde entier — livraison gratuite pour les commandes de plus de 50 €." },
-        { "title": "Fait pour durer", "text": "Argent sterling, cuir et azabache — des matériaux choisis pour durer tout au long du chemin." }
+        {
+          "title": "Fait à Santiago",
+          "text": "Chaque pièce est forgée à la main dans notre atelier familial au cœur de Santiago de Compostela."
+        },
+        {
+          "title": "Livraison mondiale",
+          "text": "Nous livrons les pèlerins du monde entier — livraison gratuite pour les commandes de plus de 50 €."
+        },
+        {
+          "title": "Fait pour durer",
+          "text": "Argent sterling, cuir et azabache — des matériaux choisis pour durer tout au long du chemin."
+        }
       ]
     }
   },

@@ -9,13 +9,13 @@ Website for **Ultreia**, a luxury family-owned jewelry brand inspired by the Cam
 
 ## Getting Started
 
-**Requirements:** Node >= 22.12.0
+**Requirements:** Node >= 22.12.0, pnpm (version pinned in `package.json` → `packageManager`; `corepack enable` picks it up)
 
 ```sh
 git clone git@github.com:IagoPorto/ultreia.git
 cd ultreia/ultreia-astro
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Project Structure
@@ -42,11 +42,14 @@ All commands run from `ultreia-astro/`:
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview production build |
-| `npm run check` | Astro type/compatibility check |
-| `npm run test` | Run tests (vitest) |
+| `pnpm dev` | Start dev server |
+| `pnpm build` | Production build |
+| `pnpm preview` | Preview production build |
+| `pnpm check` | Astro type/compatibility check |
+| `pnpm test` | Run tests (vitest) |
+| `pnpm lint` | Lint (oxlint) |
+| `pnpm format` | Format (oxfmt + Prettier for `.astro`) |
+| `pnpm format:check` | Check formatting |
 
 ## Locales
 

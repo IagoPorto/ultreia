@@ -17,7 +17,9 @@ export function initHeaderMenu() {
 
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   overlay.querySelector<HTMLButtonElement>('[data-menu-close]')?.addEventListener('click', () => setOpen(false));
-  overlay.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  overlay
+    .querySelectorAll<HTMLAnchorElement>('a')
+    .forEach((link) => link.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (event) => {
     // Only handle Escape while the overlay is open — a closed-menu Escape must
     // never move focus (e.g. while using the language popover or carousel).

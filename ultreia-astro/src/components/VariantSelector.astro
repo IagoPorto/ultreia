@@ -30,13 +30,7 @@ const members = products.filter((p) => memberSlugs.has(p.slug));
       {members.map((variant) =>
         variant.slug === product.slug ? (
           <span class="variants__chip variants__chip--current" aria-current="page">
-            <img
-              class="variants__img"
-              src={variant.image}
-              alt={colorwayNames[variant.slug]}
-              width="48"
-              height="48"
-            />
+            <img class="variants__img" src={variant.image} alt={colorwayNames[variant.slug]} width="48" height="48" />
           </span>
         ) : (
           <a
@@ -53,7 +47,7 @@ const members = products.filter((p) => memberSlugs.has(p.slug));
               loading="lazy"
             />
           </a>
-        )
+        ),
       )}
     </div>
   </nav>

@@ -96,9 +96,18 @@
       "waymark": "Por que Ultreia",
       "title": "Por que Ultreia",
       "items": [
-        { "title": "Feito en Santiago", "text": "Cada peza cósease a man no noso obradoiro familiar no corazón de Santiago de Compostela." },
-        { "title": "Envío internacional", "text": "Entregamos a peregrinos de todo o mundo — envío gratuito en pedidos superiores a 50 €." },
-        { "title": "Feito para durar", "text": "Prata de lei, coiro e azabache — materiais elixidos para toda unha vida de camiño." }
+        {
+          "title": "Feito en Santiago",
+          "text": "Cada peza cósease a man no noso obradoiro familiar no corazón de Santiago de Compostela."
+        },
+        {
+          "title": "Envío internacional",
+          "text": "Entregamos a peregrinos de todo o mundo — envío gratuito en pedidos superiores a 50 €."
+        },
+        {
+          "title": "Feito para durar",
+          "text": "Prata de lei, coiro e azabache — materiais elixidos para toda unha vida de camiño."
+        }
       ]
     }
   },

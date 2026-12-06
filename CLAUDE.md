@@ -6,17 +6,19 @@ Ultreia is a static showcase site for a family-owned Galician jewelry brand (Cam
 
 ## Layout
 
-- The app is `ultreia-astro/` (Astro 7 + TypeScript, fully static). There is no root `package.json`; all npm commands run inside `ultreia-astro/`.
+- The app is `ultreia-astro/` (Astro 7 + TypeScript, fully static). There is no root `package.json`; all commands run inside `ultreia-astro/`. Package manager is **pnpm** (pinned via `packageManager`; `esbuild` is the only dependency allowed to run build scripts, see `pnpm.onlyBuiltDependencies`).
 - Repo-root `photos/` is gitignored raw material, not used by the app. Served assets live in `ultreia-astro/public/media/`.
-- No deploy config and no CI are checked in (GitHub Actions, Renovate and `netlify.toml` were removed). `npm run build` outputs a static site to `ultreia-astro/dist/`. Run `check` and `test` locally.
+- No deploy config and no CI are checked in (GitHub Actions, Renovate and `netlify.toml` were removed). `pnpm build` outputs a static site to `ultreia-astro/dist/`. Run `check`, `lint`, `format:check` and `test` locally.
 
 ## Commands (run from `ultreia-astro/`)
 
-- `npm run dev` — dev server
-- `npm run build` / `npm run preview` — production build / preview
-- `npm run check` — `astro check` (type check; also enforces i18n key parity, see below)
-- `npm run test` — vitest (tests are `src/**/__tests__/*.test.ts`, node environment)
-- Single test file: `npx vitest run src/i18n/__tests__/i18n.test.ts`; single test by name: `npx vitest run -t "<name>"`
+- `pnpm dev` — dev server
+- `pnpm build` / `pnpm preview` — production build / preview
+- `pnpm check` — `astro check` (type check; also enforces i18n key parity, see below)
+- `pnpm test` — vitest (tests are `src/**/__tests__/*.test.ts`, node environment)
+- Single test file: `pnpm vitest run src/i18n/__tests__/i18n.test.ts`; single test by name: `pnpm vitest run -t "<name>"`
+- `pnpm lint` (`lint:fix`) — oxlint, config in `.oxlintrc.json`; warnings fail. It lints `.astro` frontmatter/`<script>` blocks, not template markup.
+- `pnpm format` / `format:check` — split formatter: oxfmt (`.oxfmtrc.json`) handles TS/CSS/JSON but skips `.astro`, so Prettier + `prettier-plugin-astro` (`.prettierrc.json`) handles `src/**/*.astro`. Keep `printWidth`/`singleQuote` identical in both configs.
 
 Node >= 22.12.0.
 
@@ -24,7 +26,7 @@ Node >= 22.12.0.
 
 **Routing & locales.** Four locales (`en`, `es`, `gl`, `fr`), `en` at the root with no prefix (`prefixDefaultLocale: false`). Each locale has its own thin page files under `src/pages/` (`index.astro`, `collections.astro`, `404.astro`, `products/[slug].astro`, and `es/`, `gl/`, `fr/` copies). Those pages contain no logic — they just render a shared component (`Home`, `Collections`, `NotFound`, `ProductDetail`). Components work out the locale themselves via `Astro.currentLocale` (pattern: `isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en'`). So a new page needs one file per locale, and each `products/[slug].astro` copy has its own `getStaticPaths()` over `products`.
 
-**i18n** (`src/i18n/index.ts`). Dictionaries are `src/i18n/<locale>/translation.json`. `Dictionary` is typed from `en`; the typed assignments of `es`/`gl`/`fr` act as the parity check, so `npm run check` fails on any missing or extra key. Adding or changing a key means updating all 4 files. Use `getDictionary(locale)` for strings and `localizedPath(locale, path)` for internal links. No user-facing string is hardcoded. Galician is a priority locale (the brand is Galician).
+**i18n** (`src/i18n/index.ts`). Dictionaries are `src/i18n/<locale>/translation.json`. `Dictionary` is typed from `en`; the typed assignments of `es`/`gl`/`fr` act as the parity check, so `pnpm check` fails on any missing or extra key. Adding or changing a key means updating all 4 files. Use `getDictionary(locale)` for strings and `localizedPath(locale, path)` for internal links. No user-facing string is hardcoded. Galician is a priority locale (the brand is Galician).
 
 **Product data** (`src/data/products.ts`). This is a static, locale-neutral array. Display names come from the dictionaries via `nameKey` → `product.<nameKey>.name`, so a new product needs a `ProductNameKey` union entry plus a key in all 4 locale files. `variants` lists sibling slugs (e.g. bracelet colorways): those slugs are hidden from collection grids and shown as chips by `VariantSelector` on the product page. Helpers: `getProduct`, `featuredProducts`, `formatPrice(locale, price)`.
 

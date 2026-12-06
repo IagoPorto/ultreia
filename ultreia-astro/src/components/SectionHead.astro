@@ -15,7 +15,9 @@ const { waymarkNumber, waymarkLabel, lead } = Astro.props;
 
 <div class="section-head">
   <Waymark number={waymarkNumber} label={waymarkLabel} />
-  <h2 class="display-xl section-head__title"><slot /></h2>
+  <h2 class="display-xl section-head__title">
+    <slot />
+  </h2>
   {lead && <p class="body-lg section-head__lead">{lead}</p>}
 </div>
 

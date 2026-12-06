@@ -21,7 +21,9 @@ const collectionProducts = products.filter((product) => !variantSlugs.has(produc
         {t.collections.title}
       </SectionHead>
       <div class="collections-grid">
-        {collectionProducts.map((product) => <ProductCard product={product} />)}
+        {collectionProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
       </div>
     </div>
   </Section>

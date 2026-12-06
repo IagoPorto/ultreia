@@ -14,7 +14,15 @@ interface Props {
   class?: string;
 }
 
-const { variant = 'primary', size = 'md', href, type = 'button', disabled = false, ariaLabel, class: className } = Astro.props;
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  ariaLabel,
+  class: className,
+} = Astro.props;
 
 const classes = ['btn', `btn--${variant}`, `btn--${size}`, className].filter(Boolean).join(' ');
 
@@ -24,17 +32,15 @@ const common = {
 };
 ---
 
-{
-  href ? (
-    <a href={href} {...common}>
-      <slot />
-    </a>
-  ) : (
-    <button type={type} disabled={disabled} {...common}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} {...common}>
+    <slot />
+  </a>
+) : (
+  <button type={type} disabled={disabled} {...common}>
+    <slot />
+  </button>
+)}
 
 <style>
   .btn {

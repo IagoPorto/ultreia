@@ -22,13 +22,7 @@ const wordmarkHref = localizedPath(locale, '/');
   <div class="container header__row">
     <!-- Left: hamburger (mobile) + nav (desktop) -->
     <div class="header__zone header__zone--left">
-      <button
-        class="header__burger"
-        type="button"
-        aria-expanded="false"
-        aria-controls="menu-overlay"
-        data-menu-toggle
-      >
+      <button class="header__burger" type="button" aria-expanded="false" aria-controls="menu-overlay" data-menu-toggle>
         <span class="header__burger-line" aria-hidden="true"></span>
         <span class="header__burger-line" aria-hidden="true"></span>
         <span class="header__burger-line" aria-hidden="true"></span>
@@ -53,12 +47,16 @@ const wordmarkHref = localizedPath(locale, '/');
 
     <!-- Center: wordmark -->
     <div class="header__zone header__zone--center">
-      <a class="wordmark" href={wordmarkHref}>Ultreia</a>
+      <a class="wordmark" href={wordmarkHref}>
+        Ultreia
+      </a>
     </div>
 
     <!-- Right: contact + language -->
     <div class="header__zone header__zone--right">
-      <a class="header__contact" href={localizedPath(locale, '/contact')}>{t.nav.contact}</a>
+      <a class="header__contact" href={localizedPath(locale, '/contact')}>
+        {t.nav.contact}
+      </a>
       <LanguageSelector />
     </div>
   </div>
@@ -67,7 +65,9 @@ const wordmarkHref = localizedPath(locale, '/');
 <!-- Mobile overlay menu -->
 <div class="menu-overlay band-dark" id="menu-overlay" data-menu-overlay hidden>
   <div class="menu-overlay__top">
-    <a class="wordmark" href={wordmarkHref}>Ultreia</a>
+    <a class="wordmark" href={wordmarkHref}>
+      Ultreia
+    </a>
     <button class="menu-overlay__close" type="button" aria-label={t.common.closeMenu} data-menu-close>
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
         <path d="M4 4 L16 16 M16 4 L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -82,14 +82,18 @@ const wordmarkHref = localizedPath(locale, '/');
           class={['menu-overlay__item', index < 4 && 'menu-overlay__item--stagger'].filter(Boolean).join(' ')}
         >
           <a class="menu-overlay__link" href={item.href}>
-            <span class="menu-overlay__number" aria-hidden="true">0{index + 1}</span>
+            <span class="menu-overlay__number" aria-hidden="true">
+              0{index + 1}
+            </span>
             {item.label}
           </a>
         </li>
       ))}
       <li style="--stagger-index: 2" class="menu-overlay__item menu-overlay__item--stagger">
         <a class="menu-overlay__link" href={localizedPath(locale, '/contact')}>
-          <span class="menu-overlay__number" aria-hidden="true">03</span>
+          <span class="menu-overlay__number" aria-hidden="true">
+            03
+          </span>
           {t.nav.contact}
         </a>
       </li>

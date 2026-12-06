@@ -15,16 +15,23 @@ const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en
 const t: Dictionary = getDictionary(locale);
 
 const name = t.product[product.nameKey].name;
-const materials = product.materials
-  .map((material) => t.common.materials[material])
-  .join(' · ');
+const materials = product.materials.map((material) => t.common.materials[material]).join(' · ');
 ---
 
 <a class="card" href={localizedPath(locale, `/products/${product.slug}`)}>
   <div class="card__media">
     {product.badge && <span class="card__badge">{t.common.badges[product.badge]}</span>}
-    <img class={`card__img${product.cardAlign === 'left' ? ' card__img--left' : ''}`} src={product.image} alt={name} width="800" height="1000" loading="lazy" />
-    <span class="card__view" aria-hidden="true">{t.common.viewPiece}</span>
+    <img
+      class={`card__img${product.cardAlign === 'left' ? ' card__img--left' : ''}`}
+      src={product.image}
+      alt={name}
+      width="800"
+      height="1000"
+      loading="lazy"
+    />
+    <span class="card__view" aria-hidden="true">
+      {t.common.viewPiece}
+    </span>
   </div>
   <div class="card__body">
     <h3 class="display-sm card__name">{name}</h3>

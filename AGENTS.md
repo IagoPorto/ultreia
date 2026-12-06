@@ -3,19 +3,21 @@
 ## Layout
 
 - The app is in `ultreia-astro/` (Astro 7 + TypeScript, static). There is no root `package.json`.
-- **Run all npm commands from `ultreia-astro/`.**
+- **Package manager is pnpm (pinned via `packageManager`). Run all commands from `ultreia-astro/`.**
 
 ## Commands (run in `ultreia-astro/`)
 
-- `npm run dev` — Astro dev server
-- `npm run build` — production build
-- `npm run preview` — preview production build
-- `npm run check` — Astro type/compatibility check
-- `npm run test` — vitest
+- `pnpm dev` — Astro dev server
+- `pnpm build` — production build
+- `pnpm preview` — preview production build
+- `pnpm check` — Astro type/compatibility check
+- `pnpm test` — vitest
+- `pnpm lint` — oxlint (warnings fail)
+- `pnpm format` / `pnpm format:check` — oxfmt for TS/CSS/JSON, Prettier (`prettier-plugin-astro`) for `.astro`
 
 ## Gotchas
 
-- Node >= 22.12.0 required. There is no CI or deploy config; run `check`, `test` and `build` locally before merging.
+- Node >= 22.12.0 required. There is no CI or deploy config; run `check`, `lint`, `format:check`, `test` and `build` locally before merging.
 
 ## Conventions
 

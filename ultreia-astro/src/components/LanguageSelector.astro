@@ -12,16 +12,17 @@ const t = getDictionary(locale);
 ---
 
 <div class="lang" data-lang-root>
-  <button
-    class="lang__toggle"
-    type="button"
-    aria-expanded="false"
-    aria-haspopup="listbox"
-    data-lang-toggle
-  >
+  <button class="lang__toggle" type="button" aria-expanded="false" aria-haspopup="listbox" data-lang-toggle>
     <span>{t.languages[locale]}</span>
     <svg class="lang__chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false">
-      <path d="M1.5 3.5 L5 7 L8.5 3.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <path
+        d="M1.5 3.5 L5 7 L8.5 3.5"
+        stroke="currentColor"
+        stroke-width="1.5"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
   </button>
 
