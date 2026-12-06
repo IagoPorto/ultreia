@@ -499,5 +499,11 @@
       "hoursLabel": "Opening hours",
       "reply": "We usually reply within two days."
     }
+  },
+  "whatsapp": {
+    "cta": "Ask on WhatsApp",
+    "label": "WhatsApp",
+    "message": "Hello! I have a question about Ultreia jewelry.",
+    "pieceMessage": "Hello! I would like to ask about the {piece}."
   }
 }
