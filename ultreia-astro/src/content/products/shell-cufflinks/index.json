@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 7,
+    "hidden": false,
+    "category": "cufflinks",
+    "price": 45,
+    "materials": ["silver"],
+    "image": "gemelos-concha.jpg",
+    "name": "Shell cufflinks",
+    "heroAccent": "always walking",
+    "story": "A pilgrim's journey does not end at the cathedral door. The shell cufflinks bring the Way to every occasion: hand-forged sterling silver scallop shells, polished to catch the light. Made for those who carry the Camino with them, even when the trail is far behind.",
+    "photoAlt": "Pair of sterling silver scallop-shell cufflinks by Ultreia, on a white surface",
+    "specs": {
+      "material": "Sterling Silver 925",
+      "sizes": "Standard cufflink fitting",
+      "origin": "Santiago de Compostela",
+      "care": "Polish with a soft silver cloth. Store in a dry place."
+    },
+    "docTitle": "Shell Cufflinks · Sterling Silver · Ultreia",
+    "metaDescription": "Handmade sterling silver shell cufflinks, inspired by the scallop shell of the Camino de Santiago. Crafted in Santiago de Compostela by Ultreia."
+  },
+  "es": {
+    "name": "Gemelos de concha",
+    "heroAccent": "siempre caminando",
+    "story": "El viaje del peregrino no termina en la puerta de la catedral. Los gemelos de concha llevan el Camino a cada ocasión: conchas de vieira de plata de ley forjadas a mano, pulidas para captar la luz. Hechos para quienes llevan el Camino consigo, incluso cuando el sendero queda lejos.",
+    "photoAlt": "Gemelos de concha en plata de ley de Ultreia, sobre una superficie blanca",
+    "specs": {
+      "material": "Plata de Ley 925",
+      "sizes": "Enganche estándar de gemelos",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir con un paño suave para plata. Guardar en lugar seco."
+    },
+    "docTitle": "Gemelos de Concha · Plata de Ley · Ultreia",
+    "metaDescription": "Gemelos de concha artesanales en plata de ley, inspirados en la concha del Camino de Santiago. Elaborados en Santiago de Compostela por Ultreia."
+  },
+  "gl": {
+    "name": "Xemelos de cuncha",
+    "heroAccent": "sempre camiñando",
+    "story": "A viaxe do peregrino non termina na porta da catedral. Os xemelos de cuncha levan o Camiño a cada ocasión: cunchas de vieira de prata de lei forxadas a man, pulidas para captar a luz. Feitos para quen levan o Camiño comigo, mesmo cando o sendeiro queda lonxe.",
+    "photoAlt": "Xemelgos de cuncha en prata de lei de Ultreia, sobre unha superficie branca",
+    "specs": {
+      "material": "Prata de Lei 925",
+      "sizes": "Gancho estándar de xemelos",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir cun pan suave para prata. Gardar nun lugar seco."
+    },
+    "docTitle": "Xemelos de Cuncha · Prata de Lei · Ultreia",
+    "metaDescription": "Xemelos de cuncha artesanais en prata de lei, inspirados na cuncha do Camiño de Santiago. Elaborados en Santiago de Compostela por Ultreia."
+  },
+  "fr": {
+    "name": "Manchettes coquille",
+    "heroAccent": "toujours en marche",
+    "story": "Le voyage du pèlerin ne s'arrête pas à la porte de la cathédrale. Les manchettes coquille portent le Chemin à chaque occasion : des coquilles Saint-Jacques en argent sterling forgées à la main, polies pour capter la lumière. Faits pour ceux qui portent le Chemin avec eux, même quand le sentier est loin.",
+    "photoAlt": "Boutons de manchette coquille en argent massif d'Ultreia, sur une surface blanche",
+    "specs": {
+      "material": "Argent Sterling 925",
+      "sizes": "Fixation standard pour manchettes",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux pour argent. Ranger dans un endroit sec."
+    },
+    "docTitle": "Manchettes Coquille · Argent Sterling · Ultreia",
+    "metaDescription": "Manchettes coquille artisanales en argent sterling, inspirées de la coquille du Camino de Santiago. Fabriquées à Santiago de Compostela par Ultreia."
+  }
+}

@@ -3,11 +3,10 @@
  * Product detail · Etapa 04 — extra photos. Renders nothing when the product has no gallery.
  */
 import { Image } from 'astro:assets';
-import { media } from '@/assets/media';
 import Section from './Section.astro';
 import Waymark from './Waymark.astro';
 import { getDictionary, resolveLocale } from '@/i18n';
-import type { Product } from '@/data/products';
+import { productGallery, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -17,10 +16,7 @@ const { product } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 
-const galleryImages = (product.gallery ?? []).map(({ file, alt }) => ({
-  src: media(file),
-  alt: t.media[alt],
-}));
+const galleryImages = productGallery(product, locale).map(({ image, alt }) => ({ src: image, alt }));
 ---
 
 {galleryImages.length > 0 && (

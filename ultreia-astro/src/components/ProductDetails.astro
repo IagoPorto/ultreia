@@ -5,7 +5,7 @@
 import Section from './Section.astro';
 import Scallop from './Scallop.astro';
 import { getDictionary, resolveLocale } from '@/i18n';
-import type { Product } from '@/data/products';
+import { productText, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -14,7 +14,7 @@ interface Props {
 const { product } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
-const productDict = t.product[product.nameKey];
+const productDict = productText(product, locale);
 
 const trustCards = [
   { title: t.product.trust.handmadeBadge, detail: t.product.trust.handmadeDetail },

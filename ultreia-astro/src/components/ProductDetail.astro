@@ -8,18 +8,17 @@ import ProductDetails from './ProductDetails.astro';
 import ProductStory from './ProductStory.astro';
 import ProductGallery from './ProductGallery.astro';
 import ProductCta from './ProductCta.astro';
-import { getDictionary, resolveLocale } from '@/i18n';
-import { getProduct } from '@/data/products';
+
+import { getProduct, productText } from '@/data/products';
 
 interface Props {
   slug: string;
 }
 
 const { slug } = Astro.props;
-const t = getDictionary(resolveLocale(Astro.currentLocale));
 const product = getProduct(slug);
 if (!product) throw new Error(`Unknown product "${slug}"`);
-const productDict = t.product[product.nameKey];
+const productDict = productText(product, Astro.currentLocale);
 ---
 
 <Layout title={productDict.docTitle} description={productDict.metaDescription}>

@@ -11,9 +11,9 @@ import '@/styles/base.css';
 import { getDictionary, resolveLocale, localizedPath, type Locale } from '@/i18n';
 import { pageUrls, productSlugFromRoute, withTrailingSlash } from '@/seo/urls';
 import { Font, getImage } from 'astro:assets';
-import { media } from '@/assets/media';
+import type { ImageMetadata } from 'astro';
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
-import { collectionProducts, getProduct, type Product } from '@/data/products';
+import { collectionProducts, getProduct, productPhoto, productText, type Product } from '@/data/products';
 import SkipLink from '@/components/SkipLink.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -77,8 +77,8 @@ const jsonLd: Record<string, unknown>[] = [
 ];
 
 /** Absolute URL of a 1200px JPEG rendition, for JSON-LD consumers that don't take WebP. */
-async function structuredDataImage(file: string): Promise<string> {
-  const image = await getImage({ src: media(file), width: 1200, format: 'jpg' });
+async function structuredDataImage(src: ImageMetadata): Promise<string> {
+  const image = await getImage({ src, width: 1200, format: 'jpg' });
   return new URL(image.src, SITE_URL).toString();
 }
 
@@ -92,7 +92,7 @@ if (isHome && homeRing) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: t.home.ring.name,
-    image: await structuredDataImage(homeRing.image),
+    image: await structuredDataImage(productPhoto(homeRing, homeRing.image)),
     description: t.home.ring.lead,
     brand: { '@type': 'Brand', name: 'Ultreia' },
     offers: {
@@ -107,8 +107,8 @@ if (isHome && homeRing) {
 
 if (currentProduct) {
   const productUrl = productUrlOf(currentProduct);
-  const productImage = await structuredDataImage(currentProduct.image);
-  const productDict = t.product[currentProduct.nameKey];
+  const productImage = await structuredDataImage(productPhoto(currentProduct, currentProduct.image));
+  const productDict = productText(currentProduct, locale);
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -153,7 +153,7 @@ if (route === '/collections/') {
     itemListElement: collectionProducts().map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: t.product[product.nameKey].name,
+      name: productText(product, locale).name,
       url: productUrlOf(product),
     })),
   });

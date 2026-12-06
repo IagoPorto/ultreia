@@ -3,14 +3,13 @@
  * Product detail · Etapa 01 — hero split: copy, price, variants and CTAs beside the product photo.
  */
 import { Image } from 'astro:assets';
-import { media } from '@/assets/media';
 import Button from './Button.astro';
 import Link from './Link.astro';
 import Waymark from './Waymark.astro';
 import Scallop from './Scallop.astro';
 import VariantSelector from './VariantSelector.astro';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
-import { formatPrice, type Product } from '@/data/products';
+import { formatPrice, productPhoto, productText, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -19,7 +18,7 @@ interface Props {
 const { product } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
-const productDict = t.product[product.nameKey];
+const productDict = productText(product, locale);
 const contactHref = `${localizedPath(locale, '/contact')}?piece=${product.slug}`;
 const collectionsHref = localizedPath(locale, '/collections');
 ---
@@ -54,7 +53,7 @@ const collectionsHref = localizedPath(locale, '/collections');
         width={800}
         height={800}
         class="pd-hero__img"
-        src={media(product.image)}
+        src={productPhoto(product, product.image)}
         alt={productDict.photoAlt}
         widths={[480, 720, 1080, 1440]}
         sizes="(min-width: 1024px) 50vw, 100vw"

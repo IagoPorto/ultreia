@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { media } from '@/assets/media';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
-import { products, type Product } from '@/data/products';
+import { productPhoto, products, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -31,7 +30,7 @@ const colorwayName = (variant: Product) => (variant.colorway ? t.product.variant
               width={48}
               height={48}
               class="variants__img"
-              src={media(variant.image)}
+              src={productPhoto(variant, variant.image)}
               alt={colorwayName(variant)}
               widths={[48, 96]}
               sizes="48px"
@@ -48,7 +47,7 @@ const colorwayName = (variant: Product) => (variant.colorway ? t.product.variant
               width={48}
               height={48}
               class="variants__img"
-              src={media(variant.image)}
+              src={productPhoto(variant, variant.image)}
               alt={colorwayName(variant)}
               widths={[48, 96]}
               sizes="48px"

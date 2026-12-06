@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 11,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 42,
+    "materials": ["leather", "silver"],
+    "image": "pulsera-cuero-concha.jpg",
+    "name": "Leather shell bracelet",
+    "heroAccent": "pure form",
+    "story": "The road leaves its mark on everything it touches — leather darkens, silver softens, the wearer changes. The leather shell bracelet embraces that truth: a sterling silver scallop set in hand-cut Galician leather, designed to age with you. It starts bright and stiff; it ends warm and shaped to your wrist, a record of every step.",
+    "photoAlt": "Leather and sterling silver shell bracelet by Ultreia",
+    "specs": {
+      "material": "Leather & Sterling Silver 925",
+      "sizes": "Adjustable · One size fits most",
+      "origin": "Santiago de Compostela",
+      "care": "Condition leather periodically with a natural balm. Silver may be polished with a soft cloth."
+    },
+    "docTitle": "Leather Shell Bracelet · Silver & Leather · Ultreia",
+    "metaDescription": "Handmade leather and sterling silver shell bracelet by Ultreia. Crafted in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera cuero y concha",
+    "heroAccent": "pura forma",
+    "story": "El camino deja su marca en todo lo que toca — el cuero se oscurece, la plata se suaviza, quien lo lleva cambia. La pulsera cuero y concha abraza esa verdad: una concha de vieira en plata de ley engarzada en cuero gallego cortado a mano, diseñada para envejecer contigo. Empieza brillante y rígida; termina cálida y moldeada a tu muñeca, un registro de cada paso.",
+    "photoAlt": "Pulsera de cuero y concha en plata de ley por Ultreia",
+    "specs": {
+      "material": "Cuero y Plata de Ley 925",
+      "sizes": "Ajustable · Una talla para la mayoría",
+      "origin": "Santiago de Compostela",
+      "care": "Acondicionar el cuero periódicamente con bálsamo natural. La plata puede pulirse con un paño suave."
+    },
+    "docTitle": "Pulsera Cuero y Concha · Plata y Cuero · Ultreia",
+    "metaDescription": "Pulsera de cuero y concha en plata de ley artesanal, por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira coiro e cuncha",
+    "heroAccent": "pura forma",
+    "story": "O camiño deixa a súa marca en todo o que toca — o coiro oscurece, a prata suaviza, quen o leva cambia. A pulseira coiro e cuncha abraza esa verdade: unha cuncha de vieira en prata de lei engarzada en coiro galego cortado a man, deseñada para envellecer contigo. Comeza brillante e ríxida; remata cálida e moldeada ao teu pulso, un rexistro de cada paso.",
+    "photoAlt": "Pulseira de coiro e cuncha en prata de lei por Ultreia",
+    "specs": {
+      "material": "Coiro e Prata de Lei 925",
+      "sizes": "Axustable · Unha talla para a maioría",
+      "origin": "Santiago de Compostela",
+      "care": "Acondicionar o coiro periodicamente con bálsamo natural. A prata pode pulirse cun pan suave."
+    },
+    "docTitle": "Pulseira Coiro e Cuncha · Prata e Coiro · Ultreia",
+    "metaDescription": "Pulseira de coiro e cuncha en prata de lei artesanal, por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet cuir et coquille",
+    "heroAccent": "pure forme",
+    "story": "Le chemin laisse sa marque sur tout ce qu'il touche — le cuir s'assombrit, l'argent s'adoucit, celui qui le porte change. Le bracelet cuir et coquille embrasse cette vérité : une coquille Saint-Jacques en argent sterling sertie de cuir galicien coupé à la main, conçu pour vieillir avec vous. Il commence brillant et raide ; il finit chaud et moulé à votre poignet, un registre de chaque pas.",
+    "photoAlt": "Bracelet cuir et coquille en argent sterling par Ultreia",
+    "specs": {
+      "material": "Cuir & Argent Sterling 925",
+      "sizes": "Ajustable · Taille unique",
+      "origin": "Santiago de Compostela",
+      "care": "Conditionner le cuir périodiquement avec un baume naturel. L'argent peut être poli avec un chiffon doux."
+    },
+    "docTitle": "Bracelet Cuir et Coquille · Argent & Cuir · Ultreia",
+    "metaDescription": "Bracelet cuir et coquille artisanal en argent sterling, par Ultreia. Fabriqué à Santiago de Compostela."
+  }
+}

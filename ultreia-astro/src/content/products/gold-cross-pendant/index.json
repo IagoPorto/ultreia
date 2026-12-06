@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 6,
+    "hidden": false,
+    "category": "pendants",
+    "price": 75,
+    "materials": ["gold"],
+    "image": "cruz-oro-rubis-sintetico.jpg",
+    "name": "Gold cross pendant",
+    "heroAccent": "arrival",
+    "story": "The Camino is many things at once — a path, a prayer, a long conversation with yourself. For those who walk it in faith, the cross is the thread that ties every step to something eternal. This pendant is cast in gold with a deep crimson accent, recalling the blood-red rubies of cathedral windows. It is the most luminous piece in our collection — meant for those who carry their devotion quietly, but visibly.",
+    "photoAlt": "Gold Cross of Saint James pendant set with small red stones, on a light background",
+    "specs": {
+      "material": "Gold · Sterling Silver 925",
+      "sizes": "Adjustable chain length",
+      "origin": "Santiago de Compostela",
+      "care": "Polish gently with a soft cloth. Gold is softer than silver — handle with care. Store separately to avoid scratching."
+    },
+    "docTitle": "Gold Cross Pendant · Handmade · Ultreia",
+    "metaDescription": "Handmade gold cross pendant with crimson accent, crafted in Santiago de Compostela. Ultreia — artisan jewelry inspired by the Camino de Santiago."
+  },
+  "es": {
+    "name": "Cruz de oro",
+    "heroAccent": "llegada",
+    "story": "El Camino es muchas cosas a la vez — un camino, una oración, una larga conversación contigo mismo. Para quienes lo caminan con fe, la cruz es el hilo que ata cada paso a algo eterno. Este colgante está fundido en oro con un acento carmesí profundo, recordando los rubíes rojo sangre de las vidrieras catedralicias. Es la pieza más luminosa de nuestra colección — hecha para quienes llevan su devoción en silencio, pero de forma visible.",
+    "photoAlt": "Colgante de cruz de Santiago en oro con pequeñas piedras rojas, sobre fondo claro",
+    "specs": {
+      "material": "Oro · Plata de Ley 925",
+      "sizes": "Longitud de cadena ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir suavemente con un paño suave. El oro es más blando que la plata — manipular con cuidado. Guardar por separado para evitar rasguños."
+    },
+    "docTitle": "Cruz de Oro · Hecha a mano · Ultreia",
+    "metaDescription": "Cruz de oro artesanal con acento carmesí, elaborada en Santiago de Compostela. Ultreia — joyería artesanal inspirada en el Camino de Santiago."
+  },
+  "gl": {
+    "name": "Cruz de ouro",
+    "heroAccent": "chegada",
+    "story": "O Camiño é moitas cousas ao mesmo tempo — un camiño, unha oración, unha longa conversación contigo mesmo. Para quen o camiñan con fe, a cruz é o fío que ata cada paso a algo eterno. Este colgante está fundido en ouro cun acento carmesí profundo, lembrando os rubís roxo sangre das vidreiras catedralicias. É a peza máis luminosa da nosa colleita — feita para quen levan a súa devoción en silencio, pero de forma visible.",
+    "photoAlt": "Colgante de cruz de Santiago en ouro con pequenas pedras vermellas, sobre fondo claro",
+    "specs": {
+      "material": "Ouro · Prata de Lei 925",
+      "sizes": "Lonxitude de cadea axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir suavemente cun pan suave. O ouro é máis brando que a prata — manipular con coidado. Gardar por separado para evitar arañazos."
+    },
+    "docTitle": "Cruz de Ouro · Feita a man · Ultreia",
+    "metaDescription": "Cruz de ouro artesanal con acento carmesí, elaborada en Santiago de Compostela. Ultreia — xoiaría artesanal inspirada no Camiño de Santiago."
+  },
+  "fr": {
+    "name": "Croix dorée",
+    "heroAccent": "arrivée",
+    "story": "Le Camino est beaucoup de choses à la fois — un chemin, une prière, une longue conversation avec soi-même. Pour ceux qui le parcourent avec foi, la croix est le fil qui attache chaque pas à quelque chose d'éternel. Ce pendentif est coulé en or avec un accent cramoisi profond, rappelant les rubis rouge sang des vitraux de cathédrale. C'est la pièce la plus lumineuse de notre collection — destinée à ceux qui portent leur dévotion discrètement, mais visiblement.",
+    "photoAlt": "Pendentif croix de Saint-Jacques en or serti de petites pierres rouges, sur fond clair",
+    "specs": {
+      "material": "Or · Argent Sterling 925",
+      "sizes": "Longueur de chaîne ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polir délicatement avec un chiffon doux. L'or est plus mou que l'argent — manipuler avec précaution. Ranger séparément pour éviter les rayures."
+    },
+    "docTitle": "Croix Dorée · Fait main · Ultreia",
+    "metaDescription": "Croix dorée artisanale avec accent cramoisi, fabriquée à Santiago de Compostela. Ultreia — bijoux artisanaux inspirés du Camino de Santiago."
+  }
+}

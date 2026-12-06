@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 15,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 50,
+    "materials": ["silver"],
+    "image": "pulsera-todo-conchas.jpg",
+    "name": "All-shells bracelet",
+    "heroAccent": "shell upon shell",
+    "story": "The scallop shell is the universal sign of the Camino — every pilgrim carries one. The all-shells bracelet fills a sterling silver chain with shell after shell, a cascade of the Way's most enduring symbol. It is loud and proud and unapologetically devotional, for those who want the world to know they walked.",
+    "photoAlt": "All-shells sterling silver bracelet by Ultreia",
+    "specs": {
+      "material": "Sterling Silver 925",
+      "sizes": "Adjustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polish with a soft silver cloth. Avoid harsh chemicals."
+    },
+    "docTitle": "All-Shells Bracelet · Sterling Silver · Ultreia",
+    "metaDescription": "Handmade all-shells sterling silver bracelet by Ultreia. Crafted in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera todo conchas",
+    "heroAccent": "concha sobre concha",
+    "story": "La concha de vieira es el signo universal del Camino — todo peregrino lleva una. La pulsera todo conchas llena una cadena de plata de ley con concha tras concha, una cascada del símbolo más perdurable del Camino. Es ruidosa y orgullosa y devocional sin disculpas, para quienes quieren que el mundo sepa que caminaron.",
+    "photoAlt": "Pulsera todo conchas en plata de ley por Ultreia",
+    "specs": {
+      "material": "Plata de Ley 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir con un paño suave para plata. Evitar productos químicos agresivos."
+    },
+    "docTitle": "Pulsera Todo Conchas · Plata de Ley · Ultreia",
+    "metaDescription": "Pulsera todo conchas artesanal en plata de ley por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira todo cunchas",
+    "heroAccent": "cuncha sobre cuncha",
+    "story": "A cuncha de vieira é o signo universal do Camiño — todo peregrino leva unha. A pulseira todo cunchas enche unha cadea de prata de lei con cuncha tras cuncha, unha cascada do símbolo máis perdurable do Camiño. É ruidosa e orgullosa e devocional sen disculpas, para quen queren que o mundo saiba que camiñaron.",
+    "photoAlt": "Pulseira todo cunchas en prata de lei por Ultreia",
+    "specs": {
+      "material": "Prata de Lei 925",
+      "sizes": "Axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir cun pan suave para prata. Evitar produtos químicos agresivos."
+    },
+    "docTitle": "Pulseira Todo Cunchas · Prata de Lei · Ultreia",
+    "metaDescription": "Pulseira todo cunchas artesanal en prata de lei por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet toutes coquilles",
+    "heroAccent": "coquille sur coquille",
+    "story": "La coquille Saint-Jacques est le signe universel du Camino — chaque pèlerin en porte une. Le bracelet toutes coquilles remplit une chaîne en argent sterling de coquille après coquille, une cascade du symbole le plus durable du Chemin. Il est bruyant, fier et dévotionnel sans excuse, pour ceux qui veulent que le monde sache qu'ils ont marché.",
+    "photoAlt": "Bracelet toutes coquilles en argent sterling par Ultreia",
+    "specs": {
+      "material": "Argent Sterling 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux pour argent. Éviter les produits chimiques agressifs."
+    },
+    "docTitle": "Bracelet Toutes Coquilles · Argent Sterling · Ultreia",
+    "metaDescription": "Bracelet toutes coquilles artisanal en argent sterling par Ultreia. Fabriqué à Santiago de Compostela."
+  }
+}
