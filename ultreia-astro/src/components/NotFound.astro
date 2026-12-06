@@ -4,13 +4,13 @@
  * Scallop in a bg.inset frame (§6.13), title, short lead, ghost button home.
  * Deliberately not a numbered etapa — being lost is off the path.
  */
-import Layout from '../layouts/Layout.astro';
+import Layout from '@/layouts/Layout.astro';
 import Section from './Section.astro';
 import Scallop from './Scallop.astro';
 import Button from './Button.astro';
-import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 ---
 

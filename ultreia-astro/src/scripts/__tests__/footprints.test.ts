@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { placeFootprint, type Point } from '../footprints';
+import { placeFootprint, type Point } from '@/scripts/footprints';
 
 const point = (x: number, y: number): Point => ({ x, y });
 

@@ -2,9 +2,21 @@
  * Static product data (DESIGN_SYSTEM.md §12.3, adapted to Astro).
  * Locale-neutral: display copy lives in the i18n dictionaries under `product.<slug>.name`.
  */
-export type Category = 'rings' | 'bracelets' | 'pendants' | 'earrings' | 'charms' | 'cufflinks';
-export type Material = 'silver' | 'leather' | 'azabache' | 'gold' | 'steel';
-export type Badge = 'new' | 'bestseller' | 'limited';
+import type { Dictionary } from '@/i18n';
+
+/** Key of an alt text in the `media.*` dictionary group. */
+export type MediaAltKey = keyof Dictionary['media'];
+
+export const categories = ['rings', 'bracelets', 'pendants', 'earrings', 'charms', 'cufflinks'] as const;
+export const materials = ['silver', 'leather', 'azabache', 'gold', 'steel'] as const;
+export const badges = ['new', 'bestseller', 'limited'] as const;
+/** Colorway of a product that belongs to a variant group; label lives at `product.variants.<colorway>`. */
+export const colorways = ['silver', 'blue'] as const;
+
+export type Category = (typeof categories)[number];
+export type Material = (typeof materials)[number];
+export type Badge = (typeof badges)[number];
+export type Colorway = (typeof colorways)[number];
 
 /** Key into `product.<nameKey>.name` in the i18n dictionaries (§12.4). */
 export type ProductNameKey =
@@ -33,14 +45,20 @@ export interface Product {
   /** Price in EUR (number, locale-formatted at render time) */
   price: number;
   materials: Material[];
-  /** Public asset path; rendered at 4:5 */
+  /** File name in `src/assets/media/` (see `media()`); rendered at 4:5 */
   image: string;
   badge?: Badge;
   cardAlign?: 'left' | 'right';
-  /** Optional gallery images for Etapa 04 (hidden when absent) */
-  gallery?: string[];
-  /** Slugs listed here are hidden from collections grids. */
+  /** Optional gallery images for Etapa 04 (hidden when absent): a file in `src/assets/media/` and its alt text key under `media.*`. */
+  gallery?: { file: string; alt: MediaAltKey }[];
+  /**
+   * Sibling colorways of this (canonical) product. Slugs listed here are hidden
+   * from collections grids and shown as chips on the product page. Every member
+   * of a group, canonical included, needs a `colorway`.
+   */
   variants?: string[];
+  /** Required for every member of a variant group. */
+  colorway?: Colorway;
 }
 
 export const products: Product[] = [
@@ -50,9 +68,12 @@ export const products: Product[] = [
     category: 'rings',
     price: 46.9,
     materials: ['silver'],
-    image: '/media/alianza-camino-foto-principal.jpg',
+    image: 'alianza-camino-foto-principal.jpg',
     badge: 'bestseller',
-    gallery: ['/media/alianza-camino-parte-de-atrás.jpg', '/media/artesania4.jpg'],
+    gallery: [
+      { file: 'alianza-camino-parte-de-atras.jpg', alt: 'ringBack' },
+      { file: 'artesania4.jpg', alt: 'workshopPolishing' },
+    ],
   },
   {
     slug: 'camino-bracelet',
@@ -60,7 +81,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 50,
     materials: ['leather', 'silver'],
-    image: '/media/pulsera_camino.jpg',
+    image: 'pulsera_camino.jpg',
   },
   {
     slug: 'azabache-pendant',
@@ -68,7 +89,7 @@ export const products: Product[] = [
     category: 'pendants',
     price: 60,
     materials: ['leather', 'silver'],
-    image: '/media/collar-camino.jpg',
+    image: 'collar-camino.jpg',
     cardAlign: 'left',
   },
   {
@@ -77,7 +98,7 @@ export const products: Product[] = [
     category: 'charms',
     price: 25,
     materials: ['silver'],
-    image: '/media/charm-botafumeiro.jpg',
+    image: 'charm-botafumeiro.jpg',
   },
   {
     slug: 'camino-chain-necklace',
@@ -85,7 +106,7 @@ export const products: Product[] = [
     category: 'pendants',
     price: 55,
     materials: ['silver'],
-    image: '/media/collar-camino-cadena.jpg',
+    image: 'collar-camino-cadena.jpg',
   },
   {
     slug: 'gold-cross-pendant',
@@ -93,7 +114,7 @@ export const products: Product[] = [
     category: 'pendants',
     price: 75,
     materials: ['gold'],
-    image: '/media/cruz-oro-rubis-sintetico.jpg',
+    image: 'cruz-oro-rubis-sintetico.jpg',
   },
   {
     slug: 'shell-cufflinks',
@@ -101,7 +122,7 @@ export const products: Product[] = [
     category: 'cufflinks',
     price: 45,
     materials: ['silver'],
-    image: '/media/gemelos-concha.jpg',
+    image: 'gemelos-concha.jpg',
   },
   {
     slug: 'shell-drop-bracelet',
@@ -109,7 +130,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 52,
     materials: ['silver'],
-    image: '/media/pulsera-cadena-colgate-concha.jpg',
+    image: 'pulsera-cadena-colgate-concha.jpg',
   },
   {
     slug: 'shell-thread-bracelet',
@@ -117,7 +138,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 38,
     materials: ['silver'],
-    image: '/media/pulsera-concha-hilos.jpg',
+    image: 'pulsera-concha-hilos.jpg',
   },
   {
     slug: 'cross-shell-bracelet',
@@ -125,7 +146,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 58,
     materials: ['silver', 'azabache'],
-    image: '/media/pulsera-con-cruz-concha-bota-fumeiro.jpg',
+    image: 'pulsera-con-cruz-concha-bota-fumeiro.jpg',
   },
   {
     slug: 'leather-shell-bracelet',
@@ -133,7 +154,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 42,
     materials: ['leather', 'silver'],
-    image: '/media/pulsera-cuero-concha.jpg',
+    image: 'pulsera-cuero-concha.jpg',
   },
   {
     slug: 'blue-rectangular-bracelet',
@@ -141,7 +162,8 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 48,
     materials: ['silver'],
-    image: '/media/pulsera-rectangular-azul.jpg',
+    image: 'pulsera-rectangular-azul.jpg',
+    colorway: 'blue',
   },
   {
     slug: 'rectangular-bracelet',
@@ -149,8 +171,9 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 48,
     materials: ['silver'],
-    image: '/media/pulsera-rectangular.jpg',
+    image: 'pulsera-rectangular.jpg',
     variants: ['blue-rectangular-bracelet'],
+    colorway: 'silver',
   },
   {
     slug: 'pandora-charm-bracelet',
@@ -158,7 +181,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 65,
     materials: ['silver'],
-    image: '/media/pulsera-tipo-pandora-con-charms.jpg',
+    image: 'pulsera-tipo-pandora-con-charms.jpg',
   },
   {
     slug: 'all-shells-bracelet',
@@ -166,7 +189,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 50,
     materials: ['silver'],
-    image: '/media/pulsera-todo-conchas.jpg',
+    image: 'pulsera-todo-conchas.jpg',
   },
   {
     slug: 'shells-azabache-bracelet',
@@ -174,7 +197,7 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 55,
     materials: ['silver', 'azabache'],
-    image: '/media/pulsera-todo-conchas-mas-azabache.jpg',
+    image: 'pulsera-todo-conchas-mas-azabache.jpg',
   },
   {
     slug: 'triple-shells-bracelet',
@@ -182,11 +205,17 @@ export const products: Product[] = [
     category: 'bracelets',
     price: 52,
     materials: ['silver'],
-    image: '/media/pulsera-triple-conchas.jpg',
+    image: 'pulsera-triple-conchas.jpg',
   },
 ];
 
 /** Home preview: the flagship plus two companions (§7.1 Etapa 02: 3 cards). */
+/** Products shown in collection grids: colorway siblings listed in another product's `variants` are left out. */
+export function collectionProducts(): Product[] {
+  const variantSlugs = new Set(products.flatMap((product) => product.variants ?? []));
+  return products.filter((product) => !variantSlugs.has(product.slug));
+}
+
 export const featuredProducts: Product[] = [products[0], products[1], products[2]];
 
 export function getProduct(slug: string): Product | undefined {

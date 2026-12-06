@@ -88,8 +88,8 @@
   --shadow-focus-dark: 0 0 0 2px var(--color-azabache-900), 0 0 0 4px var(--color-gold-300);
 
   /* ---------- 3.2 Type scale ---------- */
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-public-sans);
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
   --type-display-3xl: clamp(2.75rem, 6vw, 4rem);

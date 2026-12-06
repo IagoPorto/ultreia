@@ -1,0 +1,88 @@
+---
+/**
+ * Product detail · Etapa 04 — extra photos. Renders nothing when the product has no gallery.
+ */
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import Section from './Section.astro';
+import Waymark from './Waymark.astro';
+import { getDictionary, resolveLocale } from '@/i18n';
+import type { Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+
+const galleryImages = (product.gallery ?? []).map(({ file, alt }) => ({
+  src: media(file),
+  alt: t.media[alt],
+}));
+---
+
+{galleryImages.length > 0 && (
+  <Section variant="dark">
+    <div class="container pd-gallery" data-reveal>
+      <Waymark number="04" label={t.product.gallery.waymark} />
+      <div class="pd-gallery__strip">
+        {galleryImages.map((img) => (
+          <Image
+            width={600}
+            height={600}
+            class="pd-gallery__img"
+            src={img.src}
+            alt={img.alt}
+            widths={[320, 640]}
+            sizes="(min-width: 1024px) 33vw, calc(100vw - 32px)"
+          />
+        ))}
+      </div>
+    </div>
+  </Section>
+)}
+
+<style>
+  .pd-gallery {
+    display: grid;
+    gap: var(--space-7);
+    justify-items: center;
+  }
+
+  .pd-gallery__strip {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pd-gallery__img {
+    flex: 0 0 80%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    scroll-snap-align: center;
+    border-radius: var(--radius-md);
+  }
+
+  @media (min-width: 640px) {
+    .pd-gallery__img {
+      flex: 0 0 60%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pd-gallery__strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow-x: visible;
+    }
+    .pd-gallery__img {
+      flex: none;
+      scroll-snap-align: unset;
+    }
+  }
+</style>

@@ -17,6 +17,12 @@
       {
         "allow": ["**/*.css"]
       }
+    ],
+    "vitest/valid-expect": [
+      "error",
+      {
+        "maxArgs": 2
+      }
     ]
   }
 }

@@ -4,12 +4,14 @@
  * Gold hairline offset frame + 12% scallop watermark behind the photo.
  * Only one per site (Home). Mobile: stacked, CTAs full-width.
  */
-import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
 import Waymark from './Waymark.astro';
 import Button from './Button.astro';
 import Scallop from './Scallop.astro';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 ---
 
@@ -34,12 +36,14 @@ const t = getDictionary(locale);
     <div class="hero-product__media">
       <div class="hero-product__frame" aria-hidden="true"></div>
       <Scallop size={96} watermark class="hero-product__watermark" />
-      <img
+      <Image
+        width={800}
+        height={800}
         class="hero-product__img"
-        src="/media/alianza-camino-foto-principal.jpg"
+        src={media('alianza-camino-foto-principal.jpg')}
         alt={t.home.ring.photoAlt}
-        width="800"
-        height="800"
+        widths={[480, 720, 1080]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
       />
     </div>
   </div>

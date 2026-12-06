@@ -1,0 +1,303 @@
+---
+/**
+ * About (§7.4) — the family story told as a pilgrimage: hero, narrative,
+ * the way of our craft (timeline), pull quote, values, CTA to Contact.
+ */
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import Layout from '@/layouts/Layout.astro';
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Waymark from './Waymark.astro';
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import Scallop from './Scallop.astro';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const a = t.about;
+const contactHref = localizedPath(locale, '/contact');
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Layout title={a.docTitle} description={a.metaDescription}>
+  <!-- Etapa 00 · Hero -->
+  <section class="about-hero band-dark">
+    <Image
+      width={1600}
+      height={700}
+      class="about-hero__img"
+      src={media('artesania2.jpg')}
+      alt={t.media.workshopSetting}
+      widths={[640, 1080, 1328]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="about-hero__scrim" aria-hidden="true"></div>
+    <div class="container about-hero__copy">
+      <Waymark number="00" label={a.hero.waymark} />
+      <h1 class="display-2xl about-hero__title">{a.hero.title}</h1>
+      <p class="body-lg about-hero__lead">{a.hero.lead}</p>
+    </div>
+  </section>
+
+  <!-- Etapa 01 · Narrative -->
+  <Section variant="light">
+    <div class="container about-prose" data-reveal>
+      <SectionHead waymarkNumber="01" waymarkLabel={a.narrative.waymark}>
+        {a.narrative.title}
+      </SectionHead>
+      {a.narrative.paragraphs.map((paragraph) => (
+        <p class="body-lg">{paragraph}</p>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Etapa 02 · The way of our craft -->
+  <Section variant="stone">
+    <div class="container about-way" data-reveal>
+      <SectionHead waymarkNumber="02" waymarkLabel={a.way.waymark}>
+        {a.way.title}
+      </SectionHead>
+      <ol class="about-way__timeline">
+        {a.way.steps.map((step, index) => (
+          <li class="about-way__step">
+            <span class="about-way__dot" aria-hidden="true"></span>
+            <span class="label about-way__number">{pad(index + 1)}</span>
+            <h3 class="display-md about-way__title">{step.title}</h3>
+            <p class="body-md about-way__text">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="about-way__photos">
+        <Image
+          width={1200}
+          height={800}
+          class="about-way__img"
+          src={media('artesania4.jpg')}
+          alt={t.media.workshopPolishing}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+        <Image
+          width={1200}
+          height={800}
+          class="about-way__img"
+          src={media('artesania3.jpg')}
+          alt={t.media.workshopCord}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Etapa 03 · Pull quote -->
+  <Section variant="light">
+    <figure class="container about-quote" data-reveal>
+      <Waymark number="03" label={a.quote.attribution} />
+      <blockquote class="display-lg about-quote__text">{a.quote.text}</blockquote>
+    </figure>
+  </Section>
+
+  <!-- Etapa 04 · Values -->
+  <Section variant="stone">
+    <div class="container" data-reveal>
+      <SectionHead waymarkNumber="04" waymarkLabel={a.values.waymark}>
+        {a.values.title}
+      </SectionHead>
+      <ul class="about-values">
+        {a.values.items.map((value) => (
+          <li class="about-values__item">
+            <Scallop size={24} class="about-values__icon" />
+            <h3 class="display-md">{value.title}</h3>
+            <p class="body-md about-values__text">{value.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- Etapa 05 · CTA -->
+  <Section variant="dark">
+    <div class="container about-cta" data-reveal>
+      <Waymark number="05" label={a.cta.waymark} />
+      <h2 class="display-xl">{a.cta.title}</h2>
+      <p class="body-lg about-cta__lead">{a.cta.lead}</p>
+      <Button variant="gold" size="lg" href={contactHref}>
+        {a.cta.button}
+      </Button>
+      <Arrow href={contactHref} label={t.home.join.arrow} />
+    </div>
+  </Section>
+</Layout>
+
+<style>
+  .about-hero {
+    position: relative;
+    display: grid;
+    min-height: min(80vh, 640px);
+    align-items: end;
+    overflow: hidden;
+  }
+
+  .about-hero__img,
+  .about-hero__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-hero__img {
+    object-fit: cover;
+  }
+
+  .about-hero__scrim {
+    background: linear-gradient(to top, var(--color-azabache-900) 10%, transparent 75%);
+  }
+
+  .about-hero__copy {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+    max-width: var(--layout-prose-max);
+    margin-inline: auto;
+  }
+
+  .about-hero__title {
+    color: var(--color-text-primary);
+  }
+
+  .about-hero__lead {
+    color: var(--color-text-secondary);
+  }
+
+  .about-prose {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--layout-prose-max);
+  }
+
+  .about-prose p {
+    color: var(--color-text-secondary);
+  }
+
+  .about-way {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .about-way__timeline {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 0 0 var(--space-6);
+    max-width: var(--layout-prose-max);
+    display: grid;
+    gap: var(--space-6);
+    border-left: var(--border-width-hairline) solid var(--color-border-strong);
+  }
+
+  .about-way__step {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .about-way__dot {
+    position: absolute;
+    left: calc(-1 * var(--space-6) - 8px);
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-full);
+    background: var(--color-gold-600);
+  }
+
+  .about-way__number {
+    color: var(--color-text-gold);
+    letter-spacing: 0.12em;
+  }
+
+  .about-way__text {
+    color: var(--color-text-secondary);
+  }
+
+  .about-way__photos {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .about-way__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .about-quote {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-quote__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-text-primary);
+  }
+
+  .about-values {
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .about-values__item {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    align-content: start;
+  }
+
+  .about-values__icon {
+    color: var(--color-text-gold);
+  }
+
+  .about-values__text {
+    color: var(--color-text-secondary);
+  }
+
+  .about-cta {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  .about-cta__lead {
+    color: var(--color-text-secondary);
+    max-width: var(--layout-prose-max);
+  }
+
+  @media (min-width: 640px) {
+    .about-way__photos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-values {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

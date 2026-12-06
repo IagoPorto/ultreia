@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import en from '../en/translation.json';
-import es from '../es/translation.json';
-import gl from '../gl/translation.json';
-import fr from '../fr/translation.json';
-import { getDictionary, isLocale, localizedPath } from '../index';
+import en from '@/i18n/en/translation.json';
+import es from '@/i18n/es/translation.json';
+import gl from '@/i18n/gl/translation.json';
+import fr from '@/i18n/fr/translation.json';
+import { getDictionary, isLocale, localeParams, localizedPath, resolveLocale } from '@/i18n/index';
 
 /** Collect the set of dot-separated leaf paths in a nested dictionary. */
 function keyPaths(value: object, prefix = ''): Set<string> {
@@ -47,5 +47,18 @@ describe('i18n parity', () => {
     for (const locale of ['en', 'es', 'gl', 'fr']) expect(isLocale(locale)).toBe(true);
     expect(isLocale('de')).toBe(false);
     expect(isLocale(undefined)).toBe(false);
+  });
+});
+
+describe('locale helpers', () => {
+  it('resolveLocale narrows known locales and falls back to en', () => {
+    expect(resolveLocale('gl')).toBe('gl');
+    expect(resolveLocale('de')).toBe('en');
+    expect(resolveLocale(undefined)).toBe('en');
+  });
+
+  it('localeParams puts the default locale at the root', () => {
+    expect(localeParams()).toEqual([{ locale: undefined }, { locale: 'es' }, { locale: 'gl' }, { locale: 'fr' }]);
+    expect(localeParams({ includeDefault: false })).toEqual([{ locale: 'es' }, { locale: 'gl' }, { locale: 'fr' }]);
   });
 });

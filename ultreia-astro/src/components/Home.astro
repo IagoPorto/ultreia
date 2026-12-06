@@ -2,7 +2,9 @@
 /**
  * Home (§7.1) — the pilgrim's doorstep. Etapas 00–04, each waymarked.
  */
-import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import Layout from '@/layouts/Layout.astro';
 import Section from './Section.astro';
 import SectionHead from './SectionHead.astro';
 import Carousel from './Carousel.astro';
@@ -13,18 +15,17 @@ import Arrow from './Arrow.astro';
 import Link from './Link.astro';
 import Waymark from './Waymark.astro';
 import Scallop from './Scallop.astro';
-import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
-import { featuredProducts } from '../data/products';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+import { featuredProducts } from '@/data/products';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 
-const slideImages = [
-  '/media/alianza-camino-foto-principal.jpg',
-  '/media/imagen-fondo-pulsera-rectangular.jpg',
-  '/media/artesania3.jpg',
+const slides = [
+  { image: media('alianza-camino-foto-principal.jpg'), alt: t.media.ringFront },
+  { image: media('imagen-fondo-pulsera-rectangular.jpg'), alt: t.media.barPendants },
+  { image: media('artesania3.jpg'), alt: t.media.workshopCord },
 ];
-const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? slideImages[0], alt }));
 ---
 
 <Layout description={t.home.metaDescription}>
@@ -62,13 +63,14 @@ const slides = t.home.hero.slides.map((alt, i) => ({ image: slideImages[i] ?? sl
   <Section variant="stone">
     <div class="container home-story__grid" data-reveal>
       <div class="home-story__media">
-        <img
+        <Image
+          width={1200}
+          height={800}
           class="home-story__img"
-          src="/media/artesania2.jpg"
-          alt={t.home.story.photoAlt}
-          width="1200"
-          height="800"
-          loading="lazy"
+          src={media('artesania2.jpg')}
+          alt={t.media.workshopSetting}
+          widths={[640, 960, 1328]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
         />
       </div>
       <div class="home-story__copy">

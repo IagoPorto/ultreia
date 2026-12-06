@@ -3,15 +3,16 @@
  * Footer (§6.6) — dark band, gold hairline top, 3 columns (5/4/3),
  * scallop watermark bottom-right, bottom bar with © year.
  */
-import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
+import { CONTACT_EMAIL } from '@/config';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
 import Scallop from './Scallop.astro';
 import Link from './Link.astro';
 import LanguageSelector from './LanguageSelector.astro';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 const year = new Intl.DateTimeFormat(locale, { year: 'numeric' }).format(new Date());
-const email = 'hello@ultreia.gal';
+const email = CONTACT_EMAIL;
 
 const explore = [
   { label: t.nav.collections, href: localizedPath(locale, '/collections') },

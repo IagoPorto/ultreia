@@ -1,0 +1,60 @@
+---
+/**
+ * Product detail · Etapa 05 — closing call to action.
+ */
+import Section from './Section.astro';
+import Button from './Button.astro';
+import Arrow from './Arrow.astro';
+import Waymark from './Waymark.astro';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+import type { Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const contactHref = `${localizedPath(locale, '/contact')}?piece=${product.slug}`;
+---
+
+<Section variant="dark">
+  <div class="container pd-cta" data-reveal>
+    <Waymark number="05" label={t.product.cta.waymark} />
+    <h2 class="display-xl pd-cta__title">{t.product.cta.title}</h2>
+    <p class="body-lg pd-cta__lead">{t.product.cta.lead}</p>
+    <div class="pd-cta__actions">
+      <Button variant="gold" size="lg" href={contactHref}>
+        {t.product.request}
+      </Button>
+    </div>
+    <Arrow href={contactHref} label={t.home.join.arrow} />
+  </div>
+</Section>
+
+<style>
+  .pd-cta {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .pd-cta__title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-cta__lead {
+    color: var(--color-text-secondary);
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>

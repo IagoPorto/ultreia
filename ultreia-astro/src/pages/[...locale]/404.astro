@@ -1,0 +1,12 @@
+---
+// Localized Not Found pages (`/es/404`, ...). The root one is `src/pages/404.astro`,
+// which Astro emits as the special top-level `404.html`.
+import NotFound from '@/components/NotFound.astro';
+import { localeParams } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeParams({ includeDefault: false }).map((params) => ({ params }));
+}
+---
+
+<NotFound />

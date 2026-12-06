@@ -50,27 +50,22 @@
     "credits": "Designed & crafted in Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Buy handmade silver & azabache jewelry inspired by the Camino de Santiago — order the Ultreia ring from our family workshop in Santiago de Compostela, Galicia.",
+    "metaDescription": "Handmade silver & azabache jewelry inspired by the Camino de Santiago — request the Ultreia ring from our family workshop in Santiago de Compostela, Galicia.",
     "hero": {
       "waymark": "The start of the way",
       "tagline": "the ring of your way",
-      "cta": "Shop the ring",
+      "cta": "Discover the ring",
       "prev": "Previous slide",
-      "next": "Next slide",
-      "slides": [
-        "The Camino de Santiago winding through hills at dawn",
-        "A silversmith's hands shaping a ring at the workbench",
-        "A worn pilgrim scallop shell resting on river stone"
-      ]
+      "next": "Next slide"
     },
     "ring": {
       "waymark": "The flagship",
       "name": "The Ultreia ring",
       "accent": "onward",
       "lead": "Hand-forged in our Santiago workshop, the Ultreia ring carries the pilgrim's cry in every curve — a piece made to be worn on a life's journey.",
-      "ctaPrimary": "Shop the ring",
+      "ctaPrimary": "Discover the ring",
       "ctaGhost": "Explore collections",
-      "photoAlt": "The Ultreia ring resting on aged oak"
+      "photoAlt": "The Ultreia ring: “Ultreia” in silver on a darkened band, with “le chemin” engraved inside"
     },
     "collections": {
       "waymark": "The pieces",
@@ -82,8 +77,7 @@
       "waymark": "The way",
       "title": "The Camino made wearable",
       "lead": "For us, the Way of Saint James is not a theme to decorate with. It is the reason we make — silver for the road, leather for worn straps, azabache for protection. Every piece carries that memory.",
-      "link": "Read our story",
-      "photoAlt": "A worn pilgrim shell on a stone wall"
+      "link": "Read our story"
     },
     "join": {
       "waymark": "The invitation",
@@ -100,7 +94,10 @@
           "title": "Handmade in Santiago",
           "text": "Every piece is forged by hand in our family workshop in the heart of Santiago de Compostela."
         },
-        { "title": "Ships worldwide", "text": "We deliver to pilgrims everywhere — free shipping on orders over €50." },
+        {
+          "title": "Ships worldwide",
+          "text": "We deliver to pilgrims everywhere — free shipping on orders over €50."
+        },
         {
           "title": "Made to last",
           "text": "Sterling silver, leather, and azabache — materials chosen for a lifetime on the road."
@@ -152,7 +149,7 @@
     "ultreiaRing": {
       "name": "Ultreia ring",
       "story": "The Camino de Santiago has called pilgrims for over a thousand years. They walked through rain and silence, across green hills and stone paths, carrying nothing but faith and a scallop shell. Santiago de Compostela was their destination — the cathedral where the Apostle James rests. Today the Way still draws those who seek something beyond the ordinary. This ring was born from that same spirit: a simple, unbroken band meant to remind you of the road, wherever it takes you.",
-      "photoAlt": "The Ultreia ring resting on aged oak",
+      "photoAlt": "The Ultreia ring: “Ultreia” in silver on a darkened band, with “le chemin” engraved inside",
       "heroAccent": "onward",
       "specs": {
         "material": "Sterling Silver 925",
@@ -161,12 +158,12 @@
         "care": "Polish with a soft cloth. Avoid harsh chemicals."
       },
       "docTitle": "The Ultreia Ring — Handmade Silver Jewelry | Camino de Santiago | Ultreia",
-      "metaDescription": "Buy the Ultreia ring — hand-forged sterling silver jewelry inspired by the Camino de Santiago. Order online, ships worldwide from Santiago de Compostela."
+      "metaDescription": "The Ultreia ring — hand-forged sterling silver jewelry inspired by the Camino de Santiago. Made to order in our Santiago de Compostela workshop, shipped worldwide."
     },
     "caminoBracelet": {
       "name": "Camino bracelet",
       "story": "The Camino teaches you to travel light — but some things are worth carrying. The Camino bracelet wraps your wrist in hand-stitched Galician leather and sterling silver, the same pairing pilgrims have trusted for centuries. It is built for the road: tough enough for the trail, warm enough to wear every day long after you return home.",
-      "photoAlt": "Camino leather and sterling silver bracelet by Ultreia, displayed on aged wood",
+      "photoAlt": "Camino bracelet by Ultreia: a round silver “Peregrino · Ultreia” medallion on a black cord",
       "heroAccent": "step by step",
       "specs": {
         "material": "Leather & Sterling Silver 925",
@@ -180,7 +177,7 @@
     "azabachePendant": {
       "name": "Azabache pendant",
       "story": "In Galicia, azabache has guarded pilgrims against ill fortune for centuries — worn on the wrist as they walked, carried in pockets through storms and uncertain nights. This pendant places that tradition around your neck: a polished azabache stone set in sterling silver, suspended from a hand-cut leather cord. Protection you can feel.",
-      "photoAlt": "Azabache pendant in sterling silver on a leather cord, by Ultreia",
+      "photoAlt": "Round silver “Peregrino · Ultreia” medallion pendant on a black leather cord",
       "heroAccent": "protected",
       "specs": {
         "material": "Leather & Sterling Silver 925 · Azabache stone",
@@ -222,7 +219,7 @@
     "goldCrossPendant": {
       "name": "Gold cross pendant",
       "story": "The Camino is many things at once — a path, a prayer, a long conversation with yourself. For those who walk it in faith, the cross is the thread that ties every step to something eternal. This pendant is cast in gold with a deep crimson accent, recalling the blood-red rubies of cathedral windows. It is the most luminous piece in our collection — meant for those who carry their devotion quietly, but visibly.",
-      "photoAlt": "Gold cross pendant with crimson accent by Ultreia, displayed on a dark surface",
+      "photoAlt": "Gold Cross of Saint James pendant set with small red stones, on a light background",
       "heroAccent": "arrival",
       "specs": {
         "material": "Gold · Sterling Silver 925",
@@ -236,7 +233,7 @@
     "shellCufflinks": {
       "name": "Shell cufflinks",
       "story": "A pilgrim's journey does not end at the cathedral door. The shell cufflinks bring the Way to every occasion: hand-forged sterling silver scallop shells, polished to catch the light. Made for those who carry the Camino with them, even when the trail is far behind.",
-      "photoAlt": "Shell sterling silver cufflinks by Ultreia, displayed on dark fabric",
+      "photoAlt": "Pair of sterling silver scallop-shell cufflinks by Ultreia, on a white surface",
       "heroAccent": "always walking",
       "specs": {
         "material": "Sterling Silver 925",
@@ -320,7 +317,7 @@
     "rectangularBracelet": {
       "name": "Rectangular bracelet",
       "story": "Sometimes the most honest shape is the simplest one. The rectangular bracelet is a polished sterling silver bar on an adjustable chain — clean lines, no ornament, no apology. It is the kind of piece that becomes yours through wearing: every scratch and scuff tells a story the pristine version never could.",
-      "photoAlt": "Polished rectangular sterling silver bracelet by Ultreia",
+      "photoAlt": "Rectangular sterling silver bracelet on a red cord, in its Ultreia gift box",
       "heroAccent": "simple truth",
       "specs": {
         "material": "Sterling Silver 925",
@@ -394,5 +391,113 @@
     "title": "You've wandered off the Way",
     "lead": "The arrow pointed elsewhere — let us walk you back to the road.",
     "cta": "Back to the road"
+  },
+  "media": {
+    "ringFront": "The Ultreia ring: “Ultreia” in silver on a darkened band, with “le chemin” engraved inside",
+    "ringBack": "The Ultreia ring with copper edges and scallop shells, “Ultreia” engraved inside the band",
+    "barPendants": "Silver bar pendants engraved with “Ultreia”, a scallop shell and a waymark arrow",
+    "workshopSetting": "A silversmith's hands setting blue stones into a silver scallop-shell pendant",
+    "workshopCord": "Hands fastening a silver scallop-shell pendant onto a blue cord",
+    "workshopPolishing": "A silver scallop-shell pendant being polished on a buffing wheel"
+  },
+  "about": {
+    "docTitle": "About Ultreia — A Family Jewelry Workshop in Santiago",
+    "metaDescription": "The story of Ultreia: a family jewelry workshop in Santiago de Compostela making silver, leather and azabache pieces for the Camino de Santiago.",
+    "hero": {
+      "waymark": "Our story",
+      "title": "A story with deep roots",
+      "lead": "A small family workshop in Santiago de Compostela, making jewelry for the people who walk the Way — and for everyone who carries it with them."
+    },
+    "narrative": {
+      "waymark": "Who we are",
+      "title": "Made where the Camino ends",
+      "paragraphs": [
+        "Ultreia is the pilgrims' old cry of encouragement: onward, further. It is also the name of our family workshop in Santiago de Compostela, the city every Camino leads to.",
+        "We make every piece by hand, one at a time, in silver, leather and azabache — the materials pilgrims have carried for centuries. Nothing is mass-produced: each piece is made to order for the person who will wear it."
+      ]
+    },
+    "way": {
+      "waymark": "The way of our craft",
+      "title": "From the road to the workbench",
+      "steps": [
+        {
+          "title": "Origins",
+          "text": "The Camino de Santiago gives us our symbols: the scallop shell, the yellow arrow, the long road west."
+        },
+        {
+          "title": "The workshop",
+          "text": "Every piece is designed, forged and finished at our own bench in Santiago."
+        },
+        {
+          "title": "Materials",
+          "text": "Sterling silver, leather and azabache — the black jet that Galician pilgrims have worn for centuries."
+        },
+        {
+          "title": "The hands",
+          "text": "Setting, polishing, fastening: each step is done by hand, so no two pieces are exactly alike."
+        },
+        {
+          "title": "Today",
+          "text": "A family workshop still, making pieces to be worn on a life's journey."
+        }
+      ]
+    },
+    "quote": {
+      "text": "Ultreia et suseia!",
+      "attribution": "The pilgrims' greeting on the Camino: onward and upward"
+    },
+    "values": {
+      "waymark": "What guides us",
+      "title": "Three things we hold to",
+      "items": [
+        {
+          "title": "Heritage",
+          "text": "Symbols and materials that belong to the Camino, used with respect."
+        },
+        {
+          "title": "Craft",
+          "text": "Handmade, made to order, built to last a lifetime on the road."
+        },
+        {
+          "title": "Meaning",
+          "text": "Every piece carries the Way with it — for those who walked it, and those who will."
+        }
+      ]
+    },
+    "cta": {
+      "waymark": "Next stage",
+      "title": "Walk with us",
+      "lead": "Have a piece in mind, or a question about the Camino? Write to the workshop.",
+      "button": "Write to us"
+    }
+  },
+  "contact": {
+    "docTitle": "Contact Ultreia — Request a Piece or Write to the Workshop",
+    "metaDescription": "Request a handmade piece, ask about a commission or care, or simply say hello to the Ultreia workshop in Santiago de Compostela.",
+    "waymark": "Write to the workshop",
+    "title": "Start the conversation",
+    "lead": "Every piece is made to order. Tell us which piece you'd like, or what you have in mind, and we'll reply with the details.",
+    "form": {
+      "name": "Your name",
+      "topic": "Subject",
+      "topics": {
+        "general": "General question",
+        "commission": "Request a piece / commission",
+        "care": "Care & repair"
+      },
+      "message": "Your message",
+      "piece": "Piece",
+      "submit": "Write the email",
+      "note": "Sending opens your email app with your message ready, addressed to the workshop. Nothing is stored on this site.",
+      "greeting": "Hello Ultreia,",
+      "signoff": "Thank you,"
+    },
+    "card": {
+      "title": "The workshop",
+      "location": "Santiago de Compostela, Galicia, Spain",
+      "emailLabel": "Email",
+      "hoursLabel": "Opening hours",
+      "reply": "We usually reply within two days."
+    }
   }
 }

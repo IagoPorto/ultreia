@@ -31,10 +31,12 @@ ultreia-astro/
 │   ├── data/         # product data, etc.
 │   ├── i18n/         # locale dictionaries (en/es/gl/fr)
 │   ├── layouts/      # page layouts
-│   ├── pages/        # routes, with locale subdirs (es/, gl/, fr/)
+│   ├── assets/       # photography (optimized at build via astro:assets)
+│   ├── pages/        # routes: [...locale]/ serves every locale from one file
 │   ├── scripts/      # client-side JS
+│   ├── seo/          # canonical/hreflang and sitemap helpers
 │   └── styles/       # design tokens
-├── public/           # static assets
+├── public/           # favicons, OG image, footprint SVGs
 └── astro.config.mjs
 ```
 

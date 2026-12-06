@@ -1,0 +1,218 @@
+---
+/**
+ * Contact (§7.5) — "Write to the workshop". The form composes an email in the
+ * visitor's mail app (see scripts/contactForm.ts); without JavaScript it still
+ * works as a plain `mailto:` form. `?piece=<slug>` pre-fills the request.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Section from './Section.astro';
+import SectionHead from './SectionHead.astro';
+import Button from './Button.astro';
+import Link from './Link.astro';
+import Scallop from './Scallop.astro';
+import { CONTACT_EMAIL } from '@/config';
+import { getDictionary, resolveLocale } from '@/i18n';
+import { products } from '@/data/products';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const f = t.contact.form;
+
+const pieces = Object.fromEntries(products.map((product) => [product.slug, t.product[product.nameKey].name]));
+const topics = Object.entries(f.topics) as [keyof typeof f.topics, string][];
+---
+
+<Layout title={t.contact.docTitle} description={t.contact.metaDescription}>
+  <Section variant="light">
+    <div class="container">
+      <SectionHead waymarkNumber="01" waymarkLabel={t.contact.waymark} lead={t.contact.lead}>
+        {t.contact.title}
+      </SectionHead>
+
+      <div class="contact__grid">
+        <form
+          class="contact__form"
+          action={`mailto:${CONTACT_EMAIL}`}
+          method="post"
+          enctype="text/plain"
+          data-contact-form
+          data-email={CONTACT_EMAIL}
+          data-pieces={JSON.stringify(pieces)}
+          data-greeting={f.greeting}
+          data-signoff={f.signoff}
+          data-piece-label={f.piece}
+        >
+          <div class="field">
+            <label class="field__label" for="contact-name">
+              {f.name}
+            </label>
+            <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="contact-topic">
+              {f.topic}
+            </label>
+            <select class="field__input" id="contact-topic" name="topic">
+              {topics.map(([value, label]) => (
+                <option value={value}>{label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="field" data-piece-field hidden>
+            <label class="field__label" for="contact-piece">
+              {f.piece}
+            </label>
+            <input class="field__input" id="contact-piece" name="piece" type="text" readonly />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="contact-message">
+              {f.message}
+            </label>
+            <textarea class="field__input field__input--area" id="contact-message" name="message" required></textarea>
+          </div>
+
+          <div class="contact__submit">
+            <Button variant="gold" size="lg" type="submit">
+              {f.submit}
+            </Button>
+            <p class="body-xs contact__note">{f.note}</p>
+          </div>
+        </form>
+
+        <aside class="contact__card band-dark" aria-labelledby="contact-card-title">
+          <Scallop size={24} class="contact__scallop" />
+          <h2 class="display-md contact__card-title" id="contact-card-title">
+            {t.contact.card.title}
+          </h2>
+          <p class="body-md">{t.contact.card.location}</p>
+          <dl class="contact__details">
+            <div>
+              <dt class="label">{t.contact.card.emailLabel}</dt>
+              <dd>
+                <Link href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</Link>
+              </dd>
+            </div>
+            <div>
+              <dt class="label">{t.contact.card.hoursLabel}</dt>
+              <dd class="body-sm">{t.footer.hours}</dd>
+            </div>
+          </dl>
+          <p class="body-sm contact__reply">{t.contact.card.reply}</p>
+        </aside>
+      </div>
+    </div>
+  </Section>
+</Layout>
+
+<script>
+  import { initContactForm } from '@/scripts/contactForm';
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => initContactForm(form));
+</script>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .field[hidden] {
+    display: none;
+  }
+
+  .field__label {
+    font-size: var(--type-label);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .field__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 var(--space-4);
+    font: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .field__input:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus-light);
+  }
+
+  .field__input[readonly] {
+    background: var(--color-bg-inset);
+  }
+
+  .field__input--area {
+    min-height: 144px;
+    padding-block: var(--space-3);
+    resize: vertical;
+  }
+
+  .contact__submit {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .contact__note {
+    color: var(--color-text-muted-strong);
+    max-width: var(--layout-prose-max);
+  }
+
+  .contact__card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-6);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-base);
+    color: var(--color-text-primary);
+  }
+
+  .contact__scallop {
+    color: var(--color-text-gold);
+  }
+
+  .contact__details {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .contact__details dt {
+    color: var(--color-text-gold);
+  }
+
+  .contact__details dd {
+    margin: var(--space-1) 0 0;
+  }
+
+  .contact__reply {
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 1024px) {
+    .contact__grid {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

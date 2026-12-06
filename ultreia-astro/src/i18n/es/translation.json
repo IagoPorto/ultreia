@@ -50,27 +50,22 @@
     "credits": "Diseñado y elaborado en Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Compra joyería artesanal en plata y azabache inspirada en el Camino de Santiago — pide el anillo Ultreia en nuestro taller familiar de Santiago de Compostela.",
+    "metaDescription": "Joyería artesanal en plata y azabache inspirada en el Camino de Santiago — solicita el anillo Ultreia a nuestro taller familiar de Santiago de Compostela, Galicia.",
     "hero": {
       "waymark": "El comienzo del camino",
       "tagline": "el anillo de tu camino",
-      "cta": "Comprar el anillo",
+      "cta": "Descubrir el anillo",
       "prev": "Diapositiva anterior",
-      "next": "Diapositiva siguiente",
-      "slides": [
-        "El Camino de Santiago serpenteando por las colinas al amanecer",
-        "Las manos de un platero dando forma a un anillo en el taller",
-        "Una concha de peregrino desgastada sobre piedra de río"
-      ]
+      "next": "Diapositiva siguiente"
     },
     "ring": {
       "waymark": "La pieza insignia",
       "name": "El anillo Ultreia",
       "accent": "siempre adelante",
       "lead": "Forjado a mano en nuestro taller de Santiago, el anillo Ultreia lleva el grito del peregrino en cada curva — una pieza hecha para llevarse en el viaje de una vida.",
-      "ctaPrimary": "Comprar el anillo",
+      "ctaPrimary": "Descubrir el anillo",
       "ctaGhost": "Explorar colecciones",
-      "photoAlt": "El anillo Ultreia sobre roble envejecido"
+      "photoAlt": "El anillo Ultreia: “Ultreia” en plata sobre la banda oscurecida, con “le chemin” grabado por dentro"
     },
     "collections": {
       "waymark": "Las piezas",
@@ -82,8 +77,7 @@
       "waymark": "El camino",
       "title": "El Camino hecho joya",
       "lead": "Para nosotros, el Camino de Santiago no es un motivo para decorar. Es la razón por la que creamos — plata para el camino, cuero para las correas gastadas, azabache para la protección. Cada pieza guarda esa memoria.",
-      "link": "Leer nuestra historia",
-      "photoAlt": "Una concha de peregrino desgastada en un muro de piedra"
+      "link": "Leer nuestra historia"
     },
     "join": {
       "waymark": "La invitación",
@@ -155,7 +149,7 @@
     "ultreiaRing": {
       "name": "Anillo Ultreia",
       "story": "El Camino de Santiago ha llamado a peregrinos durante más de mil años. Caminaban bajo la lluvia y el silencio, por colinas verdes y senderos de piedra, sin llevar más que fe y una concha de vieira. Santiago de Compostela era su destino: la catedral donde descansa el Apóstol Santiago. Hoy el Camino sigue atrayendo a quienes buscan algo más allá de lo común. Este anillo nació de ese mismo espíritu: una banda simple e ininterrumpida hecha para recordarte el camino, adonde sea que te lleve.",
-      "photoAlt": "El anillo Ultreia sobre roble envejecido",
+      "photoAlt": "El anillo Ultreia: “Ultreia” en plata sobre la banda oscurecida, con “le chemin” grabado por dentro",
       "heroAccent": "siempre adelante",
       "specs": {
         "material": "Plata de Ley 925",
@@ -164,12 +158,12 @@
         "care": "Pulir con un paño suave. Evitar productos químicos agresivos."
       },
       "docTitle": "Anillo Ultreia — Joyería artesanal en plata | Camino de Santiago | Ultreia",
-      "metaDescription": "Compra el anillo Ultreia — joyería artesanal en plata de ley inspirada en el Camino de Santiago. Pide online, envío internacional desde Santiago de Compostela."
+      "metaDescription": "El anillo Ultreia — joyería artesanal en plata de ley inspirada en el Camino de Santiago. Hecho por encargo en nuestro taller de Santiago de Compostela, con envío internacional."
     },
     "caminoBracelet": {
       "name": "Pulsera Camino",
       "story": "El Camino te enseña a viajar ligero — pero hay cosas que vale la pena llevar. La pulsera Camino envuelve tu muñeca en cuero gallego cosido a mano y plata de ley 925, la misma combinación que los peregrinos han utilizado durante siglos. Está hecha para el camino: resistente para el sendero, cálida para llevar todos los días después de volver a casa.",
-      "photoAlt": "Pulsera Camino de cuero y plata de ley por Ultreia, mostrada sobre madera envejecida",
+      "photoAlt": "Pulsera Camino de Ultreia: medalla redonda de plata “Peregrino · Ultreia” en un cordón negro",
       "heroAccent": "paso a paso",
       "specs": {
         "material": "Cuero y Plata de Ley 925",
@@ -183,7 +177,7 @@
     "azabachePendant": {
       "name": "Colgante de azabache",
       "story": "En Galicia, el azabache ha protegido a los peregrinos del infortunio durante siglos — llevado en la muñeca mientras caminaban, en los bolsillos durante tormentas y noches de incertidumbre. Este colgante coloca esa tradición alrededor de tu cuello: una piedra de azabache pulida engarzada en plata de ley, colgando de un cordón de cuero cortado a mano. Protección que puedes sentir.",
-      "photoAlt": "Colgante de azabache en plata de ley sobre cordón de cuero, por Ultreia",
+      "photoAlt": "Colgante de medalla redonda de plata “Peregrino · Ultreia” en un cordón de cuero negro",
       "heroAccent": "protegido",
       "specs": {
         "material": "Cuero y Plata de Ley 925 · Piedra de azabache",
@@ -225,7 +219,7 @@
     "goldCrossPendant": {
       "name": "Cruz de oro",
       "story": "El Camino es muchas cosas a la vez — un camino, una oración, una larga conversación contigo mismo. Para quienes lo caminan con fe, la cruz es el hilo que ata cada paso a algo eterno. Este colgante está fundido en oro con un acento carmesí profundo, recordando los rubíes rojo sangre de las vidrieras catedralicias. Es la pieza más luminosa de nuestra colección — hecha para quienes llevan su devoción en silencio, pero de forma visible.",
-      "photoAlt": "Cruz de oro con acento carmesí por Ultreia, mostrada sobre superficie oscura",
+      "photoAlt": "Colgante de cruz de Santiago en oro con pequeñas piedras rojas, sobre fondo claro",
       "heroAccent": "llegada",
       "specs": {
         "material": "Oro · Plata de Ley 925",
@@ -239,7 +233,7 @@
     "shellCufflinks": {
       "name": "Gemelos de concha",
       "story": "El viaje del peregrino no termina en la puerta de la catedral. Los gemelos de concha llevan el Camino a cada ocasión: conchas de vieira de plata de ley forjadas a mano, pulidas para captar la luz. Hechos para quienes llevan el Camino consigo, incluso cuando el sendero queda lejos.",
-      "photoAlt": "Gemelos de concha en plata de ley por Ultreia, mostrados sobre tela oscura",
+      "photoAlt": "Gemelos de concha en plata de ley de Ultreia, sobre una superficie blanca",
       "heroAccent": "siempre caminando",
       "specs": {
         "material": "Plata de Ley 925",
@@ -323,7 +317,7 @@
     "rectangularBracelet": {
       "name": "Pulsera rectangular",
       "story": "A veces la forma más honesta es la más simple. La pulsera rectangular es una barra pulida de plata de ley sobre una cadena ajustable — líneas limpias, sin ornamento, sin disculpas. Es el tipo de pieza que se vuelve tuya por el uso: cada arañazo y marca cuenta una historia que la versión impecable nunca podría.",
-      "photoAlt": "Pulsera rectangular pulida en plata de ley por Ultreia",
+      "photoAlt": "Pulsera rectangular de plata de ley en un cordón rojo, en su caja de regalo Ultreia",
       "heroAccent": "verdad simple",
       "specs": {
         "material": "Plata de Ley 925",
@@ -397,5 +391,113 @@
     "title": "Te has desviado del Camino",
     "lead": "La flecha señaló otro rumbo — déjanos acompañarte de vuelta al Camino.",
     "cta": "Volver al Camino"
+  },
+  "media": {
+    "ringFront": "El anillo Ultreia: “Ultreia” en plata sobre la banda oscurecida, con “le chemin” grabado por dentro",
+    "ringBack": "El anillo Ultreia con bordes de cobre y conchas, con “Ultreia” grabado por dentro",
+    "barPendants": "Colgantes de barra de plata grabados con “Ultreia”, una concha y una flecha del Camino",
+    "workshopSetting": "Manos de un orfebre engastando piedras azules en un colgante de concha de plata",
+    "workshopCord": "Manos montando un colgante de concha de plata en un cordón azul",
+    "workshopPolishing": "Un colgante de concha de plata puliéndose en una rueda de pulir"
+  },
+  "about": {
+    "docTitle": "Sobre Ultreia — Un taller familiar de joyería en Santiago",
+    "metaDescription": "La historia de Ultreia: un taller familiar de joyería en Santiago de Compostela que crea piezas en plata, cuero y azabache para el Camino de Santiago.",
+    "hero": {
+      "waymark": "Nuestra historia",
+      "title": "Una historia con raíces",
+      "lead": "Un pequeño taller familiar en Santiago de Compostela que hace joyas para quienes recorren el Camino — y para quienes lo llevan consigo."
+    },
+    "narrative": {
+      "waymark": "Quiénes somos",
+      "title": "Hecho donde termina el Camino",
+      "paragraphs": [
+        "Ultreia es el antiguo grito de ánimo de los peregrinos: adelante, más allá. También es el nombre de nuestro taller familiar en Santiago de Compostela, la ciudad a la que llevan todos los caminos.",
+        "Hacemos cada pieza a mano, una a una, en plata, cuero y azabache — los materiales que los peregrinos llevan desde hace siglos. Nada se fabrica en serie: cada pieza se hace por encargo para quien la va a llevar."
+      ]
+    },
+    "way": {
+      "waymark": "El camino de nuestro oficio",
+      "title": "Del camino al banco de trabajo",
+      "steps": [
+        {
+          "title": "Orígenes",
+          "text": "El Camino de Santiago nos da nuestros símbolos: la concha, la flecha amarilla, el largo camino hacia el oeste."
+        },
+        {
+          "title": "El taller",
+          "text": "Cada pieza se diseña, se forja y se termina en nuestro propio banco en Santiago."
+        },
+        {
+          "title": "Materiales",
+          "text": "Plata de ley, cuero y azabache — la piedra negra que los peregrinos gallegos llevan desde hace siglos."
+        },
+        {
+          "title": "Las manos",
+          "text": "Engastar, pulir, montar: cada paso se hace a mano, así que no hay dos piezas exactamente iguales."
+        },
+        {
+          "title": "Hoy",
+          "text": "Seguimos siendo un taller familiar, haciendo piezas para llevar en el camino de una vida."
+        }
+      ]
+    },
+    "quote": {
+      "text": "¡Ultreia et suseia!",
+      "attribution": "El saludo de los peregrinos en el Camino: adelante y más arriba"
+    },
+    "values": {
+      "waymark": "Lo que nos guía",
+      "title": "Tres cosas que mantenemos",
+      "items": [
+        {
+          "title": "Herencia",
+          "text": "Símbolos y materiales que pertenecen al Camino, usados con respeto."
+        },
+        {
+          "title": "Oficio",
+          "text": "Hecho a mano, por encargo, para durar toda una vida en el camino."
+        },
+        {
+          "title": "Sentido",
+          "text": "Cada pieza lleva el Camino consigo — para quienes lo recorrieron y para quienes lo harán."
+        }
+      ]
+    },
+    "cta": {
+      "waymark": "Próxima etapa",
+      "title": "Camina con nosotros",
+      "lead": "¿Tienes una pieza en mente o una pregunta sobre el Camino? Escribe al taller.",
+      "button": "Escríbenos"
+    }
+  },
+  "contact": {
+    "docTitle": "Contacto Ultreia — Solicita una pieza o escribe al taller",
+    "metaDescription": "Solicita una pieza artesanal, pregunta por un encargo o por su cuidado, o simplemente saluda al taller Ultreia en Santiago de Compostela.",
+    "waymark": "Escribe al taller",
+    "title": "Empieza la conversación",
+    "lead": "Cada pieza se hace por encargo. Cuéntanos qué pieza te gustaría, o qué tienes en mente, y te responderemos con los detalles.",
+    "form": {
+      "name": "Tu nombre",
+      "topic": "Asunto",
+      "topics": {
+        "general": "Consulta general",
+        "commission": "Solicitar una pieza / encargo",
+        "care": "Cuidado y reparación"
+      },
+      "message": "Tu mensaje",
+      "piece": "Pieza",
+      "submit": "Redactar el correo",
+      "note": "Al enviar se abre tu aplicación de correo con el mensaje listo, dirigido al taller. Este sitio no guarda nada.",
+      "greeting": "Hola, Ultreia:",
+      "signoff": "Gracias,"
+    },
+    "card": {
+      "title": "El taller",
+      "location": "Santiago de Compostela, Galicia, España",
+      "emailLabel": "Correo",
+      "hoursLabel": "Horario",
+      "reply": "Solemos responder en un plazo de dos días."
+    }
   }
 }

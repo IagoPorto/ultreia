@@ -1,6 +1,8 @@
 ---
-import { getDictionary, isLocale, localizedPath, type Locale } from '../i18n';
-import { products, type Product } from '../data/products';
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+import { products, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -8,19 +10,14 @@ interface Props {
 
 const { product } = Astro.props;
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 
-// ponytail: slug→colorway-name map hardcoded to the one variant group; generalize if a second group appears.
-const colorwayNames: Record<string, string> = {
-  'rectangular-bracelet': t.product.variants.silver,
-  'blue-rectangular-bracelet': t.product.variants.blue,
-};
-
-// ponytail: single canonical owns the variant list; resolve it from either side of the pair.
+// The canonical product owns the variant list; resolve it from any member of the group.
 const canonical = products.find((p) => p.variants?.includes(product.slug)) ?? product;
 const memberSlugs = new Set([canonical.slug, ...(canonical.variants ?? [])]);
 const members = products.filter((p) => memberSlugs.has(p.slug));
+const colorwayName = (variant: Product) => (variant.colorway ? t.product.variants[variant.colorway] : '');
 ---
 
 {members.length > 1 ? (
@@ -30,21 +27,31 @@ const members = products.filter((p) => memberSlugs.has(p.slug));
       {members.map((variant) =>
         variant.slug === product.slug ? (
           <span class="variants__chip variants__chip--current" aria-current="page">
-            <img class="variants__img" src={variant.image} alt={colorwayNames[variant.slug]} width="48" height="48" />
+            <Image
+              width={48}
+              height={48}
+              class="variants__img"
+              src={media(variant.image)}
+              alt={colorwayName(variant)}
+              widths={[48, 96]}
+              sizes="48px"
+              loading="eager"
+            />
           </span>
         ) : (
           <a
             class="variants__chip"
             href={localizedPath(locale, `/products/${variant.slug}`)}
-            title={colorwayNames[variant.slug]}
+            title={colorwayName(variant)}
           >
-            <img
+            <Image
+              width={48}
+              height={48}
               class="variants__img"
-              src={variant.image}
-              alt={colorwayNames[variant.slug]}
-              width="48"
-              height="48"
-              loading="lazy"
+              src={media(variant.image)}
+              alt={colorwayName(variant)}
+              widths={[48, 96]}
+              sizes="48px"
             />
           </a>
         ),

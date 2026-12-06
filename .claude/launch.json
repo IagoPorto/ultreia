@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ultreia-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "ultreia-astro", "preview", "--port", "4321"],
+      "port": 4321
+    }
+  ]
+}

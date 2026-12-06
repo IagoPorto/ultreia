@@ -1,0 +1,86 @@
+---
+/**
+ * Product detail · Etapa 03 — workshop photo and the piece's story.
+ */
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import Section from './Section.astro';
+import Link from './Link.astro';
+import Waymark from './Waymark.astro';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+import type { Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const productDict = t.product[product.nameKey];
+const aboutHref = localizedPath(locale, '/about-us');
+---
+
+<Section variant="stone">
+  <div class="container pd-story__grid" data-reveal>
+    <div class="pd-story__media">
+      <Image
+        width={1200}
+        height={800}
+        class="pd-story__img"
+        src={media('artesania3.jpg')}
+        alt={t.media.workshopCord}
+        widths={[640, 960, 1328]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+      />
+    </div>
+    <div class="pd-story__copy">
+      <Waymark number="03" label={t.product.story.waymark} />
+      <h2 class="display-xl pd-story__title">{t.product.story.title}</h2>
+      <p class="body-lg pd-story__lead">{productDict.story}</p>
+      <Link href={aboutHref}>{t.home.story.link}</Link>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .pd-story__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .pd-story__media {
+    order: 1;
+  }
+
+  .pd-story__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .pd-story__copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-story__title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-story__lead {
+    color: var(--color-text-secondary);
+  }
+
+  @media (min-width: 1024px) {
+    .pd-story__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+    }
+    .pd-story__media {
+      order: 0;
+    }
+  }
+</style>

@@ -3,15 +3,19 @@
  * ProductCard (§6.7) — grid card, whole card links to /products/:slug.
  * Hover: lift -2px + shadow.md, image scales 1.03, "View piece" fades up.
  */
-import { getDictionary, isLocale, localizedPath, type Locale, type Dictionary } from '../i18n';
-import { formatPrice, type Product } from '../data/products';
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import { getDictionary, resolveLocale, localizedPath, type Dictionary } from '@/i18n';
+import { formatPrice, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
+  /** First card above the fold (it is the LCP on /collections): load eagerly at high priority. */
+  priority?: boolean;
 }
 
-const { product } = Astro.props;
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const { product, priority = false } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
 const t: Dictionary = getDictionary(locale);
 
 const name = t.product[product.nameKey].name;
@@ -21,13 +25,16 @@ const materials = product.materials.map((material) => t.common.materials[materia
 <a class="card" href={localizedPath(locale, `/products/${product.slug}`)}>
   <div class="card__media">
     {product.badge && <span class="card__badge">{t.common.badges[product.badge]}</span>}
-    <img
+    <Image
+      width={800}
+      height={1000}
       class={`card__img${product.cardAlign === 'left' ? ' card__img--left' : ''}`}
-      src={product.image}
+      src={media(product.image)}
       alt={name}
-      width="800"
-      height="1000"
-      loading="lazy"
+      widths={[360, 480, 680, 960]}
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 32px)"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
     />
     <span class="card__view" aria-hidden="true">
       {t.common.viewPiece}

@@ -11,3 +11,14 @@
  * the only reference that needs to stay in sync.
  */
 export const SITE_URL = 'https://ultreia.gal';
+
+/**
+ * Supported locales — the single list used by astro.config (routing and
+ * sitemap) and by src/i18n. Adding a locale means adding it here plus its
+ * `src/i18n/<locale>/translation.json`.
+ */
+export const locales = ['en', 'es', 'gl', 'fr'] as const;
+export const defaultLocale = 'en';
+
+/** The workshop's public email address; enquiries from the Contact page are addressed here. */
+export const CONTACT_EMAIL = 'hello@ultreia.gal';

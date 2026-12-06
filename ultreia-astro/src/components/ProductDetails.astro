@@ -1,0 +1,119 @@
+---
+/**
+ * Product detail · Etapa 02 — trust cards and the spec list.
+ */
+import Section from './Section.astro';
+import Scallop from './Scallop.astro';
+import { getDictionary, resolveLocale } from '@/i18n';
+import type { Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const productDict = t.product[product.nameKey];
+
+const trustCards = [
+  { title: t.product.trust.handmadeBadge, detail: t.product.trust.handmadeDetail },
+  { title: t.product.trust.shipping, detail: t.product.trust.shippingDetail },
+  { title: t.product.trust.returns, detail: t.product.trust.returnsDetail },
+];
+
+const specs = [
+  { label: t.product.specs.material, value: productDict.specs.material },
+  { label: t.product.specs.sizes, value: productDict.specs.sizes },
+  { label: t.product.specs.origin, value: productDict.specs.origin },
+  { label: t.product.specs.care, value: productDict.specs.care },
+];
+---
+
+<Section variant="light">
+  <div class="container pd-details__grid" data-reveal>
+    <div class="pd-details__trust">
+      {trustCards.map((card) => (
+        <div class="pd-details__card">
+          <Scallop size={24} class="pd-details__card-icon" />
+          <div>
+            <h2 class="label pd-details__card-title">{card.title}</h2>
+            <p class="body-sm pd-details__card-text">{card.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="pd-details__specs">
+      {specs.map((spec) => (
+        <div class="pd-details__spec">
+          <span class="body-xs pd-details__spec-label">{spec.label}</span>
+          <span class="label pd-details__spec-value">{spec.value}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .pd-details__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .pd-details__trust {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pd-details__card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-md);
+  }
+
+  .pd-details__card-icon {
+    color: var(--color-gold-400);
+    margin-top: 2px;
+  }
+
+  .pd-details__card-title {
+    color: var(--color-text-primary);
+  }
+
+  .pd-details__card-text {
+    color: var(--color-text-secondary);
+  }
+
+  .pd-details__specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .pd-details__spec {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .pd-details__spec-label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .pd-details__spec-value {
+    color: var(--color-text-primary);
+  }
+
+  @media (min-width: 1024px) {
+    .pd-details__grid {
+      grid-template-columns: 6fr 6fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

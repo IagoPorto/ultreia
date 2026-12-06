@@ -5,9 +5,9 @@
  * Escape, or outside click. Selection persists to localStorage.
  * ponytail: only Home exists — each locale link points to that locale's homepage.
  */
-import { getDictionary, isLocale, locales, localizedPath, type Locale } from '../i18n';
+import { getDictionary, resolveLocale, locales, localizedPath } from '@/i18n';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 ---
 
@@ -44,7 +44,7 @@ const t = getDictionary(locale);
 </div>
 
 <script>
-  import { initLanguageSelector } from '../scripts/languageSelector';
+  import { initLanguageSelector } from '@/scripts/languageSelector';
   // Astro includes this script once per page, so wire every instance (header + footer).
   document.querySelectorAll<HTMLElement>('[data-lang-root]').forEach((root) => initLanguageSelector(root));
 </script>

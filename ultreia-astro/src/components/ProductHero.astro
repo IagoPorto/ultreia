@@ -1,0 +1,180 @@
+---
+/**
+ * Product detail · Etapa 01 — hero split: copy, price, variants and CTAs beside the product photo.
+ */
+import { Image } from 'astro:assets';
+import { media } from '@/assets/media';
+import Button from './Button.astro';
+import Link from './Link.astro';
+import Waymark from './Waymark.astro';
+import Scallop from './Scallop.astro';
+import VariantSelector from './VariantSelector.astro';
+import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
+import { formatPrice, type Product } from '@/data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+const productDict = t.product[product.nameKey];
+const contactHref = `${localizedPath(locale, '/contact')}?piece=${product.slug}`;
+const collectionsHref = localizedPath(locale, '/collections');
+---
+
+<section class="pd-hero band-dark">
+  <div class:list={['container', 'pd-hero__grid', product.cardAlign === 'left' && 'pd-hero__grid--reversed']}>
+    <div class="pd-hero__copy">
+      <Link href={collectionsHref}>{t.nav.collections}</Link>
+      <Waymark number="01" label={t.home.ring.waymark} />
+      <h1 class="display-2xl pd-hero__name">
+        {productDict.name} <em class="pd-hero__accent">{productDict.heroAccent}</em>
+      </h1>
+      <p class="display-lg pd-hero__price">{formatPrice(locale, product.price)}</p>
+      <p class="body-sm pd-hero__materials">{product.materials.map((m) => t.common.materials[m]).join(' · ')}</p>
+      <p class="body-xs pd-hero__note">{t.product.madeToOrder}</p>
+      <VariantSelector product={product} />
+      {product.badge && <span class="pd-hero__badge">{t.common.badges[product.badge]}</span>}
+      <div class="pd-hero__ctas">
+        <Button variant="gold" size="lg" href={contactHref}>
+          {t.product.request}
+        </Button>
+        <Button variant="ghost" size="lg" href={collectionsHref}>
+          {t.home.ring.ctaGhost}
+        </Button>
+      </div>
+    </div>
+
+    <div class="pd-hero__media">
+      <div class="pd-hero__frame" aria-hidden="true"></div>
+      <Scallop size={96} watermark class="pd-hero__watermark" />
+      <Image
+        width={800}
+        height={800}
+        class="pd-hero__img"
+        src={media(product.image)}
+        alt={productDict.photoAlt}
+        widths={[480, 720, 1080, 1440]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .pd-hero {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-gold-600) 40%, transparent);
+  }
+
+  .pd-hero__grid {
+    display: grid;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+
+  .pd-hero__copy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+    max-width: var(--layout-prose-max);
+  }
+
+  .pd-hero__name {
+    color: var(--color-silver-100);
+  }
+
+  .pd-hero__accent {
+    color: var(--color-gold-300);
+  }
+
+  .pd-hero__price {
+    font-family: var(--font-display);
+    font-size: var(--type-display-lg);
+    color: var(--color-text-gold);
+  }
+
+  .pd-hero__materials {
+    color: var(--color-silver-300);
+    text-transform: capitalize;
+  }
+
+  .pd-hero__note {
+    color: var(--color-silver-500);
+  }
+
+  .pd-hero__badge {
+    display: inline-flex;
+    align-self: start;
+    font-size: var(--type-body-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-azabache-900);
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-gold-400);
+    border-radius: var(--radius-pill);
+    width: fit-content;
+  }
+
+  .pd-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-1);
+  }
+
+  .pd-hero__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .pd-hero__frame {
+    position: absolute;
+    inset: -8px 8px 8px -8px;
+    border: var(--border-width-hairline) solid var(--color-gold-400);
+  }
+
+  .pd-hero__watermark {
+    position: absolute;
+    right: calc(-1 * var(--space-4));
+    bottom: calc(-1 * var(--space-4));
+    width: 40%;
+    height: auto;
+  }
+
+  .pd-hero__img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  @media (min-width: 1024px) {
+    .pd-hero__grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+      padding-block: var(--space-9);
+    }
+    .pd-hero__grid--reversed {
+      grid-template-columns: 7fr 5fr;
+    }
+    .pd-hero__grid--reversed .pd-hero__media {
+      order: -1;
+    }
+    .pd-hero__media {
+      margin-inline-end: calc(
+        -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
+      );
+    }
+    .pd-hero__grid--reversed .pd-hero__media {
+      margin-inline-end: 0;
+      margin-inline-start: calc(
+        -1 * ((100vw - min(100vw, var(--layout-container-max))) / 2 + var(--container-padding-desktop))
+      );
+    }
+  }
+</style>

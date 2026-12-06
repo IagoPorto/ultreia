@@ -50,27 +50,22 @@
     "credits": "Deseñado e elaborado en Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Compra xoiaría artesanal en prata e azabache inspirada no Camiño de Santiago — pide o anel Ultreia no noso obradoiro familiar de Santiago de Compostela.",
+    "metaDescription": "Xoiaría artesanal en prata e azabache inspirada no Camiño de Santiago — solicita o anel Ultreia ao noso obradoiro familiar de Santiago de Compostela, Galicia.",
     "hero": {
       "waymark": "O comezo do camiño",
       "tagline": "o anel do teu camiño",
-      "cta": "Comprar o anel",
+      "cta": "Descubrir o anel",
       "prev": "Diapositiva anterior",
-      "next": "Diapositiva seguinte",
-      "slides": [
-        "O Camiño de Santiago serpenteando polos outeiros ao amencer",
-        "As mans dun prateiro dando forma a un anel no obradoiro",
-        "Unha cuncha de peregrino desgastada sobre pedra de río"
-      ]
+      "next": "Diapositiva seguinte"
     },
     "ring": {
       "waymark": "A peza insignia",
       "name": "O anel Ultreia",
       "accent": "sempre adiante",
       "lead": "Forxado a man no noso obradoiro de Santiago, o anel Ultreia leva o berro do peregrino en cada curva — unha peza feita para levarse na viaxe dunha vida.",
-      "ctaPrimary": "Comprar o anel",
+      "ctaPrimary": "Descubrir o anel",
       "ctaGhost": "Explorar coleccións",
-      "photoAlt": "O anel Ultreia sobre carballo envellecido"
+      "photoAlt": "O anel Ultreia: “Ultreia” en prata sobre a banda escurecida, con “le chemin” gravado por dentro"
     },
     "collections": {
       "waymark": "As pezas",
@@ -82,8 +77,7 @@
       "waymark": "O camiño",
       "title": "O Camiño feito xoia",
       "lead": "Para nós, o Camiño de Santiago non é un motivo para decorar. É a razón pola que creamos — prata para o camiño, coiro para as correas gastadas, azabache para a protección. Cada peza garda esa memoria.",
-      "link": "Ler a nosa historia",
-      "photoAlt": "Unha cuncha de peregrino desgastada nun muro de pedra"
+      "link": "Ler a nosa historia"
     },
     "join": {
       "waymark": "O convite",
@@ -155,7 +149,7 @@
     "ultreiaRing": {
       "name": "Anel Ultreia",
       "story": "O Camiño de Santiago chamou a peregrinos durante máis de mil anos. Caminaban baixo a chuvia e o silencio, por colinas verdes e sendeiros de pedra, sen levar máis que fe e unha cuncha de vieira. Santiago de Compostela era o seu destino: a catedral onde descansa o Apóstolo Santiago. Hoxe o Camiño segue atraendo a quen buscan algo máis alá do común. Este anel naceu dese mesmo espírito: unha banda simple e ininterrompida feita para recordarche o camiño, onde sexa que te leve.",
-      "photoAlt": "O anel Ultreia sobre carballo envellecido",
+      "photoAlt": "O anel Ultreia: “Ultreia” en prata sobre a banda escurecida, con “le chemin” gravado por dentro",
       "heroAccent": "sempre adiante",
       "specs": {
         "material": "Prata de Lei 925",
@@ -164,12 +158,12 @@
         "care": "Pulir cun pan suave. Evitar produtos químicos agresivos."
       },
       "docTitle": "Anel Ultreia — Xoiaría artesanal en prata | Camiño de Santiago | Ultreia",
-      "metaDescription": "Compra o anel Ultreia — xoiaría artesanal en prata de liga inspirada no Camiño de Santiago. Pide en liña, envío internacional desde Santiago de Compostela."
+      "metaDescription": "O anel Ultreia — xoiaría artesanal en prata de lei inspirada no Camiño de Santiago. Feito por encargo no noso obradoiro de Santiago de Compostela, con envío internacional."
     },
     "caminoBracelet": {
       "name": "Pulseira Camiño",
       "story": "O Camiño ensínache a viaxar lixeiro — pero hai cousas que vale a pena levar. A pulseira Camiño envolve o teu pulso en coiro galego cosido a man e prata de lei 925, a mesma combinación que os peregrinos utilizaron durante séculos. Está feita para o camiño: resistente para o sendeiro, cálida para levar todos os días despois de volver a casa.",
-      "photoAlt": "Pulseira Camiño de coiro e prata de lei por Ultreia, mostrada sobre madeira envellecida",
+      "photoAlt": "Pulseira Camiño de Ultreia: medalla redonda de prata “Peregrino · Ultreia” nun cordón negro",
       "heroAccent": "paso a paso",
       "specs": {
         "material": "Coiro e Prata de Lei 925",
@@ -183,7 +177,7 @@
     "azabachePendant": {
       "name": "Colgante de azabache",
       "story": "En Galicia, o azabache protexeu os peregrinos da desgraza durante séculos — levado no pulso mentres camiñaban, nos petos durante tormentas e noites de incerteza. Este colgante coloca esa tradición ao redor do teu pescozo: unha pedra de azabache pulida engarzada en prata de lei, colgando dun cordón de coiro cortado a man. Protección que podes sentir.",
-      "photoAlt": "Colgante de azabache en prata de lei sobre cordón de coiro, por Ultreia",
+      "photoAlt": "Colgante de medalla redonda de prata “Peregrino · Ultreia” nun cordón de coiro negro",
       "heroAccent": "protexido",
       "specs": {
         "material": "Coiro e Prata de Lei 925 · Pedra de azabache",
@@ -225,7 +219,7 @@
     "goldCrossPendant": {
       "name": "Cruz de ouro",
       "story": "O Camiño é moitas cousas ao mesmo tempo — un camiño, unha oración, unha longa conversación contigo mesmo. Para quen o camiñan con fe, a cruz é o fío que ata cada paso a algo eterno. Este colgante está fundido en ouro cun acento carmesí profundo, lembrando os rubís roxo sangre das vidreiras catedralicias. É a peza máis luminosa da nosa colleita — feita para quen levan a súa devoción en silencio, pero de forma visible.",
-      "photoAlt": "Cruz de ouro con acento carmesí por Ultreia, mostrada sobre superficie escura",
+      "photoAlt": "Colgante de cruz de Santiago en ouro con pequenas pedras vermellas, sobre fondo claro",
       "heroAccent": "chegada",
       "specs": {
         "material": "Ouro · Prata de Lei 925",
@@ -239,7 +233,7 @@
     "shellCufflinks": {
       "name": "Xemelos de cuncha",
       "story": "A viaxe do peregrino non termina na porta da catedral. Os xemelos de cuncha levan o Camiño a cada ocasión: cunchas de vieira de prata de lei forxadas a man, pulidas para captar a luz. Feitos para quen levan o Camiño comigo, mesmo cando o sendeiro queda lonxe.",
-      "photoAlt": "Xemelos de cuncha en prata de lei por Ultreia, mostrados sobre tea escura",
+      "photoAlt": "Xemelgos de cuncha en prata de lei de Ultreia, sobre unha superficie branca",
       "heroAccent": "sempre camiñando",
       "specs": {
         "material": "Prata de Lei 925",
@@ -323,7 +317,7 @@
     "rectangularBracelet": {
       "name": "Pulseira rectangular",
       "story": "Ás veces a forma máis honesta é a máis sinxela. A pulseira rectangular é unha barra pulida de prata de lei sobre unha cadea axustable — liñas limpas, sen ornamento, sen disculpas. É o tipo de peza que se volve teu polo uso: cada arañazo e marca conta unha historia que a versión impoluta nunca podería.",
-      "photoAlt": "Pulseira rectangular pulida en prata de lei por Ultreia",
+      "photoAlt": "Pulseira rectangular de prata de lei nun cordón vermello, na súa caixa de agasallo Ultreia",
       "heroAccent": "verdade sinxela",
       "specs": {
         "material": "Prata de Lei 925",
@@ -397,5 +391,113 @@
     "title": "Afastácheste do Camiño",
     "lead": "A frecha apuntou noutra dirección — déixanos acompañarte de volta ao Camiño.",
     "cta": "Volver ao Camiño"
+  },
+  "media": {
+    "ringFront": "O anel Ultreia: “Ultreia” en prata sobre a banda escurecida, con “le chemin” gravado por dentro",
+    "ringBack": "O anel Ultreia con bordos de cobre e cunchas, con “Ultreia” gravado por dentro",
+    "barPendants": "Colgantes de barra de prata gravados con “Ultreia”, unha cuncha e unha frecha do Camiño",
+    "workshopSetting": "Mans dun ourive engastando pedras azuis nun colgante de cuncha de prata",
+    "workshopCord": "Mans montando un colgante de cuncha de prata nun cordón azul",
+    "workshopPolishing": "Un colgante de cuncha de prata puíndose nunha roda de puír"
+  },
+  "about": {
+    "docTitle": "Sobre Ultreia — Un obradoiro familiar de xoiaría en Santiago",
+    "metaDescription": "A historia de Ultreia: un obradoiro familiar de xoiaría en Santiago de Compostela que crea pezas en prata, coiro e azabache para o Camiño de Santiago.",
+    "hero": {
+      "waymark": "A nosa historia",
+      "title": "Unha historia con raíces",
+      "lead": "Un pequeno obradoiro familiar en Santiago de Compostela que fai xoias para quen percorre o Camiño — e para quen o leva consigo."
+    },
+    "narrative": {
+      "waymark": "Quen somos",
+      "title": "Feito onde remata o Camiño",
+      "paragraphs": [
+        "Ultreia é o vello berro de ánimo dos peregrinos: adiante, máis alá. Tamén é o nome do noso obradoiro familiar en Santiago de Compostela, a cidade á que levan todos os camiños.",
+        "Facemos cada peza a man, unha a unha, en prata, coiro e azabache — os materiais que os peregrinos levan dende hai séculos. Nada se fabrica en serie: cada peza faise por encargo para quen a vai levar."
+      ]
+    },
+    "way": {
+      "waymark": "O camiño do noso oficio",
+      "title": "Do camiño ao banco de traballo",
+      "steps": [
+        {
+          "title": "Orixes",
+          "text": "O Camiño de Santiago dános os nosos símbolos: a cuncha, a frecha amarela, o longo camiño cara ao oeste."
+        },
+        {
+          "title": "O obradoiro",
+          "text": "Cada peza deséñase, forxase e remátase no noso propio banco en Santiago."
+        },
+        {
+          "title": "Materiais",
+          "text": "Prata de lei, coiro e azabache — a pedra negra que os peregrinos galegos levan dende hai séculos."
+        },
+        {
+          "title": "As mans",
+          "text": "Engastar, puír, montar: cada paso faise a man, así que non hai dúas pezas exactamente iguais."
+        },
+        {
+          "title": "Hoxe",
+          "text": "Seguimos a ser un obradoiro familiar, facendo pezas para levar no camiño dunha vida."
+        }
+      ]
+    },
+    "quote": {
+      "text": "Ultreia et suseia!",
+      "attribution": "O saúdo dos peregrinos no Camiño: adiante e máis arriba"
+    },
+    "values": {
+      "waymark": "O que nos guía",
+      "title": "Tres cousas que mantemos",
+      "items": [
+        {
+          "title": "Herdanza",
+          "text": "Símbolos e materiais que pertencen ao Camiño, usados con respecto."
+        },
+        {
+          "title": "Oficio",
+          "text": "Feito a man, por encargo, para durar toda unha vida no camiño."
+        },
+        {
+          "title": "Sentido",
+          "text": "Cada peza leva o Camiño consigo — para quen o percorreu e para quen o fará."
+        }
+      ]
+    },
+    "cta": {
+      "waymark": "Próxima etapa",
+      "title": "Camiña connosco",
+      "lead": "Tes unha peza en mente ou unha pregunta sobre o Camiño? Escribe ao obradoiro.",
+      "button": "Escríbenos"
+    }
+  },
+  "contact": {
+    "docTitle": "Contacto Ultreia — Solicita unha peza ou escribe ao obradoiro",
+    "metaDescription": "Solicita unha peza artesanal, pregunta por un encargo ou polo seu coidado, ou simplemente saúda ao obradoiro Ultreia en Santiago de Compostela.",
+    "waymark": "Escribe ao obradoiro",
+    "title": "Comeza a conversa",
+    "lead": "Cada peza faise por encargo. Cóntanos que peza che gustaría, ou que tes en mente, e responderémosche cos detalles.",
+    "form": {
+      "name": "O teu nome",
+      "topic": "Asunto",
+      "topics": {
+        "general": "Consulta xeral",
+        "commission": "Solicitar unha peza / encargo",
+        "care": "Coidado e reparación"
+      },
+      "message": "A túa mensaxe",
+      "piece": "Peza",
+      "submit": "Redactar o correo",
+      "note": "Ao enviar ábrese a túa aplicación de correo coa mensaxe lista, dirixida ao obradoiro. Este sitio non garda nada.",
+      "greeting": "Ola, Ultreia:",
+      "signoff": "Grazas,"
+    },
+    "card": {
+      "title": "O obradoiro",
+      "location": "Santiago de Compostela, Galicia, España",
+      "emailLabel": "Correo",
+      "hoursLabel": "Horario",
+      "reply": "Adoitamos responder nun prazo de dous días."
+    }
   }
 }

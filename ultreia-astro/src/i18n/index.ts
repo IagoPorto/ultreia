@@ -3,7 +3,9 @@ import esJson from './es/translation.json';
 import glJson from './gl/translation.json';
 import frJson from './fr/translation.json';
 
-export const locales = ['en', 'es', 'gl', 'fr'] as const;
+import { defaultLocale, locales } from '@/config';
+
+export { defaultLocale, locales };
 export type Locale = (typeof locales)[number];
 
 export type Dictionary = typeof enJson;
@@ -18,11 +20,16 @@ const fr: Dictionary = frJson;
 const dictionaries: Record<Locale, Dictionary> = { en, es, gl, fr };
 
 export function isLocale(value: string | undefined): value is Locale {
-  return value === 'en' || value === 'es' || value === 'gl' || value === 'fr';
+  return (locales as readonly string[]).includes(value ?? '');
+}
+
+/** Narrow `Astro.currentLocale` (or any string) to a supported locale, falling back to the default. */
+export function resolveLocale(value: string | undefined): Locale {
+  return isLocale(value) ? value : defaultLocale;
 }
 
 export function getDictionary(locale: string | undefined): Dictionary {
-  return isLocale(locale) ? dictionaries[locale] : en;
+  return dictionaries[resolveLocale(locale)];
 }
 
 /**
@@ -30,5 +37,16 @@ export function getDictionary(locale: string | undefined): Dictionary {
  * every other locale gets a prefix (`/es/collections`, ...).
  */
 export function localizedPath(locale: Locale, path: string): string {
-  return locale === 'en' ? path : `/${locale}${path}`;
+  return locale === defaultLocale ? path : `/${locale}${path}`;
+}
+
+/**
+ * `getStaticPaths()` params for a `src/pages/[...locale]/` route: the default
+ * locale renders at the root (`locale: undefined`), every other locale under
+ * its prefix. Pass `includeDefault: false` to skip the root variant.
+ */
+export function localeParams({ includeDefault = true } = {}): { locale: Locale | undefined }[] {
+  return locales
+    .filter((locale) => includeDefault || locale !== defaultLocale)
+    .map((locale) => ({ locale: locale === defaultLocale ? undefined : locale }));
 }

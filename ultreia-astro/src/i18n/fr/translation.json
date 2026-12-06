@@ -50,27 +50,22 @@
     "credits": "Conçu et fabriqué à Santiago de Compostela"
   },
   "home": {
-    "metaDescription": "Achetez des bijoux artisanaux en argent et azabache inspirés du Camino de Santiago — commandez la bague Ultreia dans notre atelier familial à Santiago de Compostela.",
+    "metaDescription": "Bijoux artisanaux en argent et azabache inspirés du Camino de Santiago — demandez la bague Ultreia à notre atelier familial de Saint-Jacques-de-Compostelle, en Galice.",
     "hero": {
       "waymark": "Le début du chemin",
       "tagline": "la bague du chemin",
-      "cta": "Acheter la bague",
+      "cta": "Découvrir la bague",
       "prev": "Diapositive précédente",
-      "next": "Diapositive suivante",
-      "slides": [
-        "Le Camino de Santiago serpenteant dans les collines à l'aube",
-        "Les mains d'un orfèvre façonnant une bague à l'établi",
-        "Une coquille de pèlerin usée posée sur une pierre de rivière"
-      ]
+      "next": "Diapositive suivante"
     },
     "ring": {
       "waymark": "La pièce phare",
       "name": "La bague Ultreia",
       "accent": "toujours plus loin",
       "lead": "Forgée à la main dans notre atelier de Santiago de Compostela, la bague Ultreia porte le cri du pèlerin dans chaque courbe — une pièce faite pour être portée au long du voyage d'une vie.",
-      "ctaPrimary": "Acheter la bague",
+      "ctaPrimary": "Découvrir la bague",
       "ctaGhost": "Explorer les collections",
-      "photoAlt": "La bague Ultreia posée sur du chêne vieilli"
+      "photoAlt": "La bague Ultreia : « Ultreia » en argent sur l'anneau patiné, « le chemin » gravé à l'intérieur"
     },
     "collections": {
       "waymark": "Les pièces",
@@ -82,8 +77,7 @@
       "waymark": "Le chemin",
       "title": "Le Camino, porté en bijou",
       "lead": "Pour nous, le Camino de Santiago n'est pas un thème à décorer. C'est la raison de notre travail — l'argent pour la route, le cuir pour les lanières usées, l'azabache pour la protection. Chaque pièce garde cette mémoire.",
-      "link": "Lire notre histoire",
-      "photoAlt": "Une coquille de pèlerin usée sur un muret de pierre"
+      "link": "Lire notre histoire"
     },
     "join": {
       "waymark": "L'invitation",
@@ -155,7 +149,7 @@
     "ultreiaRing": {
       "name": "Bague Ultreia",
       "story": "Le Chemin de Santiago appelle les pèlerins depuis plus de mille ans. Ils marchaient sous la pluie et le silence, à travers les collines vertes et les sentiers de pierre, ne portant que la foi et une coquille Saint-Jacques. Santiago de Compostela était leur destination : la cathédrale où repose l'Apôtre Jacques. Aujourd'hui, le Chemin attire encore ceux qui cherchent quelque chose d'au-delà de l'ordinaire. Cette bague est née de ce même esprit : un anneau simple et continu, conçu pour vous rappeler le chemin, où qu'il vous mène.",
-      "photoAlt": "La bague Ultreia posée sur du chêne vieilli",
+      "photoAlt": "La bague Ultreia : « Ultreia » en argent sur l'anneau patiné, « le chemin » gravé à l'intérieur",
       "heroAccent": "toujours plus loin",
       "specs": {
         "material": "Argent Sterling 925",
@@ -164,12 +158,12 @@
         "care": "Polir avec un chiffon doux. Éviter les produits chimiques agressifs."
       },
       "docTitle": "La Bague Ultreia — Bijoux artisanaux en argent | Camino de Santiago | Ultreia",
-      "metaDescription": "Achetez la bague Ultreia — bijoux artisanaux en argent inspirés du Camino de Santiago. Commandez en ligne, livraison mondiale depuis Santiago de Compostela."
+      "metaDescription": "La bague Ultreia — bijou artisanal en argent massif inspiré du Camino de Santiago. Fabriquée sur commande dans notre atelier de Saint-Jacques-de-Compostelle, livraison dans le monde entier."
     },
     "caminoBracelet": {
       "name": "Bracelet Camino",
       "story": "Le Camino vous apprend à voyager léger — mais certaines choses valent la peine d'être portées. Le bracelet Camino enveloppe votre poignet en cuir galicien cousu main et argent sterling, le même duo auxquels les pèlerins font confiance depuis des siècles. Il est fait pour la route : assez solide pour le sentier, assez chaud pour être porté tous les jours bien après votre retour.",
-      "photoAlt": "Bracelet Camino en cuir et argent sterling par Ultreia, posé sur du bois vieilli",
+      "photoAlt": "Bracelet Camino d'Ultreia : médaille ronde en argent « Peregrino · Ultreia » sur un cordon noir",
       "heroAccent": "pas à pas",
       "specs": {
         "material": "Cuir & Argent Sterling 925",
@@ -183,7 +177,7 @@
     "azabachePendant": {
       "name": "Pendentif azabache",
       "story": "En Galice, l'azabache protège les pèlerins contre les malheurs depuis des siècles — porté au poignet pendant qu'ils marchaient, glissé dans les poches pendant les tempères et les nuits incertaines. Ce pendentif place cette tradition autour de votre cou : une pierre d'azabache polie sertie d'argent sterling, suspendue à un cordon de cuir coupé à la main. Une protection que l'on peut sentir.",
-      "photoAlt": "Pendentif azabache en argent sterling sur cordon de cuir, par Ultreia",
+      "photoAlt": "Pendentif médaille ronde en argent « Peregrino · Ultreia » sur un cordon de cuir noir",
       "heroAccent": "protégé",
       "specs": {
         "material": "Cuir & Argent Sterling 925 · Pierre d'azabache",
@@ -225,7 +219,7 @@
     "goldCrossPendant": {
       "name": "Croix dorée",
       "story": "Le Camino est beaucoup de choses à la fois — un chemin, une prière, une longue conversation avec soi-même. Pour ceux qui le parcourent avec foi, la croix est le fil qui attache chaque pas à quelque chose d'éternel. Ce pendentif est coulé en or avec un accent cramoisi profond, rappelant les rubis rouge sang des vitraux de cathédrale. C'est la pièce la plus lumineuse de notre collection — destinée à ceux qui portent leur dévotion discrètement, mais visiblement.",
-      "photoAlt": "Croix dorée avec accent cramoisi par Ultreia, posée sur une surface sombre",
+      "photoAlt": "Pendentif croix de Saint-Jacques en or serti de petites pierres rouges, sur fond clair",
       "heroAccent": "arrivée",
       "specs": {
         "material": "Or · Argent Sterling 925",
@@ -239,7 +233,7 @@
     "shellCufflinks": {
       "name": "Manchettes coquille",
       "story": "Le voyage du pèlerin ne s'arrête pas à la porte de la cathédrale. Les manchettes coquille portent le Chemin à chaque occasion : des coquilles Saint-Jacques en argent sterling forgées à la main, polies pour capter la lumière. Faits pour ceux qui portent le Chemin avec eux, même quand le sentier est loin.",
-      "photoAlt": "Manchettes coquille en argent sterling par Ultreia, posées sur un tissu sombre",
+      "photoAlt": "Boutons de manchette coquille en argent massif d'Ultreia, sur une surface blanche",
       "heroAccent": "toujours en marche",
       "specs": {
         "material": "Argent Sterling 925",
@@ -323,7 +317,7 @@
     "rectangularBracelet": {
       "name": "Bracelet rectangulaire",
       "story": "Parfois la forme la plus honnête est la plus simple. Le bracelet rectangulaire est une barre polie d'argent sterling sur une chaîne ajustable — des lignes nettes, sans ornement, sans excuse. C'est le genre de pièce qui devient la vôtre par l'usure : chaque éraflure et chaque marque raconte une histoire que la version immaculée n'aurait jamais pu.",
-      "photoAlt": "Bracelet rectangulaire poli en argent sterling par Ultreia",
+      "photoAlt": "Bracelet rectangulaire en argent massif sur un cordon rouge, dans son écrin Ultreia",
       "heroAccent": "vérité simple",
       "specs": {
         "material": "Argent Sterling 925",
@@ -397,5 +391,113 @@
     "title": "Vous avez quitté le Chemin",
     "lead": "La flèche indiquait une autre direction — laissez-nous vous ramener sur le Chemin.",
     "cta": "Revenir sur le Chemin"
+  },
+  "media": {
+    "ringFront": "La bague Ultreia : « Ultreia » en argent sur l'anneau patiné, « le chemin » gravé à l'intérieur",
+    "ringBack": "La bague Ultreia aux bords de cuivre et coquilles, « Ultreia » gravé à l'intérieur",
+    "barPendants": "Pendentifs barrettes en argent gravés « Ultreia », d'une coquille et d'une flèche du Chemin",
+    "workshopSetting": "Les mains d'un orfèvre sertissant des pierres bleues sur un pendentif coquille en argent",
+    "workshopCord": "Des mains montant un pendentif coquille en argent sur un cordon bleu",
+    "workshopPolishing": "Un pendentif coquille en argent poli sur une meule à polir"
+  },
+  "about": {
+    "docTitle": "À propos d'Ultreia — Un atelier familial de bijoux à Saint-Jacques",
+    "metaDescription": "L'histoire d'Ultreia : un atelier familial de bijoux à Saint-Jacques-de-Compostelle qui crée des pièces en argent, cuir et azabache pour le Camino de Santiago.",
+    "hero": {
+      "waymark": "Notre histoire",
+      "title": "Une histoire aux racines profondes",
+      "lead": "Un petit atelier familial à Saint-Jacques-de-Compostelle, qui fabrique des bijoux pour ceux qui marchent sur le Chemin — et pour tous ceux qui l'emportent avec eux."
+    },
+    "narrative": {
+      "waymark": "Qui nous sommes",
+      "title": "Fait là où finit le Chemin",
+      "paragraphs": [
+        "Ultreia est l'ancien cri d'encouragement des pèlerins : en avant, plus loin. C'est aussi le nom de notre atelier familial à Saint-Jacques-de-Compostelle, la ville où mènent tous les chemins.",
+        "Nous fabriquons chaque pièce à la main, une à une, en argent, cuir et azabache — les matières que les pèlerins portent depuis des siècles. Rien n'est produit en série : chaque pièce est faite sur commande pour la personne qui la portera."
+      ]
+    },
+    "way": {
+      "waymark": "Le chemin de notre métier",
+      "title": "De la route à l'établi",
+      "steps": [
+        {
+          "title": "Origines",
+          "text": "Le Camino de Santiago nous donne nos symboles : la coquille, la flèche jaune, la longue route vers l'ouest."
+        },
+        {
+          "title": "L'atelier",
+          "text": "Chaque pièce est dessinée, forgée et finie à notre propre établi, à Saint-Jacques."
+        },
+        {
+          "title": "Matières",
+          "text": "Argent massif, cuir et azabache — le jais noir que portent les pèlerins galiciens depuis des siècles."
+        },
+        {
+          "title": "Les mains",
+          "text": "Sertir, polir, monter : chaque étape se fait à la main, si bien que deux pièces ne sont jamais tout à fait identiques."
+        },
+        {
+          "title": "Aujourd'hui",
+          "text": "Toujours un atelier familial, qui fabrique des pièces à porter sur le chemin d'une vie."
+        }
+      ]
+    },
+    "quote": {
+      "text": "Ultreia et suseia !",
+      "attribution": "Le salut des pèlerins sur le Chemin : en avant et plus haut"
+    },
+    "values": {
+      "waymark": "Ce qui nous guide",
+      "title": "Trois choses auxquelles nous tenons",
+      "items": [
+        {
+          "title": "Héritage",
+          "text": "Des symboles et des matières qui appartiennent au Chemin, utilisés avec respect."
+        },
+        {
+          "title": "Savoir-faire",
+          "text": "Fait main, sur commande, pour durer toute une vie sur la route."
+        },
+        {
+          "title": "Sens",
+          "text": "Chaque pièce porte le Chemin en elle — pour ceux qui l'ont parcouru, et ceux qui le parcourront."
+        }
+      ]
+    },
+    "cta": {
+      "waymark": "Prochaine étape",
+      "title": "Marchez avec nous",
+      "lead": "Une pièce en tête, ou une question sur le Chemin ? Écrivez à l'atelier.",
+      "button": "Écrivez-nous"
+    }
+  },
+  "contact": {
+    "docTitle": "Contact Ultreia — Demander une pièce ou écrire à l'atelier",
+    "metaDescription": "Demandez une pièce artisanale, posez une question sur une commande ou l'entretien, ou dites simplement bonjour à l'atelier Ultreia à Saint-Jacques-de-Compostelle.",
+    "waymark": "Écrire à l'atelier",
+    "title": "Commençons la conversation",
+    "lead": "Chaque pièce est fabriquée sur commande. Dites-nous quelle pièce vous plaît, ou ce que vous avez en tête, et nous vous répondrons avec les détails.",
+    "form": {
+      "name": "Votre nom",
+      "topic": "Objet",
+      "topics": {
+        "general": "Question générale",
+        "commission": "Demander une pièce / commande",
+        "care": "Entretien et réparation"
+      },
+      "message": "Votre message",
+      "piece": "Pièce",
+      "submit": "Rédiger l'e-mail",
+      "note": "L'envoi ouvre votre messagerie avec votre message prêt, adressé à l'atelier. Ce site n'enregistre rien.",
+      "greeting": "Bonjour Ultreia,",
+      "signoff": "Merci,"
+    },
+    "card": {
+      "title": "L'atelier",
+      "location": "Saint-Jacques-de-Compostelle, Galice, Espagne",
+      "emailLabel": "E-mail",
+      "hoursLabel": "Horaires",
+      "reply": "Nous répondons généralement sous deux jours."
+    }
   }
 }

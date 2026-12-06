@@ -1,17 +1,13 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@/layouts/Layout.astro';
 import Section from './Section.astro';
 import SectionHead from './SectionHead.astro';
 import ProductCard from './ProductCard.astro';
-import { getDictionary, isLocale, type Locale } from '../i18n';
-import { products } from '../data/products';
+import { getDictionary, resolveLocale } from '@/i18n';
+import { collectionProducts } from '@/data/products';
 
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
-
-// Colorway siblings listed in another product's `variants` are hidden here.
-const variantSlugs = new Set(products.flatMap((product) => product.variants ?? []));
-const collectionProducts = products.filter((product) => !variantSlugs.has(product.slug));
 ---
 
 <Layout title={t.collections.docTitle} description={t.collections.metaDescription}>
@@ -21,8 +17,8 @@ const collectionProducts = products.filter((product) => !variantSlugs.has(produc
         {t.collections.title}
       </SectionHead>
       <div class="collections-grid">
-        {collectionProducts.map((product) => (
-          <ProductCard product={product} />
+        {collectionProducts().map((product, index) => (
+          <ProductCard product={product} priority={index === 0} />
         ))}
       </div>
     </div>

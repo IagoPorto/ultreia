@@ -1,0 +1,15 @@
+---
+import ProductDetail from '@/components/ProductDetail.astro';
+import { products } from '@/data/products';
+import { localeParams } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeParams().flatMap(({ locale }) =>
+    products.map((product) => ({ params: { locale, slug: product.slug } })),
+  );
+}
+
+const { slug } = Astro.params;
+---
+
+<ProductDetail slug={slug} />

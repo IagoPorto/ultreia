@@ -1,0 +1,156 @@
+---
+/**
+ * MenuOverlay (§6.4) — full-screen mobile menu opened by the Header burger.
+ * Open/close behaviour lives in `scripts/headerMenu.ts` (wired up by Header).
+ * Styles are global because the overlay is toggled from outside this component.
+ */
+import { getDictionary, localizedPath, resolveLocale } from '@/i18n';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  nav: { label: string; href: string }[];
+}
+
+const { nav } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = getDictionary(locale);
+---
+
+<!-- Mobile overlay menu -->
+<div class="menu-overlay band-dark" id="menu-overlay" data-menu-overlay hidden>
+  <div class="menu-overlay__top">
+    <Wordmark tone="light" />
+    <button class="menu-overlay__close" type="button" aria-label={t.common.closeMenu} data-menu-close>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M4 4 L16 16 M16 4 L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+  <nav class="menu-overlay__nav" aria-label={t.nav.main}>
+    <ul>
+      {nav.map((item, index) => (
+        <li
+          style={`--stagger-index: ${index}`}
+          class={['menu-overlay__item', index < 4 && 'menu-overlay__item--stagger'].filter(Boolean).join(' ')}
+        >
+          <a class="menu-overlay__link" href={item.href}>
+            <span class="menu-overlay__number" aria-hidden="true">
+              0{index + 1}
+            </span>
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li style="--stagger-index: 2" class="menu-overlay__item menu-overlay__item--stagger">
+        <a class="menu-overlay__link" href={localizedPath(locale, '/contact')}>
+          <span class="menu-overlay__number" aria-hidden="true">
+            03
+          </span>
+          {t.nav.contact}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<style is:global>
+  /* Mobile overlay menu (§6.4): bg.dark, display.lg links, stagger 60ms */
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    background: var(--color-bg-dark);
+    animation: menu-fade var(--motion-duration-slow) var(--motion-easing-standard) both;
+  }
+
+  .menu-overlay[hidden] {
+    display: none;
+  }
+
+  .menu-overlay__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--layout-header-height-mobile);
+  }
+
+  .menu-overlay__close {
+    display: grid;
+    place-items: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    color: var(--color-silver-100);
+    border-radius: var(--radius-xs);
+  }
+
+  .menu-overlay__nav ul {
+    list-style: none;
+    margin: var(--space-9) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .menu-overlay__item--stagger {
+    opacity: 0;
+    animation: menu-item-in var(--motion-duration-slow) var(--motion-easing-standard) forwards;
+    animation-delay: calc(60ms * var(--stagger-index, 0));
+  }
+
+  .menu-overlay__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--type-display-lg);
+    color: var(--color-silver-100);
+    text-decoration: none;
+    min-height: var(--touch-min);
+    border-radius: var(--radius-xs);
+  }
+
+  .menu-overlay__number {
+    font-family: var(--font-body);
+    font-size: var(--type-body-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-gold-300);
+  }
+
+  /* Explicit end states: stagger items start at opacity 0, so a from-only
+     keyframe with fill "forwards" would animate them back to invisible. */
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes menu-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-reveal-distance));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .menu-overlay {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-overlay__item--stagger {
+      animation: menu-fade var(--motion-duration-fast) var(--motion-easing-standard) forwards;
+    }
+  }
+</style>

@@ -5,19 +5,18 @@
  * hreflang, Open Graph, Twitter, robots, JSON-LD), fonts, and global scripts.
  * All URLs derive from SITE_URL in ../config — never hardcode the domain.
  */
-import '../styles/fraunces.css';
-import '@fontsource/public-sans/latin-ext-400.css';
-import '@fontsource/public-sans/latin-ext-500.css';
-import '@fontsource/public-sans/latin-ext-600.css';
-import '../styles/tokens.css';
-import '../styles/base.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
 
-import { getDictionary, isLocale, localizedPath, locales, type Locale } from '../i18n';
-import { SITE_URL } from '../config';
-import { getProduct } from '../data/products';
-import SkipLink from '../components/SkipLink.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import { getDictionary, resolveLocale, localizedPath, type Locale } from '@/i18n';
+import { pageUrls, productSlugFromRoute, withTrailingSlash } from '@/seo/urls';
+import { Font, getImage } from 'astro:assets';
+import { media } from '@/assets/media';
+import { CONTACT_EMAIL, SITE_URL } from '@/config';
+import { collectionProducts, getProduct, type Product } from '@/data/products';
+import SkipLink from '@/components/SkipLink.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -28,7 +27,7 @@ interface Props {
 }
 
 const { title, description, robots } = Astro.props;
-const locale: Locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 
 const docTitle = title ?? t.common.docTitle.home;
@@ -37,25 +36,7 @@ const robotsContent = robots ?? 'index, follow, max-image-preview:large';
 
 /* ---- URL derivation (everything derives from SITE_URL) ---- */
 
-const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-// Self-referencing canonical: this page's own URL (locale prefix included).
-const canonical = new URL(pathname, SITE_URL).toString();
-
-// Strip the locale prefix to get the unlocalized route (keeps trailing slash),
-// so hreflang alternates work for future pages (e.g. /collections ×4) too.
-let route = pathname;
-for (const candidate of locales) {
-  if (candidate !== 'en' && (route === `/${candidate}` || route.startsWith(`/${candidate}/`))) {
-    route = route.slice(candidate.length + 1);
-    break;
-  }
-}
-
-const alternates = locales.map((loc) => ({
-  hreflang: loc,
-  href: new URL(localizedPath(loc, route), SITE_URL).toString(),
-}));
-const xDefault = new URL(localizedPath('en', route), SITE_URL).toString();
+const { canonical, route, alternates, xDefault } = pageUrls(Astro.url.pathname, SITE_URL);
 const ogImage = new URL('/og-image.svg', SITE_URL).toString();
 
 const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES', fr: 'fr_FR' };
@@ -63,8 +44,8 @@ const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES'
 /* ---- Structured data (JSON-LD) ---- */
 
 const isHome = route === '/';
-const currentProductSlugMatch = route.match(/^\/products\/([^/]+)\/?$/);
-const currentProduct = currentProductSlugMatch ? getProduct(currentProductSlugMatch[1]) : null;
+const currentProductSlug = productSlugFromRoute(route);
+const currentProduct = currentProductSlug ? getProduct(currentProductSlug) : undefined;
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -83,6 +64,7 @@ const jsonLd: Record<string, unknown>[] = [
       addressRegion: 'Galicia',
       addressCountry: 'ES',
     },
+    email: CONTACT_EMAIL,
     priceRange: '€€',
   },
   {
@@ -94,13 +76,23 @@ const jsonLd: Record<string, unknown>[] = [
   },
 ];
 
+/** Absolute URL of a 1200px JPEG rendition, for JSON-LD consumers that don't take WebP. */
+async function structuredDataImage(file: string): Promise<string> {
+  const image = await getImage({ src: media(file), width: 1200, format: 'jpg' });
+  return new URL(image.src, SITE_URL).toString();
+}
+
+/** Absolute, localized, trailing-slash URL of a page (matches the canonical form). */
+const absoluteUrl = (path: string) => new URL(withTrailingSlash(localizedPath(locale, path)), SITE_URL).toString();
+const productUrlOf = (product: Product) => absoluteUrl(`/products/${product.slug}`);
+
 const homeRing = getProduct('ultreia-ring');
 if (isHome && homeRing) {
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: t.home.ring.name,
-    image: new URL(homeRing.image, SITE_URL).toString(),
+    image: await structuredDataImage(homeRing.image),
     description: t.home.ring.lead,
     brand: { '@type': 'Brand', name: 'Ultreia' },
     offers: {
@@ -108,14 +100,14 @@ if (isHome && homeRing) {
       price: String(homeRing.price),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/MakeToOrder',
-      url: new URL('/products/ultreia-ring', SITE_URL).toString(),
+      url: productUrlOf(homeRing),
     },
   });
 }
 
 if (currentProduct) {
-  const productUrl = new URL(localizedPath(locale, `/products/${currentProduct.slug}`), SITE_URL).toString();
-  const productImage = new URL(currentProduct.image, SITE_URL).toString();
+  const productUrl = productUrlOf(currentProduct);
+  const productImage = await structuredDataImage(currentProduct.image);
   const productDict = t.product[currentProduct.nameKey];
   jsonLd.push({
     '@context': 'https://schema.org',
@@ -123,6 +115,7 @@ if (currentProduct) {
     name: productDict.name,
     image: productImage,
     description: productDict.metaDescription,
+    material: currentProduct.materials.map((material) => t.common.materials[material]).join(', '),
     brand: { '@type': 'Brand', name: 'Ultreia' },
     offers: {
       '@type': 'Offer',
@@ -140,7 +133,7 @@ if (currentProduct) {
         '@type': 'ListItem',
         position: 1,
         name: t.nav.collections,
-        item: new URL(localizedPath(locale, '/'), SITE_URL).toString(),
+        item: absoluteUrl('/collections'),
       },
       {
         '@type': 'ListItem',
@@ -151,12 +144,28 @@ if (currentProduct) {
     ],
   });
 }
+
+if (route === '/collections/') {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: t.collections.title,
+    itemListElement: collectionProducts().map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: t.product[product.nameKey].name,
+      url: productUrlOf(product),
+    })),
+  });
+}
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <Font cssVariable="--font-public-sans" />
+    <Font cssVariable="--font-fraunces" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{docTitle}</title>
@@ -200,8 +209,8 @@ if (currentProduct) {
 </html>
 
 <script>
-  import { initReveal } from '../scripts/reveal';
-  import { initMouseFollower } from '../scripts/mouseFollower';
+  import { initReveal } from '@/scripts/reveal';
+  import { initMouseFollower } from '@/scripts/mouseFollower';
   initReveal();
   initMouseFollower();
 </script>

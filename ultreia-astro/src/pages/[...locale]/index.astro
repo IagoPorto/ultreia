@@ -1,0 +1,11 @@
+---
+// Home — one route for every locale (`/`, `/es/`, `/gl/`, `/fr/`).
+import Home from '@/components/Home.astro';
+import { localeParams } from '@/i18n';
+
+export function getStaticPaths() {
+  return localeParams().map((params) => ({ params }));
+}
+---
+
+<Home />
