@@ -105,6 +105,14 @@ describe('product data', () => {
       expect(product.text.en.name).toBe('Ring');
     });
 
+    it('treats blank optional fields from the CMS as absent', () => {
+      const entry = rawEntry();
+      Object.assign(entry.en, { badge: '', colorway: null, cardAlign: '' });
+      const product = parseProduct('ring', entry);
+      expect(product.badge).toBeUndefined();
+      expect(product.colorway).toBeUndefined();
+    });
+
     it('rejects a missing price, an unknown material, empty text and unknown keys', () => {
       const cases = [
         (entry: ReturnType<typeof rawEntry>) => Reflect.deleteProperty(entry.en, 'price'),
