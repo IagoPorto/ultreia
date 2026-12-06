@@ -59,9 +59,16 @@ export interface Product {
   variants?: string[];
   /** Required for every member of a variant group. */
   colorway?: Colorway;
+  /**
+   * Take the piece off the site without deleting it (sold out, seasonal): no
+   * product page, and left out of grids, the Contact form, sitemap, JSON-LD
+   * and llms.txt. Remove the flag to bring it back.
+   */
+  hidden?: boolean;
 }
 
-export const products: Product[] = [
+/** Every product, hidden ones included. Pages should use `products`. */
+export const allProducts: Product[] = [
   {
     slug: 'ultreia-ring',
     nameKey: 'ultreiaRing',
@@ -209,14 +216,22 @@ export const products: Product[] = [
   },
 ];
 
-/** Home preview: the flagship plus two companions (§7.1 Etapa 02: 3 cards). */
-/** Products shown in collection grids: colorway siblings listed in another product's `variants` are left out. */
-export function collectionProducts(): Product[] {
-  const variantSlugs = new Set(products.flatMap((product) => product.variants ?? []));
-  return products.filter((product) => !variantSlugs.has(product.slug));
+/** Products without the `hidden` flag. */
+export function visibleProducts(list: Product[]): Product[] {
+  return list.filter((product) => !product.hidden);
 }
 
-export const featuredProducts: Product[] = [products[0], products[1], products[2]];
+/** The products on the site: everything except hidden pieces. */
+export const products: Product[] = visibleProducts(allProducts);
+
+/** Products shown in collection grids: colorway siblings listed in another product's `variants` are left out. */
+export function collectionProducts(list: Product[] = products): Product[] {
+  const variantSlugs = new Set(list.flatMap((product) => product.variants ?? []));
+  return list.filter((product) => !variantSlugs.has(product.slug));
+}
+
+/** Home preview: the first three pieces in the collection order, the flagship first (§7.1 Etapa 02: 3 cards). */
+export const featuredProducts: Product[] = collectionProducts().slice(0, 3);
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);

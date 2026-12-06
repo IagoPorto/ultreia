@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
+  allProducts,
   badges,
+  collectionProducts,
   categories,
   colorways,
   featuredProducts,
@@ -10,13 +12,26 @@ import {
   getProduct,
   materials,
   products,
+  visibleProducts,
+  type Product,
 } from '@/data/products';
 import en from '@/i18n/en/translation.json';
+
+/** A minimal product fixture. */
+const piece = (slug: string, extra: Partial<Product> = {}): Product => ({
+  slug,
+  nameKey: 'ultreiaRing',
+  category: 'rings',
+  price: 1,
+  materials: ['silver'],
+  image: 'x.jpg',
+  ...extra,
+});
 
 describe('product data', () => {
   it('has unique slugs, valid category/material/badge and positive prices', () => {
     const slugs = new Set<string>();
-    for (const product of products) {
+    for (const product of allProducts) {
       expect(slugs.has(product.slug)).toBe(false);
       slugs.add(product.slug);
 
@@ -25,11 +40,11 @@ describe('product data', () => {
       for (const material of product.materials) expect(materials).toContain(material);
       expect([undefined, ...badges]).toContain(product.badge);
     }
-    expect(slugs.size).toBe(products.length);
+    expect(slugs.size).toBe(allProducts.length);
   });
 
   it('has a localized name key in every product entry', () => {
-    for (const product of products) {
+    for (const product of allProducts) {
       expect(en.product[product.nameKey].name).toBeTruthy();
     }
   });
@@ -56,8 +71,8 @@ describe('product data', () => {
   });
 
   describe('variant groups', () => {
-    const slugs = new Set(products.map((product) => product.slug));
-    const groups = products.filter((product) => product.variants?.length);
+    const slugs = new Set(allProducts.map((product) => product.slug));
+    const groups = allProducts.filter((product) => product.variants?.length);
 
     it('only reference existing products, never themselves', () => {
       for (const { slug, variants = [] } of groups) {
@@ -84,6 +99,25 @@ describe('product data', () => {
         }
         expect(new Set(names).size).toBe(names.length);
       }
+    });
+  });
+
+  describe('hidden products', () => {
+    it('are left out of the site products', () => {
+      expect(products).toEqual(allProducts.filter((product) => !product.hidden));
+      const list = [piece('a'), piece('b', { hidden: true }), piece('c')];
+      expect(visibleProducts(list).map((product) => product.slug)).toEqual(['a', 'c']);
+    });
+
+    it('cannot be resolved by slug', () => {
+      for (const product of allProducts.filter((p) => p.hidden)) {
+        expect(getProduct(product.slug)).toBeUndefined();
+      }
+    });
+
+    it('let a sibling colorway stand alone when its canonical product is hidden', () => {
+      const list = visibleProducts([piece('silver', { variants: ['blue'], hidden: true }), piece('blue')]);
+      expect(collectionProducts(list).map((product) => product.slug)).toEqual(['blue']);
     });
   });
 });
