@@ -128,6 +128,9 @@
       "handmadeBadge": "Handmade in Santiago",
       "handmadeDetail": "Every piece is forged by hand in our family workshop."
     },
+    "hero": {
+      "waymark": "The piece"
+    },
     "story": {
       "waymark": "The making",
       "title": "Born from the Way"

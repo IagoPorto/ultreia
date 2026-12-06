@@ -128,6 +128,9 @@
       "handmadeBadge": "Hecho en Santiago",
       "handmadeDetail": "Cada pieza se forja a mano en nuestro taller familiar."
     },
+    "hero": {
+      "waymark": "La pieza"
+    },
     "story": {
       "waymark": "La creación",
       "title": "Nacida del Camino"
