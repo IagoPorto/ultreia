@@ -25,7 +25,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 - [ ] Reshoot the blurry workshop photos (`artesania*.jpg`).
 - [ ] Shoot pieces on the Camino: waymarks, scallop markers, the cathedral, pilgrims (with permission).
 - [ ] After the session, decide dark vs. light theme. Dark works with dark-background photos; if photos stay on white, a warm light palette would look more coherent.
-- [ ] Fix the image box sizing so photos aren't cropped into tall strips on phones (`TECHNICAL_DEBT.md` item 6).
+- [x] Fix the image box sizing so photos aren't cropped into tall strips on phones.
 
 ## 3. Brand and story
 
