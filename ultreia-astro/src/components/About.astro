@@ -11,7 +11,6 @@ import SectionHead from './SectionHead.astro';
 import Waymark from './Waymark.astro';
 import Button from './Button.astro';
 import Arrow from './Arrow.astro';
-import Scallop from './Scallop.astro';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
 
 const locale = resolveLocale(Astro.currentLocale);
@@ -109,9 +108,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {a.values.title}
       </SectionHead>
       <ul class="about-values">
-        {a.values.items.map((value) => (
+        {a.values.items.map((value, index) => (
           <li class="about-values__item">
-            <Scallop size={24} class="about-values__icon" />
+            <span class="about-values__number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
             <h3 class="display-md">{value.title}</h3>
             <p class="body-md about-values__text">{value.text}</p>
           </li>
@@ -269,7 +270,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     align-content: start;
   }
 
-  .about-values__icon {
+  /* Numbered, not a shell: one scallop per section (§6.1), and this one is in the waymark. */
+  .about-values__number {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--type-display-sm);
+    line-height: 1;
     color: var(--color-text-gold);
   }
 

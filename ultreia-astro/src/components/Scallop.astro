@@ -1,12 +1,18 @@
 ---
 /**
- * Scallop — the shell glyph (§6.1). Continuous 1.5px stroke, never filled.
- * Sizes: 16 / 24 / 48 / 96. Never rotate, never animate.
+ * Scallop — the shell glyph (§6.1): a Camino scallop (Pecten maximus) seen from
+ * outside, hinge down. Fan of 7 rib ends with a scalloped outer edge, 5 ribs
+ * that meet at the beak, and the two "ears" at the hinge that make the shape
+ * read as a scallop rather than a fan or an umbrella.
+ *
+ * Continuous 1.5px stroke at every size (`vector-effect: non-scaling-stroke`),
+ * never filled. Sizes: 16 / 24 / 48 / 96. Never rotate, never animate.
+ * `public/favicon.svg` uses the same paths; keep them in step.
  */
 interface Props {
   size?: 16 | 24 | 48 | 96;
   class?: string;
-  /** Watermark mode (12% white on dark bands) */
+  /** Watermark mode (12% `--color-scallop-watermark`, dark bands only). */
   watermark?: boolean;
 }
 
@@ -19,22 +25,19 @@ const { size = 24, class: className, watermark = false } = Astro.props;
   height={size}
   viewBox="0 0 48 48"
   fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
-  style="stroke-width: 1.5"
   data-scallop
 >
-  <path
-    d="M24 44 C 19 32 8 30 8 22 C 8 12 15 8 24 8 C 33 8 40 12 40 22 C 40 30 29 32 24 44 Z"
-    stroke="currentColor"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M24 44 L 24 13 M24 44 L 15.5 14 M24 44 L 32.5 14 M24 44 L 10 23.5 M24 44 L 38 23.5"
-    stroke="currentColor"
-    stroke-linecap="round"
-  />
+  <!-- Outer edge: sides from the ears up to a scalloped rim. -->
+  <path d="M19.2 37.6 L6.47 25.97 Q6.33 18.41 10.78 16.47 Q12.32 9.33 16.91 10.19 Q19.92 4.46 24 8 Q28.08 4.46 31.09 10.19 Q35.68 9.33 37.22 16.47 Q41.67 18.41 41.53 25.97 L28.8 37.6" />
+  <!-- Ears and hinge line. -->
+  <path d="M19.2 37.6 L14.6 36.2 L16.4 42.6 L31.6 42.6 L33.4 36.2 L28.8 37.6" />
+  <!-- Ribs, from the beak to each notch of the rim. -->
+  <path d="M24 40 L10.78 16.47 M24 40 L16.91 10.19 M24 40 L24 8 M24 40 L31.09 10.19 M24 40 L37.22 16.47" />
 </svg>
 
 <style>
@@ -43,8 +46,13 @@ const { size = 24, class: className, watermark = false } = Astro.props;
     flex-shrink: 0;
   }
 
+  .scallop path {
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
   .scallop--watermark {
-    color: #ffffff;
+    color: var(--color-scallop-watermark);
     opacity: 0.12;
   }
 </style>

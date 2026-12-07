@@ -3,7 +3,6 @@
  * Product detail · Etapa 02 — trust cards and the spec list.
  */
 import Section from './Section.astro';
-import Scallop from './Scallop.astro';
 import { getDictionary, resolveLocale } from '@/i18n';
 import { productText, type Product } from '@/data/products';
 
@@ -33,9 +32,11 @@ const specs = [
 <Section variant="light">
   <div class="container pd-details__grid" data-reveal>
     <div class="pd-details__trust">
-      {trustCards.map((card) => (
+      {trustCards.map((card, index) => (
         <div class="pd-details__card">
-          <Scallop size={24} class="pd-details__card-icon" />
+          <span class="pd-details__card-number" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
           <div>
             <h2 class="label pd-details__card-title">{card.title}</h2>
             <p class="body-sm pd-details__card-text">{card.detail}</p>
@@ -76,9 +77,13 @@ const specs = [
     border-radius: var(--radius-md);
   }
 
-  .pd-details__card-icon {
-    color: var(--color-gold-400);
-    margin-top: 2px;
+  /* Numbered, not a shell: one scallop per section (§6.1). */
+  .pd-details__card-number {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--type-display-sm);
+    line-height: 1;
+    color: var(--color-text-gold);
   }
 
   .pd-details__card-title {
