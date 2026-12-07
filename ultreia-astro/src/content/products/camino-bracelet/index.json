@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 2,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 50,
+    "materials": ["leather", "silver"],
+    "image": "pulsera_camino.jpg",
+    "name": "Camino bracelet",
+    "heroAccent": "step by step",
+    "story": "The Camino teaches you to travel light — but some things are worth carrying. The Camino bracelet wraps your wrist in hand-stitched Galician leather and sterling silver, the same pairing pilgrims have trusted for centuries. It is built for the road: tough enough for the trail, warm enough to wear every day long after you return home.",
+    "photoAlt": "Camino bracelet by Ultreia: a round silver “Peregrino · Ultreia” medallion on a black cord",
+    "specs": {
+      "material": "Leather & Sterling Silver 925",
+      "sizes": "Adjustable · One size fits most",
+      "origin": "Santiago de Compostela",
+      "care": "Avoid water and direct sunlight. Condition leather periodically with a natural balm. Silver may be polished with a soft cloth."
+    },
+    "docTitle": "Camino Bracelet · Silver & Leather · Ultreia",
+    "metaDescription": "Handmade Camino bracelet in sterling silver and Galician leather. Crafted in Santiago de Compostela by Ultreia — the pilgrim's companion, on or off the Way."
+  },
+  "es": {
+    "name": "Pulsera Camino",
+    "heroAccent": "paso a paso",
+    "story": "El Camino te enseña a viajar ligero — pero hay cosas que vale la pena llevar. La pulsera Camino envuelve tu muñeca en cuero gallego cosido a mano y plata de ley 925, la misma combinación que los peregrinos han utilizado durante siglos. Está hecha para el camino: resistente para el sendero, cálida para llevar todos los días después de volver a casa.",
+    "photoAlt": "Pulsera Camino de Ultreia: medalla redonda de plata “Peregrino · Ultreia” en un cordón negro",
+    "specs": {
+      "material": "Cuero y Plata de Ley 925",
+      "sizes": "Ajustable · Una talla para la mayoría",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar el agua y la luz solar directa. Acondicionar el cuero periódicamente con bálsamo natural. La plata puede pulirse con un paño suave."
+    },
+    "docTitle": "Pulsera Camino · Plata y Cuero · Ultreia",
+    "metaDescription": "Pulsera Camino artesanal en plata de ley y cuero gallego. Elaborada en Santiago de Compostela por Ultreia — la compañera del peregrino, en el camino o fuera de él."
+  },
+  "gl": {
+    "name": "Pulseira Camiño",
+    "heroAccent": "paso a paso",
+    "story": "O Camiño ensínache a viaxar lixeiro — pero hai cousas que vale a pena levar. A pulseira Camiño envolve o teu pulso en coiro galego cosido a man e prata de lei 925, a mesma combinación que os peregrinos utilizaron durante séculos. Está feita para o camiño: resistente para o sendeiro, cálida para levar todos os días despois de volver a casa.",
+    "photoAlt": "Pulseira Camiño de Ultreia: medalla redonda de prata “Peregrino · Ultreia” nun cordón negro",
+    "specs": {
+      "material": "Coiro e Prata de Lei 925",
+      "sizes": "Axustable · Unha talla para a maioría",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar a auga e a luz solar directa. Acondicionar o coiro periodicamente con bálsamo natural. A prata pode pulirse cun pan suave."
+    },
+    "docTitle": "Pulseira Camiño · Prata e Coiro · Ultreia",
+    "metaDescription": "Pulseira Camiño artesanal en prata de lei e coiro galego. Elaborada en Santiago de Compostela por Ultreia — a compañeira do peregrino, no camiño ou fora del."
+  },
+  "fr": {
+    "name": "Bracelet Camino",
+    "heroAccent": "pas à pas",
+    "story": "Le Camino vous apprend à voyager léger — mais certaines choses valent la peine d'être portées. Le bracelet Camino enveloppe votre poignet en cuir galicien cousu main et argent sterling, le même duo auxquels les pèlerins font confiance depuis des siècles. Il est fait pour la route : assez solide pour le sentier, assez chaud pour être porté tous les jours bien après votre retour.",
+    "photoAlt": "Bracelet Camino d'Ultreia : médaille ronde en argent « Peregrino · Ultreia » sur un cordon noir",
+    "specs": {
+      "material": "Cuir & Argent Sterling 925",
+      "sizes": "Ajustable · Taille unique",
+      "origin": "Santiago de Compostela",
+      "care": "Éviter l'eau et la lumière directe du soleil. Conditionner le cuir périodiquement avec un baume naturel. L'argent peut être poli avec un chiffon doux."
+    },
+    "docTitle": "Bracelet Camino · Argent & Cuir · Ultreia",
+    "metaDescription": "Bracelet Camino artisanal en argent sterling et cuir galicien. Fabriqué à Santiago de Compostela par Ultreia — le compagnon du pèlerin, sur ou hors du Chemin."
+  }
+}

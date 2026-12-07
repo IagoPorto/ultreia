@@ -1,0 +1,65 @@
+{
+  "en": {
+    "order": 12,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 48,
+    "materials": ["silver"],
+    "image": "pulsera-rectangular-azul.jpg",
+    "colorway": "blue",
+    "name": "Blue rectangular bracelet",
+    "heroAccent": "atlantic blue",
+    "story": "Galicia's sky can turn from grey to brilliant blue in the space of a hill. The blue rectangular bracelet captures that sudden color: a hammered sterling silver bar set with a deep cobalt enamel inlay, a flash of the Atlantic in metal and glass. A modern piece with deep roots, made in our Santiago workshop.",
+    "photoAlt": "Blue rectangular sterling silver bracelet by Ultreia",
+    "specs": {
+      "material": "Sterling Silver 925 · Enamel",
+      "sizes": "Adjustable",
+      "origin": "Santiago de Compostela",
+      "care": "Avoid water and perfume. Polish silver gently with a soft cloth."
+    },
+    "docTitle": "Blue Rectangular Bracelet · Sterling Silver · Ultreia",
+    "metaDescription": "Handmade blue rectangular bracelet in sterling silver with cobalt enamel, by Ultreia. Crafted in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera rectangular azul",
+    "heroAccent": "azul atlántico",
+    "story": "El cielo de Galicia puede pasar de gris a azul brillante en el espacio de una colina. La pulsera rectangular azul captura ese color repentino: una barra de plata de ley martillada con incrustación de esmalte cobalto profundo, un destello del Atlántico en metal y vidrio. Una pieza moderna con raíces profundas, hecha en nuestro taller de Santiago.",
+    "photoAlt": "Pulsera rectangular azul en plata de ley por Ultreia",
+    "specs": {
+      "material": "Plata de Ley 925 · Esmalte",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar agua y perfume. Pulir la plata suavemente con un paño suave."
+    },
+    "docTitle": "Pulsera Rectangular Azul · Plata de Ley · Ultreia",
+    "metaDescription": "Pulsera rectangular azul artesanal en plata de ley con esmalte cobalto, por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira rectangular azul",
+    "heroAccent": "azul atlántico",
+    "story": "O ceo de Galicia pode pasar de gris a azul brillante no espazo dunha colina. A pulseira rectangular azul captura esa cor repentina: unha barra de prata de lei martelada con incrustación de esmalte cobalto profundo, un destello do Atlántico en metal e vidrio. Unha peza moderna con raíces profundas, feita no noso obradoiro de Santiago.",
+    "photoAlt": "Pulseira rectangular azul en prata de lei por Ultreia",
+    "specs": {
+      "material": "Prata de Lei 925 · Esmalte",
+      "sizes": "Axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar auga e perfume. Pulir a prata suavemente cun pan suave."
+    },
+    "docTitle": "Pulseira Rectangular Azul · Prata de Lei · Ultreia",
+    "metaDescription": "Pulseira rectangular azul artesanal en prata de lei con esmalte cobalto, por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet rectangulaire bleu",
+    "heroAccent": "bleu atlantique",
+    "story": "Le ciel de Galice peut passer du gris au bleu éclatant en l'espace d'une colline. Le bracelet rectangulaire bleu capture cette couleur soudaine : une barre d'argent sterling martelée avec une incrustation d'émail cobalt profond, un éclat de l'Atlantique en métal et en verre. Une pièce moderne aux racines profondes, fabriquée dans notre atelier de Santiago.",
+    "photoAlt": "Bracelet rectangulaire bleu en argent sterling par Ultreia",
+    "specs": {
+      "material": "Argent Sterling 925 · Émail",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Éviter l'eau et le parfum. Polir l'argent délicatement avec un chiffon doux."
+    },
+    "docTitle": "Bracelet Rectangulaire Bleu · Argent Sterling · Ultreia",
+    "metaDescription": "Bracelet rectangulaire bleu artisanal en argent sterling avec émail cobalt, par Ultreia. Fabriqué à Santiago de Compostela."
+  }
+}

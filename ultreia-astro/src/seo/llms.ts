@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
-import { collectionProducts, formatPrice } from '@/data/products';
+import { collectionProducts, formatPrice, productText } from '@/data/products';
 import { getDictionary, locales } from '@/i18n';
 
 /**
@@ -12,7 +12,7 @@ const url = (path: string) => new URL(path, SITE_URL).toString();
 export function llmsTxt(): string {
   const t = getDictionary('en');
   const pieces = collectionProducts().map((product) => {
-    const name = t.product[product.nameKey].name;
+    const name = productText(product, 'en').name;
     const materials = product.materials.map((material) => t.common.materials[material]).join(', ');
     return `- [${name}](${url(`/products/${product.slug}/`)}): ${formatPrice('en', product.price)} · ${materials} · request: ${url(`/contact/?piece=${product.slug}`)}`;
   });

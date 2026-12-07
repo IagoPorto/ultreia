@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import {
   allProducts,
   badges,
@@ -11,21 +9,42 @@ import {
   formatPrice,
   getProduct,
   materials,
+  parseProduct,
+  productGallery,
+  productPhoto,
+  productText,
   products,
   visibleProducts,
   type Product,
 } from '@/data/products';
 import en from '@/i18n/en/translation.json';
 
+const englishText = {
+  name: 'Ring',
+  heroAccent: 'onward',
+  story: 'A story.',
+  photoAlt: 'A ring.',
+  specs: { material: 'Silver', sizes: 'All', origin: 'Santiago', care: 'Polish.' },
+  docTitle: 'Ring | Ultreia',
+  metaDescription: 'A ring.',
+};
+
 /** A minimal product fixture. */
 const piece = (slug: string, extra: Partial<Product> = {}): Product => ({
   slug,
-  nameKey: 'ultreiaRing',
+  order: 1,
+  hidden: false,
   category: 'rings',
   price: 1,
   materials: ['silver'],
   image: 'x.jpg',
+  text: { en: englishText },
   ...extra,
+});
+
+/** A valid raw `index.json` with English only. */
+const rawEntry = () => ({
+  en: { order: 1, category: 'rings', price: 10, materials: ['silver'], image: 'x.jpg', ...englishText },
 });
 
 describe('product data', () => {
@@ -43,10 +62,10 @@ describe('product data', () => {
     expect(slugs.size).toBe(allProducts.length);
   });
 
-  it('has a localized name key in every product entry', () => {
-    for (const product of allProducts) {
-      expect(en.product[product.nameKey].name).toBeTruthy();
-    }
+  it('keeps the product files in order, the flagship first', () => {
+    expect(allProducts[0].slug).toBe('ultreia-ring');
+    const orders = allProducts.map((product) => product.order);
+    expect(orders).toEqual(orders.toSorted((a, b) => a - b));
   });
 
   it('features the flagship ring on Home and no duplicates', () => {
@@ -54,14 +73,52 @@ describe('product data', () => {
     expect(new Set(featuredProducts.map((p) => p.slug)).size).toBe(featuredProducts.length);
   });
 
-  it('resolves products by slug and image assets exist in public/', () => {
-    for (const product of products) {
-      expect(getProduct(product.slug)).toBe(product);
-      for (const file of [product.image, ...(product.gallery ?? []).map((entry) => entry.file)]) {
-        expect(existsSync(resolve('src/assets/media', file)), file).toBe(true);
-      }
+  it('resolves products by slug and finds every photo in the product folder', () => {
+    for (const product of products) expect(getProduct(product.slug)).toBe(product);
+    for (const product of allProducts) {
+      expect(productPhoto(product, product.image)).toBeTruthy();
+      expect(productGallery(product, 'gl')).toHaveLength(product.text.en.gallery?.length ?? 0);
     }
     expect(getProduct('does-not-exist')).toBeUndefined();
+    expect(() => productPhoto(allProducts[0], 'missing.jpg')).toThrow(/Missing photo/);
+  });
+
+  it('falls back to English field by field', () => {
+    const product = piece('ring', {
+      text: {
+        en: { ...englishText, gallery: [{ image: 'a.jpg', alt: 'Back' }] },
+        es: { name: 'Anillo', specs: { care: 'Pulir.' }, gallery: [{ alt: 'Trasera' }] },
+      },
+    });
+    const es = productText(product, 'es');
+    expect(es.name).toBe('Anillo');
+    expect(es.story).toBe('A story.');
+    expect(es.specs).toEqual({ ...englishText.specs, care: 'Pulir.' });
+    expect(es.gallery).toEqual([{ image: 'a.jpg', alt: 'Trasera' }]);
+    expect(productText(product, 'fr').name).toBe('Ring');
+  });
+
+  describe('validation', () => {
+    it('accepts a valid file and defaults hidden to false', () => {
+      const product = parseProduct('ring', rawEntry());
+      expect(product).toMatchObject({ slug: 'ring', hidden: false, price: 10 });
+      expect(product.text.en.name).toBe('Ring');
+    });
+
+    it('rejects a missing price, an unknown material, empty text and unknown keys', () => {
+      const cases = [
+        (entry: ReturnType<typeof rawEntry>) => Reflect.deleteProperty(entry.en, 'price'),
+        (entry: ReturnType<typeof rawEntry>) => Object.assign(entry.en, { materials: ['plastic'] }),
+        (entry: ReturnType<typeof rawEntry>) => Object.assign(entry.en, { name: ' ' }),
+        (entry: ReturnType<typeof rawEntry>) => Object.assign(entry.en, { prize: 3 }),
+        (entry: ReturnType<typeof rawEntry>) => Object.assign(entry, { de: { name: 'Ring' } }),
+      ];
+      for (const breakEntry of cases) {
+        const entry = rawEntry();
+        breakEntry(entry);
+        expect(() => parseProduct('ring', entry)).toThrow(/Invalid src\/content\/products\/ring\/index.json/);
+      }
+    });
   });
 
   it('formats prices as EUR per locale', () => {

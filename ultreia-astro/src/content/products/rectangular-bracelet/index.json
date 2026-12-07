@@ -1,0 +1,66 @@
+{
+  "en": {
+    "order": 13,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 48,
+    "materials": ["silver"],
+    "image": "pulsera-rectangular.jpg",
+    "colorway": "silver",
+    "variants": ["blue-rectangular-bracelet"],
+    "name": "Rectangular bracelet",
+    "heroAccent": "simple truth",
+    "story": "Sometimes the most honest shape is the simplest one. The rectangular bracelet is a polished sterling silver bar on an adjustable chain — clean lines, no ornament, no apology. It is the kind of piece that becomes yours through wearing: every scratch and scuff tells a story the pristine version never could.",
+    "photoAlt": "Rectangular sterling silver bracelet on a red cord, in its Ultreia gift box",
+    "specs": {
+      "material": "Sterling Silver 925",
+      "sizes": "Adjustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polish with a soft silver cloth. Avoid harsh chemicals."
+    },
+    "docTitle": "Rectangular Bracelet · Sterling Silver · Ultreia",
+    "metaDescription": "Handmade rectangular sterling silver bracelet by Ultreia. Crafted in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera rectangular",
+    "heroAccent": "verdad simple",
+    "story": "A veces la forma más honesta es la más simple. La pulsera rectangular es una barra pulida de plata de ley sobre una cadena ajustable — líneas limpias, sin ornamento, sin disculpas. Es el tipo de pieza que se vuelve tuya por el uso: cada arañazo y marca cuenta una historia que la versión impecable nunca podría.",
+    "photoAlt": "Pulsera rectangular de plata de ley en un cordón rojo, en su caja de regalo Ultreia",
+    "specs": {
+      "material": "Plata de Ley 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir con un paño suave para plata. Evitar productos químicos agresivos."
+    },
+    "docTitle": "Pulsera Rectangular · Plata de Ley · Ultreia",
+    "metaDescription": "Pulsera rectangular artesanal en plata de ley por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira rectangular",
+    "heroAccent": "verdade sinxela",
+    "story": "Ás veces a forma máis honesta é a máis sinxela. A pulseira rectangular é unha barra pulida de prata de lei sobre unha cadea axustable — liñas limpas, sen ornamento, sen disculpas. É o tipo de peza que se volve teu polo uso: cada arañazo e marca conta unha historia que a versión impoluta nunca podería.",
+    "photoAlt": "Pulseira rectangular de prata de lei nun cordón vermello, na súa caixa de agasallo Ultreia",
+    "specs": {
+      "material": "Prata de Lei 925",
+      "sizes": "Axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir cun pan suave para prata. Evitar produtos químicos agresivos."
+    },
+    "docTitle": "Pulseira Rectangular · Prata de Lei · Ultreia",
+    "metaDescription": "Pulseira rectangular artesanal en prata de lei por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet rectangulaire",
+    "heroAccent": "vérité simple",
+    "story": "Parfois la forme la plus honnête est la plus simple. Le bracelet rectangulaire est une barre polie d'argent sterling sur une chaîne ajustable — des lignes nettes, sans ornement, sans excuse. C'est le genre de pièce qui devient la vôtre par l'usure : chaque éraflure et chaque marque raconte une histoire que la version immaculée n'aurait jamais pu.",
+    "photoAlt": "Bracelet rectangulaire en argent massif sur un cordon rouge, dans son écrin Ultreia",
+    "specs": {
+      "material": "Argent Sterling 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux pour argent. Éviter les produits chimiques agressifs."
+    },
+    "docTitle": "Bracelet Rectangulaire · Argent Sterling · Ultreia",
+    "metaDescription": "Bracelet rectangulaire artisanal en argent sterling par Ultreia. Fabriqué à Santiago de Compostela."
+  }
+}

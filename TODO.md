@@ -44,7 +44,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 Today a new product means editing `src/data/products.ts`, the four translation files and the media folder, which needs a developer.
 
 - [ ] **Hosting with automatic deploys first** (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
-- [ ] **Move products into an Astro content collection** (one file per product, with its photos and text), so a CMS can edit them.
+- [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build), so a CMS can edit them.
 - [ ] **Add a free git-based admin** (Keystatic or Sveltia CMS) at `/admin`: a form for photos, name, price, materials and description. Saving publishes the site.
 - [ ] **Make only Spanish or Galician required** in the form; the other languages fall back or get translated before publishing, so four languages don't block him.
 - [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` on the product in `src/data/products.ts`.
