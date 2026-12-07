@@ -128,6 +128,9 @@
       "handmadeBadge": "Fait à Santiago",
       "handmadeDetail": "Chaque pièce est forgée à la main dans notre atelier familial."
     },
+    "hero": {
+      "waymark": "La pièce"
+    },
     "story": {
       "waymark": "La fabrication",
       "title": "Née du Chemin"
@@ -260,5 +263,11 @@
       "hoursLabel": "Horaires",
       "reply": "Nous répondons généralement sous deux jours."
     }
+  },
+  "whatsapp": {
+    "cta": "Demander sur WhatsApp",
+    "label": "WhatsApp",
+    "message": "Bonjour ! J'ai une question sur les bijoux Ultreia.",
+    "pieceMessage": "Bonjour ! J'aimerais des informations sur la pièce {piece}."
   }
 }

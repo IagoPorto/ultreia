@@ -128,6 +128,9 @@
       "handmadeBadge": "Feito en Santiago",
       "handmadeDetail": "Cada peza cósease a man no noso obradoiro familiar."
     },
+    "hero": {
+      "waymark": "A peza"
+    },
     "story": {
       "waymark": "A creación",
       "title": "Nacida do Camiño"
@@ -260,5 +263,11 @@
       "hoursLabel": "Horario",
       "reply": "Adoitamos responder nun prazo de dous días."
     }
+  },
+  "whatsapp": {
+    "cta": "Preguntar por WhatsApp",
+    "label": "WhatsApp",
+    "message": "Ola! Teño unha pregunta sobre as xoias de Ultreia.",
+    "pieceMessage": "Ola! Gustaríame preguntar pola peza {piece}."
   }
 }

@@ -6,13 +6,13 @@ The Ultreia ring is the main product, so it appearing several times on the home 
 
 ## 1. Confirm facts and fix content
 
-- [ ] **Azabache pendant photo doesn't match its text.** The copy (`product.azabachePendant` in all 4 locales) describes "a polished azabache stone set in sterling silver", but the photo (`collar-camino.jpg`) is a silver "Peregrino · Ultreia" medallion with no azabache. Either photograph the real azabache pendant or rewrite the product (name, story, materials) to match the medallion.
+- [ ] **Azabache pendant photo doesn't match its text.** The copy (`src/content/products/azabache-pendant/index.json`, all 4 languages) describes "a polished azabache stone set in sterling silver", but the photo (`collar-camino.jpg` in the same folder) is a silver "Peregrino · Ultreia" medallion with no azabache. Either photograph the real azabache pendant or rewrite the product (name, story, materials) to match the medallion.
 - [ ] **Confirm the promises on every product page** with the owners before launch. Remove or change any that aren't true:
   - "Free shipping on orders over €50" / "Ships worldwide" (`product.trust.shippingDetail`, also in the home "Why Ultreia" section)
   - "30-day returns, no questions asked" (`product.trust.returnsDetail`). This is costly on made-to-order pieces, and EU law doesn't require returns for custom-made work.
   - the "Bestseller" badge on the ring
   - every price in `src/data/products.ts`
-- [ ] **Bug: every product page says "Etapa 01 — The flagship".** `ProductHero.astro` reuses `t.home.ring.waymark`. Give product pages their own waymark label (new key in all 4 locales).
+- [x] **Bug: every product page says "Etapa 01 — The flagship".** `ProductHero.astro` reuses `t.home.ring.waymark`. Give product pages their own waymark label (new key in all 4 locales).
 
 ## 2. Photography
 
@@ -25,7 +25,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 - [ ] Reshoot the blurry workshop photos (`artesania*.jpg`).
 - [ ] Shoot pieces on the Camino: waymarks, scallop markers, the cathedral, pilgrims (with permission).
 - [ ] After the session, decide dark vs. light theme. Dark works with dark-background photos; if photos stay on white, a warm light palette would look more coherent.
-- [ ] Fix the image box sizing so photos aren't cropped into tall strips on phones (`TECHNICAL_DEBT.md` item 6).
+- [x] Fix the image box sizing so photos aren't cropped into tall strips on phones.
 
 ## 3. Brand and story
 
@@ -34,7 +34,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 
 ## 4. Make buying easier
 
-- [ ] **Add a WhatsApp button** (product pages and contact) with the piece pre-filled, like `?piece=`. Most visitors are on phones, and WhatsApp is the norm in Spain.
+- [x] **Add a WhatsApp button** on product pages (closing call to action) and in the Contact page card, with the piece pre-filled. Hidden until the number is set: **put the workshop's number in `WHATSAPP_NUMBER` (`src/config.ts`).**
 - [ ] **Add the "where to buy" list of stores along the Camino** (`TECHNICAL_DEBT.md` item 5). Needs the store list.
 - [ ] **Create a Google Business profile** for the workshop (and ask the stores to link to the site).
 - [ ] Later, if online demand grows: a real checkout (Stripe payment links or Shopify) instead of the `mailto:` form (`TECHNICAL_DEBT.md` item 4).

@@ -27,7 +27,7 @@ const collectionsHref = localizedPath(locale, '/collections');
   <div class:list={['container', 'pd-hero__grid', product.cardAlign === 'left' && 'pd-hero__grid--reversed']}>
     <div class="pd-hero__copy">
       <Link href={collectionsHref}>{t.nav.collections}</Link>
-      <Waymark number="01" label={t.home.ring.waymark} />
+      <Waymark number="01" label={t.product.hero.waymark} />
       <h1 class="display-2xl pd-hero__name">
         {productDict.name} <em class="pd-hero__accent">{productDict.heroAccent}</em>
       </h1>
@@ -148,6 +148,7 @@ const collectionsHref = localizedPath(locale, '/collections');
   .pd-hero__img {
     position: relative;
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
   }

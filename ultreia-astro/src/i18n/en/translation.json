@@ -128,6 +128,9 @@
       "handmadeBadge": "Handmade in Santiago",
       "handmadeDetail": "Every piece is forged by hand in our family workshop."
     },
+    "hero": {
+      "waymark": "The piece"
+    },
     "story": {
       "waymark": "The making",
       "title": "Born from the Way"
@@ -260,5 +263,11 @@
       "hoursLabel": "Opening hours",
       "reply": "We usually reply within two days."
     }
+  },
+  "whatsapp": {
+    "cta": "Ask on WhatsApp",
+    "label": "WhatsApp",
+    "message": "Hello! I have a question about Ultreia jewelry.",
+    "pieceMessage": "Hello! I would like to ask about the {piece}."
   }
 }
