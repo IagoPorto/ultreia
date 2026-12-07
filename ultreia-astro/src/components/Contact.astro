@@ -13,14 +13,14 @@ import Scallop from './Scallop.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '@/config';
 import { whatsappUrl } from '@/contact/whatsapp';
 import { getDictionary, resolveLocale } from '@/i18n';
-import { products } from '@/data/products';
+import { productText, products } from '@/data/products';
 
 const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
 const whatsappHref = whatsappUrl(WHATSAPP_NUMBER, t.whatsapp.message);
 const f = t.contact.form;
 
-const pieces = Object.fromEntries(products.map((product) => [product.slug, t.product[product.nameKey].name]));
+const pieces = Object.fromEntries(products.map((product) => [product.slug, productText(product, locale).name]));
 const topics = Object.entries(f.topics) as [keyof typeof f.topics, string][];
 ---
 

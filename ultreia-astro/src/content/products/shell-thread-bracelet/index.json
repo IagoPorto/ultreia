@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 9,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 38,
+    "materials": ["silver"],
+    "image": "pulsera-concha-hilos.jpg",
+    "name": "Shell thread bracelet",
+    "heroAccent": "essential",
+    "story": "The Camino distills everything to its essentials: a path, a shell, a step. The shell thread bracelet follows that logic — a sterling silver scallop on a waxed cotton cord, nothing more. It is the most elemental piece in our collection, and often the one people never take off.",
+    "photoAlt": "Shell thread bracelet in sterling silver and waxed cord by Ultreia",
+    "specs": {
+      "material": "Sterling Silver 925 · Waxed cotton cord",
+      "sizes": "Adjustable",
+      "origin": "Santiago de Compostela",
+      "care": "Avoid prolonged water exposure. Silver may be polished with a soft cloth."
+    },
+    "docTitle": "Shell Thread Bracelet · Sterling Silver · Ultreia",
+    "metaDescription": "Minimalist shell thread bracelet in sterling silver and waxed cord, by Ultreia. Handmade in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera concha con hilos",
+    "heroAccent": "esencial",
+    "story": "El Camino reduce todo a lo esencial: un camino, una concha, un paso. La pulsera concha con hilos sigue esa lógica — una concha de vieira en plata de ley sobre un cordón de algodón encerado, nada más. Es la pieza más elemental de nuestra colección, y a menudo la que la gente nunca se quita.",
+    "photoAlt": "Pulsera concha con hilos en plata de ley y cordón encerado por Ultreia",
+    "specs": {
+      "material": "Plata de Ley 925 · Cordón de algodón encerado",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar exposición prolongada al agua. La plata puede pulirse con un paño suave."
+    },
+    "docTitle": "Pulsera Concha con Hilos · Plata de Ley · Ultreia",
+    "metaDescription": "Pulsera minimalista de concha con hilos en plata de ley y cordón encerado, por Ultreia. Hecha a mano en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira cuncha con fíos",
+    "heroAccent": "esencial",
+    "story": "O Camiño reduce todo ao esencial: un camiño, unha cuncha, un paso. A pulseira cuncha con fíos segue esa lóxica — unha cuncha de vieira en prata de lei sobre un cordón de algodón encerado, nada máis. É a peza máis elemental da nosa colleita, e á miúdo a que a xente nunca se quita.",
+    "photoAlt": "Pulseira cuncha con fíos en prata de lei e cordón encerado por Ultreia",
+    "specs": {
+      "material": "Prata de Lei 925 · Cordón de algodón encerado",
+      "sizes": "Axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Evitar exposición prolongada á auga. A prata pode pulirse cun pan suave."
+    },
+    "docTitle": "Pulseira Cuncha con Fíos · Prata de Lei · Ultreia",
+    "metaDescription": "Pulseira minimalista de cuncha con fíos en prata de lei e cordón encerado, por Ultreia. Feita a man en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet coquille fils",
+    "heroAccent": "essentiel",
+    "story": "Le Camino réduit tout à l'essentiel : un chemin, une coquille, un pas. Le bracelet coquille fils suit cette logique — une coquille Saint-Jacques en argent sterling sur un cordon de coton ciré, rien de plus. C'est la pièce la plus élémentaire de notre collection, et souvent celle que les gens ne retirent jamais.",
+    "photoAlt": "Bracelet coquille fils en argent sterling et cordon ciré par Ultreia",
+    "specs": {
+      "material": "Argent Sterling 925 · Cordon de coton ciré",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Éviter une exposition prolongée à l'eau. L'argent peut être poli avec un chiffon doux."
+    },
+    "docTitle": "Bracelet Coquille Fils · Argent Sterling · Ultreia",
+    "metaDescription": "Bracelet coquille fils minimaliste en argent sterling et cordon ciré, par Ultreia. Fabriqué à la main à Santiago de Compostela."
+  }
+}

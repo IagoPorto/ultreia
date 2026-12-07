@@ -7,7 +7,7 @@ import Button from './Button.astro';
 import Arrow from './Arrow.astro';
 import Waymark from './Waymark.astro';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
-import type { Product } from '@/data/products';
+import { productText, type Product } from '@/data/products';
 import { WHATSAPP_NUMBER } from '@/config';
 import { pieceMessage, whatsappUrl } from '@/contact/whatsapp';
 
@@ -22,7 +22,7 @@ const t = getDictionary(locale);
 const contactHref = `${localizedPath(locale, '/contact')}?piece=${product.slug}`;
 const whatsappHref = whatsappUrl(
   WHATSAPP_NUMBER,
-  pieceMessage(t.whatsapp.pieceMessage, t.product[product.nameKey].name),
+  pieceMessage(t.whatsapp.pieceMessage, productText(product, locale).name),
 );
 ---
 

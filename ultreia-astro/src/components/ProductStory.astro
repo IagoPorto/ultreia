@@ -8,7 +8,7 @@ import Section from './Section.astro';
 import Link from './Link.astro';
 import Waymark from './Waymark.astro';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
-import type { Product } from '@/data/products';
+import { productText, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -17,7 +17,7 @@ interface Props {
 const { product } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = getDictionary(locale);
-const productDict = t.product[product.nameKey];
+const productDict = productText(product, locale);
 const aboutHref = localizedPath(locale, '/about-us');
 ---
 

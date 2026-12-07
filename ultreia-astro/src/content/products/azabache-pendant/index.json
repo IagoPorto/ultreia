@@ -1,0 +1,65 @@
+{
+  "en": {
+    "order": 3,
+    "hidden": false,
+    "category": "pendants",
+    "price": 60,
+    "materials": ["leather", "silver"],
+    "image": "collar-camino.jpg",
+    "cardAlign": "left",
+    "name": "Azabache pendant",
+    "heroAccent": "protected",
+    "story": "In Galicia, azabache has guarded pilgrims against ill fortune for centuries — worn on the wrist as they walked, carried in pockets through storms and uncertain nights. This pendant places that tradition around your neck: a polished azabache stone set in sterling silver, suspended from a hand-cut leather cord. Protection you can feel.",
+    "photoAlt": "Round silver “Peregrino · Ultreia” medallion pendant on a black leather cord",
+    "specs": {
+      "material": "Leather & Sterling Silver 925 · Azabache stone",
+      "sizes": "Adjustable cord length",
+      "origin": "Santiago de Compostela",
+      "care": "Wipe silver with a soft cloth. Avoid prolonged water exposure. Azabache may be gently cleaned with a damp cloth."
+    },
+    "docTitle": "Azabache Pendant · Silver & Leather · Ultreia",
+    "metaDescription": "Sterling silver and azabache pendant handcrafted in Santiago de Compostela. A Galician talisman for pilgrims — by Ultreia, the jewelry of the Camino de Santiago."
+  },
+  "es": {
+    "name": "Colgante de azabache",
+    "heroAccent": "protegido",
+    "story": "En Galicia, el azabache ha protegido a los peregrinos del infortunio durante siglos — llevado en la muñeca mientras caminaban, en los bolsillos durante tormentas y noches de incertidumbre. Este colgante coloca esa tradición alrededor de tu cuello: una piedra de azabache pulida engarzada en plata de ley, colgando de un cordón de cuero cortado a mano. Protección que puedes sentir.",
+    "photoAlt": "Colgante de medalla redonda de plata “Peregrino · Ultreia” en un cordón de cuero negro",
+    "specs": {
+      "material": "Cuero y Plata de Ley 925 · Piedra de azabache",
+      "sizes": "Longitud de cordón ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Limpiar la plata con un paño suave. Evitar exposición prolongada al agua. El azabache puede limpiarse suavemente con un paño húmedo."
+    },
+    "docTitle": "Colgante de Azabache · Plata y Cuero · Ultreia",
+    "metaDescription": "Colgante de plata de ley y azabache hecho a mano en Santiago de Compostela. Un talismán gallego para peregrinos — por Ultreia, la joyería del Camino de Santiago."
+  },
+  "gl": {
+    "name": "Colgante de azabache",
+    "heroAccent": "protexido",
+    "story": "En Galicia, o azabache protexeu os peregrinos da desgraza durante séculos — levado no pulso mentres camiñaban, nos petos durante tormentas e noites de incerteza. Este colgante coloca esa tradición ao redor do teu pescozo: unha pedra de azabache pulida engarzada en prata de lei, colgando dun cordón de coiro cortado a man. Protección que podes sentir.",
+    "photoAlt": "Colgante de medalla redonda de prata “Peregrino · Ultreia” nun cordón de coiro negro",
+    "specs": {
+      "material": "Coiro e Prata de Lei 925 · Pedra de azabache",
+      "sizes": "Lonxitude de cordón axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Limpar a prata cun pan suave. Evitar exposición prolongada á auga. O azabache pode limparse suavemente cun pan húmido."
+    },
+    "docTitle": "Colgante de Azabache · Prata e Coiro · Ultreia",
+    "metaDescription": "Colgante de prata de lei e azabache feito a man en Santiago de Compostela. Un talismán galego para peregrinos — por Ultreia, a xoiaría do Camiño de Santiago."
+  },
+  "fr": {
+    "name": "Pendentif azabache",
+    "heroAccent": "protégé",
+    "story": "En Galice, l'azabache protège les pèlerins contre les malheurs depuis des siècles — porté au poignet pendant qu'ils marchaient, glissé dans les poches pendant les tempères et les nuits incertaines. Ce pendentif place cette tradition autour de votre cou : une pierre d'azabache polie sertie d'argent sterling, suspendue à un cordon de cuir coupé à la main. Une protection que l'on peut sentir.",
+    "photoAlt": "Pendentif médaille ronde en argent « Peregrino · Ultreia » sur un cordon de cuir noir",
+    "specs": {
+      "material": "Cuir & Argent Sterling 925 · Pierre d'azabache",
+      "sizes": "Longueur de cordon ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Essuyer l'argent avec un chiffon doux. Éviter une exposition prolongée à l'eau. L'azabache peut être nettoyé délicatement avec un chiffon humide."
+    },
+    "docTitle": "Pendentif Azabache · Argent & Cuir · Ultreia",
+    "metaDescription": "Pendentif en argent sterling et azabache fabriqué à la main à Santiago de Compostela. Un talisman galicien pour les pèlerins — par Ultreia, les bijoux du Camino de Santiago."
+  }
+}

@@ -4,9 +4,8 @@
  * Hover: lift -2px + shadow.md, image scales 1.03, "View piece" fades up.
  */
 import { Image } from 'astro:assets';
-import { media } from '@/assets/media';
 import { getDictionary, resolveLocale, localizedPath, type Dictionary } from '@/i18n';
-import { formatPrice, type Product } from '@/data/products';
+import { formatPrice, productPhoto, productText, type Product } from '@/data/products';
 
 interface Props {
   product: Product;
@@ -18,7 +17,7 @@ const { product, priority = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t: Dictionary = getDictionary(locale);
 
-const name = t.product[product.nameKey].name;
+const name = productText(product, locale).name;
 const materials = product.materials.map((material) => t.common.materials[material]).join(' · ');
 ---
 
@@ -29,7 +28,7 @@ const materials = product.materials.map((material) => t.common.materials[materia
       width={800}
       height={1000}
       class={`card__img${product.cardAlign === 'left' ? ' card__img--left' : ''}`}
-      src={media(product.image)}
+      src={productPhoto(product, product.image)}
       alt={name}
       widths={[360, 480, 680, 960]}
       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 32px)"

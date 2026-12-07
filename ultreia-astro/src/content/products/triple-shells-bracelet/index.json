@@ -1,0 +1,64 @@
+{
+  "en": {
+    "order": 17,
+    "hidden": false,
+    "category": "bracelets",
+    "price": 52,
+    "materials": ["silver"],
+    "image": "pulsera-triple-conchas.jpg",
+    "name": "Triple shells bracelet",
+    "heroAccent": "three paths",
+    "story": "Three shells, one path. The triple shells bracelet clusters three sterling silver scallops on a single chain — a nod to the past, present, and future of every pilgrim's journey. Handmade in Santiago, it is a piece that grows with you: three reminders that the Way is never finished, only walked again.",
+    "photoAlt": "Triple shells sterling silver bracelet by Ultreia",
+    "specs": {
+      "material": "Sterling Silver 925",
+      "sizes": "Adjustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polish with a soft silver cloth. Avoid harsh chemicals."
+    },
+    "docTitle": "Triple Shells Bracelet · Sterling Silver · Ultreia",
+    "metaDescription": "Handmade triple shells sterling silver bracelet by Ultreia. Crafted in Santiago de Compostela."
+  },
+  "es": {
+    "name": "Pulsera triple conchas",
+    "heroAccent": "tres caminos",
+    "story": "Tres conchas, un camino. La pulsera triple conchas agrupa tres conchas de vieira en plata de ley sobre una sola cadena — un homenaje al pasado, presente y futuro del viaje de todo peregrino. Hecha a mano en Santiago, es una pieza que crece contigo: tres recordatorios de que el Camino nunca se termina, solo se vuelve a caminar.",
+    "photoAlt": "Pulsera triple conchas en plata de ley por Ultreia",
+    "specs": {
+      "material": "Plata de Ley 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir con un paño suave para plata. Evitar productos químicos agresivos."
+    },
+    "docTitle": "Pulsera Triple Conchas · Plata de Ley · Ultreia",
+    "metaDescription": "Pulsera triple conchas artesanal en plata de ley por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "gl": {
+    "name": "Pulseira tripla cunchas",
+    "heroAccent": "tres camiños",
+    "story": "Tres cunchas, un camiño. A pulseira tripla cunchas agrupa tres cunchas de vieira en prata de lei sobre unha soa cadea — un homenaxe ao pasado, presente e futuro da viaxe de todo peregrino. Feita a man en Santiago, é unha peza que crece contigo: tres recordatorios de que o Camiño nunca se termina, só se volve camiñar.",
+    "photoAlt": "Pulseira tripla cunchas en prata de lei por Ultreia",
+    "specs": {
+      "material": "Prata de Lei 925",
+      "sizes": "Axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Pulir cun pan suave para prata. Evitar produtos químicos agresivos."
+    },
+    "docTitle": "Pulseira Tripla Cunchas · Prata de Lei · Ultreia",
+    "metaDescription": "Pulseira tripla cunchas artesanal en prata de lei por Ultreia. Elaborada en Santiago de Compostela."
+  },
+  "fr": {
+    "name": "Bracelet triple coquilles",
+    "heroAccent": "trois chemins",
+    "story": "Trois coquilles, un chemin. Le bracelet triple coquilles regroupe trois coquilles Saint-Jacques en argent sterling sur une seule chaîne — un hommage au passé, présent et avenir du voyage de chaque pèlerin. Fabriqué à la main à Santiago, c'est une pièce qui grandit avec vous : trois rappels que le Camino ne se termine jamais, il ne fait que se parcourir à nouveau.",
+    "photoAlt": "Bracelet triple coquilles en argent sterling par Ultreia",
+    "specs": {
+      "material": "Argent Sterling 925",
+      "sizes": "Ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Polir avec un chiffon doux pour argent. Éviter les produits chimiques agressifs."
+    },
+    "docTitle": "Bracelet Triple Coquilles · Argent Sterling · Ultreia",
+    "metaDescription": "Bracelet triple coquilles artisanal en argent sterling par Ultreia. Fabriqué à Santiago de Compostela."
+  }
+}

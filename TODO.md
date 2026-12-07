@@ -6,7 +6,7 @@ The Ultreia ring is the main product, so it appearing several times on the home 
 
 ## 1. Confirm facts and fix content
 
-- [ ] **Azabache pendant photo doesn't match its text.** The copy (`product.azabachePendant` in all 4 locales) describes "a polished azabache stone set in sterling silver", but the photo (`collar-camino.jpg`) is a silver "Peregrino · Ultreia" medallion with no azabache. Either photograph the real azabache pendant or rewrite the product (name, story, materials) to match the medallion.
+- [ ] **Azabache pendant photo doesn't match its text.** The copy (`src/content/products/azabache-pendant/index.json`, all 4 languages) describes "a polished azabache stone set in sterling silver", but the photo (`collar-camino.jpg` in the same folder) is a silver "Peregrino · Ultreia" medallion with no azabache. Either photograph the real azabache pendant or rewrite the product (name, story, materials) to match the medallion.
 - [ ] **Confirm the promises on every product page** with the owners before launch. Remove or change any that aren't true:
   - "Free shipping on orders over €50" / "Ships worldwide" (`product.trust.shippingDetail`, also in the home "Why Ultreia" section)
   - "30-day returns, no questions asked" (`product.trust.returnsDetail`). This is costly on made-to-order pieces, and EU law doesn't require returns for custom-made work.
@@ -44,7 +44,9 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 Today a new product means editing `src/data/products.ts`, the four translation files and the media folder, which needs a developer.
 
 - [ ] **Hosting with automatic deploys first** (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
-- [ ] **Move products into an Astro content collection** (one file per product, with its photos and text), so a CMS can edit them.
-- [ ] **Add a free git-based admin** (Keystatic or Sveltia CMS) at `/admin`: a form for photos, name, price, materials and description. Saving publishes the site.
-- [ ] **Make only Spanish or Galician required** in the form; the other languages fall back or get translated before publishing, so four languages don't block him.
-- [ ] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted.
+- [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build), so a CMS can edit them.
+- [x] **Admin at `/admin/`** (Sveltia CMS, `ultreia-astro/public/admin/`): a Spanish form for photos, name, price, materials, story, details and translations. Each save is a commit to `main`.
+  - [ ] Try it end to end before handing it over: in Chrome or Edge run `pnpm dev`, open `/admin/`, choose "Work with Local Repository" (the repo root), edit a piece and add a new one with a gallery photo, then run `pnpm build`. The build validates every product file, so a mismatch shows up there. Not done yet: it needs a Chromium browser with a folder picker or a GitHub token, so I could only confirm that the config loads.
+  - [ ] Create a GitHub fine-grained token for your father (this repository only, Contents: read and write) and sign in with it once on his computer.
+- [ ] **Make only Spanish or Galician required** in the form. Today English (`en`) is the default locale and holds the shared data, so the name, story and other texts must be written in English; ES/GL/FR are optional and fall back to English. Making Spanish the CMS default would change the file shape (`es` holds the data) and the site's fallback language, so decide that together with the copy review (`TECHNICAL_DEBT.md` item 3).
+- [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` on the product in `src/data/products.ts`.
