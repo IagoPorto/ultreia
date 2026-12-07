@@ -1,9 +1,9 @@
 # Ultreia — Design System & Brand Specification
 
-**Version:** 1.0 (authoritative)
+**Version:** 1.1 (authoritative; 1.1 adds the shell construction, logo, light/dark bands and the Astro inventory)
 **Owner:** Designer (UI/UX)
 **Audience:** Frontend Engineer (implementation), QA (verification), future features.
-**Scope:** Showcase-first. No commerce (no cart/checkout/accounts), no backend. Product data is a static module.
+**Scope:** Showcase-first. No commerce (no cart/checkout/accounts), no backend. Product data is one JSON file per piece, edited by the owner through the admin (§12.3).
 
 > This document is the single source of truth for Ultreia's digital identity. Every future feature must honor it. Repo conventions (i18n files, locale-prefixed routing) are preserved.
 
@@ -108,6 +108,9 @@ The palette is derived from the materials: **silver** (greys), **azabache** (war
 | `color.focus.ring` | `gold.600` | Focus outline on light — 3.45:1 vs bg.base |
 | `color.semantic.error` | `#A03B2B` | Error text/borders on light — 6.18:1 |
 | `color.semantic.success` | `#4A5D3A` | Success text on light — 6.68:1 |
+| `color.scallop` | `gold.600` | Shell stroke (`gold.400` on dark and in dark bands) |
+| `color.waymark` | `gold.700` | Waymark eyebrow (`gold.300` on dark) |
+| `color.scallop.watermark` | `silver.100` | Shell watermark, at 12% opacity, dark bands only |
 
 ### 2.3 Semantic tokens — Dark theme (auto via `prefers-color-scheme: dark`)
 
@@ -320,11 +323,22 @@ Three reusable primitives carry the Camino identity. They are the *only* decorat
 
 | Component | Spec |
 |---|---|
-| **`Scallop`** | SVG shell glyph, drawn as a continuous 1.5px stroke (never filled solid). Available sizes: 16 / 24 / 48 / 96px. Stroke color: `gold.600` on light, `gold.400` on dark; on `bg.dark` bands, 12% opacity white is permitted as a watermark. Usage: one per page section max (as Waymark), in Footer mark, favicon, 404 page. Never animate the shell. Rotations: 0° only — a rotated shell is clutter. |
+| **`Scallop`** | SVG shell glyph (construction in §6.1.1), drawn as a continuous 1.5px stroke at every size (never filled solid). Available sizes: 16 / 24 / 48 / 96px. Stroke color: `color.scallop` (`gold.600` on light, `gold.400` on dark). Watermark: `color.scallop.watermark` at 12% opacity, on dark bands only. Used in: Waymark (16px), Contact card, Footer watermark, flagship/product hero watermark, favicon, OG image, 404 page. Never animate the shell. Rotations: 0° only — a rotated shell is clutter. |
 | **`Waymark`** | Section signpost = small scallop (16px) + eyebrow text `Etapa 0X — <label>`, in `type.eyebrow`, `color.text.gold` (light) / `gold.300` (dark). Sits above section titles. Every major section of a page is a numbered *etapa*; numbering restarts per page. Purpose: the user always knows which stage of the journey they're on. |
 | **`Arrow` ("Continue the way")** | Directional CTA link: text + camino arrow (`→` glyph or SVG chevron, 14px) in `camino.700` on light / `camino.500` on dark. Used only to point to the *next* destination: "Continue the way" (next section), "Return to the road" (back link), "Find your piece" (to collections). Arrow moves 4px right on hover (`translateX(4px)`), never rotates. Never used for "back/up" semantics except as the only back affordance on Product Detail breadcrumbs. |
 
-**Golden rules:** one scallop per section, arrows always mean "onward," waymark graphics are `aria-hidden="true"` (decorative), and the camino arrow is never used as a bullet in prose.
+**Golden rules:** one scallop glyph per section (usually the one in its Waymark) plus, on dark bands only, at most one 12% watermark behind the content; cards and lists inside a section never get their own shell icon (number them `01`, `02`… in Fraunces italic `color.text.gold` instead). Arrows always mean "onward," waymark graphics are `aria-hidden="true"` (decorative), and the camino arrow is never used as a bullet in prose.
+
+#### 6.1.1 Shell construction
+
+The shell is a Camino scallop (*Pecten maximus*) seen from outside, hinge down. It must read as a scallop at 16px, not as a fan, a balloon or an umbrella. The master drawing is `Scallop.astro`; `public/favicon.svg` and `public/og-image.svg` reuse the same paths.
+
+- **Grid:** 48×48 viewBox, symmetric about x = 24. Rim top at y ≈ 4.5, hinge line at y = 42.6.
+- **Rim:** 7 rib ends on an ellipse (center 24,40; radii 19.5 × 32) spread ±64° from vertical, joined by 6 outward bulges, so the edge is scalloped, never one smooth curve.
+- **Ribs:** 5 straight ribs from the beak (24,40) to the inner notches of the rim; the two outer notches are the sides of the shell. Ribs always reach the rim.
+- **Ears (auricles):** two small wings either side of the beak, closed by a straight hinge line. They are what makes the glyph a scallop; never drop them.
+- **Stroke:** 1.5px, round caps and joins, `vector-effect: non-scaling-stroke`, so it is 1.5px at 16px and at 96px alike. The favicon (no CSS) uses a 3.2-unit stroke on a 0.8-scaled shell.
+- **Minimum size:** 16px. Below that use the wordmark, not the shell.
 
 ### 6.2 `Button`
 
@@ -360,7 +374,7 @@ Sizes: `sm` (44px), `md` (48px), `lg` (56px, only hero CTAs). Full-width on mobi
 ### 6.6 `Footer`
 
 **Anatomy:** `bg.dark`, top gold hairline (`gold.600` at 40% opacity). Three columns (12-col: 5/4/3):
-1. **Brand** — wordmark (Fraunces italic), descriptor *"Jewelry inspired by the Camino de Santiago"*, city line *"Santiago de Compostela · Galicia · España"*, scallop watermark (12% white, bottom-right).
+1. **Brand** — wordmark (Fraunces italic), descriptor *"Jewelry inspired by the Camino de Santiago"*, city line *"Santiago de Compostela · Galicia · España"*, scallop watermark (12% `color.scallop.watermark`, bottom-right). The footer is a dark band in both themes and paints its own `bg.base` (§7.7).
 2. **Explore** — nav links (Collections, About, Contact) as `Link` items in `silver.300`, `space.2` stacked.
 3. **Contact** — email (mailto), workshop hours, `LanguageSelector` compact.
 Bottom bar: hairline `border.default` (dark variant), row with © year + *"All rights reserved"* (`text.muted` dark = silver.500), *"Designed & crafted in Santiago de Compostela"*, credits. Year rendered via `Intl.DateTimeFormat` year, not hardcoded.
@@ -392,6 +406,9 @@ Non-negotiable art direction for all imagery:
 - **Ratios:** product card 4:5; hero 16:7 (desktop) / 4:5 (mobile); story/essay 3:2; detail macros 1:1. All crops delivered at 2× (min 1200px wide for cards).
 - **Grade:** +warmth, raised blacks (slight matte), unified white balance across a shoot; consistent color temperature across all pages.
 - **Alternative text:** every image gets descriptive alt via key (what the piece is, material, setting) — never "image".
+- **One background per collection:** every product's main photo is shot on the same surface, light, angle and distance, so the grid reads as one collection. Phone + light box + tripod is enough if it is consistent.
+- **Per piece:** 3–4 shots — front (main, 4:5), detail/back for engravings (1:1), worn on a hand or neck, one that shows scale. Long side ≥ 2000px, originals kept out of chat apps (they recompress).
+- **Current state (to retire):** most product photos today are phone exports on white or mixed backgrounds. They are accepted until the planned shoot (`TODO.md` §2); new photos added through the admin follow this guide, not the old ones.
 
 ### 6.11 Forms (Contact, and any future form)
 
@@ -414,6 +431,12 @@ Small `radius.pill` label: 8px/20px padding, `type.eyebrow` at 0.625rem, bg `bg.
 ### 6.15 `Section` + `SectionHead`
 
 `Section` = horizontal band: variant **light** (`bg.base`), **stone** (`bg.alt`), **dark** (`bg.dark`); padding `space.9`/`space.7` (desktop/mobile); optional gold hairline top for dark bands. `SectionHead` = centered (or left-aligned on split layouts) cluster: `Waymark` + title (`type.display.xl`) + lead (`type.body.lg`, `text.secondary`), max-width 720px. One Waymark per section.
+
+### 6.16 Logo and wordmark
+
+- The brand's own mark is the **ULTREIA logo with the two pilgrim figures** used on the packaging. Store customers know it, so the site should use it too: header, footer, favicon and OG image. Until the owners supply it as SVG, the site uses the text wordmark (`Wordmark.astro`: "Ultreia" in Fraunces italic 600) and the shell favicon.
+- When the logo arrives: keep a full version (pilgrims + ULTREIA) for the footer and OG image and a compact one (pilgrims or ULTREIA alone) for the header at 64–72px tall; clear space = the height of the "U" on every side; `silver.100` on dark bands, `azabache.900` on light; never recolor it gold or place it on a photo without a scrim.
+- The shell (§6.1.1) stays the section motif; it does not replace the logo.
 
 ---
 
@@ -544,6 +567,13 @@ Footer
 | `layout.header.height.desktop` | 72px |
 | `layout.header.height.mobile` | 64px |
 
+### 7.7 Light and dark bands
+
+- Sections are `Section` bands: `light` (`bg.base`), `stone` (`bg.alt`) or `dark`. A dark band (`Section variant="dark"` or the `.band-dark` class) stays dark in both themes and carries the dark semantic tokens locally.
+- **A dark band always paints its own background and text color.** `.band-dark` sets `bg.base` and `text.primary` (zero specificity, so a component may override them); never rely on the page behind it or on color inherited from `<body>`, or text ends up light-on-cream or dark-on-dark in light mode.
+- Rhythm: alternate light and dark; never more than two dark bands in a row, and the first band under the header follows the page's theme except the Home carousel and the flagship stage.
+- The dark-vs-light balance is reviewed after the product photo shoot: dark bands suit pieces shot on dark stone; if photos stay light, the light theme gets more light bands.
+
 ---
 
 ## 8. Motion & interaction principles
@@ -647,7 +677,8 @@ Consequences: no scroll reveals (content visible immediately), no image zoom (sc
 **Don't**
 - Don't put white text on gold or on camino yellow (fails contrast) — azabache text only.
 - Don't use camino yellow as text on light backgrounds; use `gold.700`/`camino.700` there.
-- Don't rotate or animate the scallop; don't use more than one scallop per section.
+- Don't rotate or animate the scallop; don't use more than one scallop glyph per section (plus at most one watermark on a dark band); don't use the shell as a card or list icon.
+- Don't make a dark band without its own background, and don't hardcode white for the watermark (`color.scallop.watermark`).
 - Don't animate the camino arrow in any direction except 4px onward on hover; it is a directional sign.
 - Don't use bounce/spring/parallax/autoplay anywhere — restraint is the brand.
 - Don't round photos, don't add drop shadows behind images, don't use pure-white studio backgrounds.
@@ -661,69 +692,58 @@ Consequences: no scroll reveals (content visible immediately), no image zoom (sc
 
 ## 12. Frontend Engineer page inventory
 
-### 12.1 Routes (`src/App.tsx`)
+The site is Astro (static, TypeScript) in `ultreia-astro/`; `CLAUDE.md` at the repo root holds the commands and conventions. This section maps the spec to the code.
 
-| Route | Page | Notes |
+### 12.1 Routes (`src/pages/[...locale]/`)
+
+Each route is one dynamic file whose `getStaticPaths()` emits every locale; English renders at the root, the others under `/es/`, `/gl/`, `/fr/`.
+
+| Route | Page component | Notes |
 |---|---|---|
-| `/` | Home | HeroProduct (ring) stage lives here |
-| `/collections` | Collections | All pieces |
-| `/collections/:categorySlug` | Collections | Filtered; slugs: `rings`, `bracelets`, `pendants`, `earrings` |
-| `/products/:productSlug` | Product Detail | Hero product slug: `ultreia-ring` |
-| `/about-us` | About | **Keep this exact path** (tests reference it) |
-| `/contact` | Contact | Supports `?piece=slug` prefill |
-| `*` | NotFound | *"You've wandered off the Way"* + scallop + ghost button home |
+| `/` | `Home` | Carousel, HeroProduct (ring), featured pieces, story, trust, join |
+| `/collections` | `Collections` | Every visible piece; colorway siblings appear as chips on their product page, not in the grid. No category routes. |
+| `/products/[slug]` | `ProductDetail` | Hero slug: `ultreia-ring`. Hidden pieces have no page. |
+| `/about-us` | `About` | |
+| `/contact` | `Contact` | `?piece=slug` prefills the request; sending composes a `mailto:` (no backend) |
+| `404` | `NotFound` | *"You've wandered off the Way"* + scallop; root `src/pages/404.astro` is the top-level `404.html` |
 
-Keep `BrowserRouter basename={import.meta.env.BASE_URL}`. Add a `NotFound` route (cheap, on-brand). Document titles per route via `useEffect` + key (`common.docTitle.*`).
+Also generated: `robots.txt`, `llms.txt`, the sitemap, and per-page canonical/hreflang/JSON-LD (`Layout.astro`, `src/seo/`).
 
 ### 12.2 Component inventory (`src/components/`)
 
-New architecture (legacy files re-architected; keep `LangugeSelector.tsx` filename to avoid breaking tests):
-
-| Component file | Spec ref | Notes |
+| Component | Spec ref | Notes |
 |---|---|---|
-| `SkipLink.tsx` | §9 | First element in App |
-| `Header.tsx` | §6.4 | Sticky, 3-zone, mobile overlay menu |
-| `Footer.tsx` | §6.6 | Dark band, 3 columns |
-| `LanguageSelector.tsx` | §6.5 | Keep filename (typo is a repo convention) |
-| `Scallop.tsx` | §6.1 | SVG stroke glyph, `aria-hidden` by default |
-| `Waymark.tsx` | §6.1 | Etapa numbering per page |
-| `Arrow.tsx` | §6.1 | "Continue the way" link |
-| `Button.tsx` | §6.2 | Variants primary/gold/secondary/ghost, sizes sm/md/lg |
-| `ProductCard.tsx` | §6.7 | Links to `/products/:slug` |
-| `HeroProduct.tsx` | §6.8 | Home flagship stage |
-| `Carousel.tsx` | §6.9 | Home hero strip, CSS scroll-snap, no autoplay |
-| `Gallery.tsx` | §6.9 | Product Detail main + thumbs |
-| `Section.tsx` + `SectionHead.tsx` | §6.15 | Bands light/stone/dark |
-| `Badge.tsx` | §6.12 | Chips + filter rail (role=group radios) |
-| `Breadcrumbs.tsx` | §6.14 | Product Detail only |
-| `FormField.tsx` + `ContactForm.tsx` | §6.11 | Validation, success panel |
-| `Skeleton.tsx` / `EmptyState.tsx` / `ErrorState.tsx` | §6.13 | |
-| `Home.tsx`, `Collections.tsx`, `ProductDetail.tsx`, `AboutUs.tsx`, `Contact.tsx`, `NotFound.tsx` | §7 | Page compositions |
+| `SkipLink` | §9 | First element in `Layout` |
+| `Header` + `MenuOverlay` + `Wordmark` | §6.4 | Sticky, 3-zone, mobile overlay menu |
+| `Footer` | §6.6 | Dark band, 3 columns, shell watermark |
+| `LanguageSelector` | §6.5 | Popover, native names |
+| `Scallop` | §6.1, §6.1.1 | Master shell drawing |
+| `Waymark` | §6.1 | Etapa numbering per page |
+| `Arrow`, `Link`, `Button` | §6.1–6.3 | |
+| `Section` + `SectionHead` | §6.15, §7.7 | Bands light/stone/dark |
+| `Carousel` | §6.9 | Home hero strip, scroll-snap, no autoplay |
+| `HeroProduct` | §6.8 | Home flagship stage |
+| `ProductCard` | §6.7 | `priority` on the first card (LCP) |
+| `ProductHero` / `VariantSelector` / `ProductDetails` / `ProductStory` / `ProductGallery` / `ProductCta` | §7.3 | Composed by `ProductDetail` |
+| `Home`, `Collections`, `About`, `Contact`, `NotFound`, `ProductDetail` | §7 | Page compositions |
 
-### 12.3 Data module
+Client behavior is small vanilla TS in `src/scripts/` (menu, carousel, language selector, reveal, contact form, footprints).
 
-`src/data/products.ts` — static, typed: `{ slug, category, price (number, EUR), materials: ['silver','azabache','leather','gold','steel'], images: string[] (4:5), badge? }`. Locale-neutral; display copy lives in i18n (`product.<slug>.name`, `.description`, `.story`, `.care`). Images imported via `@assets/img/…` (alias exists in `vite.config.ts`; note `tsconfig` has no matching `paths` — add them or keep image arrays as `@assets` strings without type-check, per repo gotcha).
+### 12.3 Product data and admin
 
-### 12.4 i18n key groups (all four locale files)
+- One folder per piece: `src/content/products/<slug>/index.json` plus its photos. The JSON holds every language: `en` carries the shared data (`order`, `hidden`, `category`, `price`, `materials`, `image`, `badge`, `variants`, `colorway`) and the English text; `es`/`gl`/`fr` hold text only and fall back to English field by field.
+- `src/data/products.ts` validates every file (a bad edit fails the build) and exposes `products`, `collectionProducts`, `featuredProducts`, `productText`, `productPhoto`, `productGallery`, `formatPrice`.
+- The owner edits pieces at `/admin/` (Sveltia CMS, `public/admin/`): each save is a commit. Its field list must match the schema (enforced by a test).
+- Photos are optimized at build (`<Image>`, WebP `srcset`); site photography lives in `src/assets/media/`.
 
-```
-common.docTitle.*, common.skipToContent, common.loading, common.error.*, common.allPieces
-nav.collections, nav.about, nav.contact, nav.openMenu, nav.closeMenu
-footer.brand.*, footer.explore.*, footer.contact.*, footer.rights, footer.credits
-home.hero.*, home.ring.*, home.collections.*, home.story.*, home.join.*
-collections.title, collections.lead, collections.filters.*, collections.empty.*, collections.end.*
-product.request, product.handmade, product.materials, product.story, product.care,
-  product.authenticity, product.related, product.back, product.<slug>.{name,description,story,care}
-about.* (hero, narrative, timeline.*, quote, values.*, cta)
-contact.* (title, lead, form.*, info.*, success.*, subject.*)
-notFound.*
-```
+### 12.4 i18n
+
+Dictionaries are `src/i18n/<locale>/translation.json`; the four files must have the same keys (`pnpm check` fails otherwise). Product text lives in the product files, not the dictionaries. Galician is a priority locale.
 
 ### 12.5 Dependencies & flags
 
-- **New dependencies (only ones permitted):** `@fontsource-variable/fraunces`, `@fontsource/public-sans` (or Google Fonts link — FE choice; flag: font files add bundle weight, subset to `latin-ext`).
+- **Runtime dependencies:** `astro`, `@astrojs/sitemap`, and the two fontsource packages (Fraunces, Public Sans) served through Astro's Fonts API. The admin loads Sveltia CMS from its CDN, only on `/admin/`.
 - **Explicitly not needed:** carousel lib (CSS `scroll-snap`), animation lib (CSS transitions + `IntersectionObserver`), icon lib (inline SVG for scallop/arrow), state lib (URL params + static data).
-- **Keep:** existing `@assets` alias, `basename` routing, i18n file structure, `LangugeSelector.tsx` filename, `public/ultreia-logo.png` may be retired (wordmark is now text) or kept as favicon source.
 
 ---
 

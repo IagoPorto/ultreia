@@ -157,6 +157,8 @@
   --color-semantic-success: #4a5d3a;
 
   --color-scallop: var(--color-gold-600);
+  /* Watermark shell (§6.1): only on dark bands, at 12% opacity. */
+  --color-scallop-watermark: var(--color-silver-100);
   --color-waymark: var(--color-gold-700);
   --color-arrow: var(--color-camino-700);
 
@@ -253,7 +255,16 @@
 /*
  * Dark bands (§2.3: always dark in both themes) — applied to any element with
  * this class; the band scope carries the dark semantic tokens locally.
+ * The band paints its own dark background and resets the text color: `color`
+ * inherits as a computed value from <body>, so without this, text that sets no
+ * color of its own stays dark on the dark band in light mode. `:where()` keeps
+ * both at zero specificity, so a component's own background or color wins.
  */
+:where(.band-dark) {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+}
+
 .band-dark {
   color-scheme: dark;
 

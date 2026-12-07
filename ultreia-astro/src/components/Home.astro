@@ -85,23 +85,21 @@ const slides = [
   <!-- Etapa 04 · Trust signals -->
   <Section variant="dark" class="home-trust">
     <div class="container home-trust__inner" data-reveal>
-      <SectionHead
-        waymarkNumber="04"
-        waymarkLabel={t.home.trust.waymark}
-        lead={t.home.trust.items.map((item) => item.text).join(' — ')}
-      >
+      <SectionHead waymarkNumber="04" waymarkLabel={t.home.trust.waymark}>
         {t.home.trust.title}
       </SectionHead>
       <div class="home-trust__badges">
-        {t.home.trust.items.map((item) => (
+        {t.home.trust.items.map((item, index) => (
           <div class="home-trust__badge">
-            <Scallop size={24} class="home-trust__badge-icon" />
+            <span class="home-trust__badge-number" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
             <h3 class="display-sm home-trust__badge-title">{item.title}</h3>
             <p class="body-sm home-trust__badge-text">{item.text}</p>
           </div>
         ))}
       </div>
-      <Scallop size={96} watermark class="home-trust__watermark" aria-hidden="true" />
+      <Scallop size={96} watermark class="home-trust__watermark" />
     </div>
   </Section>
 
@@ -193,8 +191,13 @@ const slides = [
     border-radius: var(--radius-md);
   }
 
-  .home-trust__badge-icon {
-    color: var(--color-gold-400);
+  /* Numbered, not a shell: one scallop per section (§6.1), and this one is in the waymark. */
+  .home-trust__badge-number {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--type-display-sm);
+    line-height: 1;
+    color: var(--color-text-gold);
   }
 
   .home-trust__badge-title {

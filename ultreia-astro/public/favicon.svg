@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Same shell as src/components/Scallop.astro: gold.400 on azabache.900. -->
   <rect width="48" height="48" rx="10" fill="#17120E" />
-  <path
-    d="M24 39 C 20.5 30.5 13 29 13 23 C 13 16 17.5 13.5 24 13.5 C 30.5 13.5 35 16 35 23 C 35 29 27.5 30.5 24 39 Z"
+  <g
+    transform="translate(4.8 5.2) scale(0.8)"
     stroke="#D8B568"
-    stroke-width="1.8"
+    stroke-width="3.2"
     stroke-linecap="round"
     stroke-linejoin="round"
-  />
-  <path
-    d="M24 39 L 24 17 M24 39 L 18.5 17.8 M24 39 L 29.5 17.8 M24 39 L 15.5 24.5 M24 39 L 32.5 24.5"
-    stroke="#D8B568"
-    stroke-width="1.8"
-    stroke-linecap="round"
-  />
+  >
+    <path
+      d="M19.2 37.6 L6.47 25.97 Q6.33 18.41 10.78 16.47 Q12.32 9.33 16.91 10.19 Q19.92 4.46 24 8 Q28.08 4.46 31.09 10.19 Q35.68 9.33 37.22 16.47 Q41.67 18.41 41.53 25.97 L28.8 37.6"
+    />
+    <path d="M19.2 37.6 L14.6 36.2 L16.4 42.6 L31.6 42.6 L33.4 36.2 L28.8 37.6" />
+    <path d="M24 40 L10.78 16.47 M24 40 L16.91 10.19 M24 40 L24 8 M24 40 L31.09 10.19 M24 40 L37.22 16.47" />
+  </g>
 </svg>
