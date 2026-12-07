@@ -29,7 +29,7 @@
 - Fonts are configured in `astro.config.mjs` (`fonts`, Astro Fonts API) and rendered by `<Font>` in `Layout.astro`. Do not import fontsource CSS directly.
 - Run Lighthouse on `pnpm build && pnpm preview`, not on `pnpm dev`, and check the mobile (phone) report.
 - Pages live in `src/pages/[...locale]/` (one dynamic file per route, `getStaticPaths()` via `localeParams()`). Locales are defined once in `src/config.ts`; components use `resolveLocale(Astro.currentLocale)`.
-- Products are `src/content/products/<slug>/index.json` (all four languages in one file, validated by `src/data/products.ts`). Adding a piece = a new folder with `index.json` and its photos; no dictionary keys needed.
+- Products are `src/content/products/<slug>/index.json` (all four languages in one file, validated by `src/data/products.ts`). Adding a piece = a new folder with `index.json` and its photos; no dictionary keys needed. The owner edits them in Sveltia CMS at `/admin/` (`public/admin/config.yml`, kept in sync with the schema by a test).
 - No online shop: pieces are requested through the contact form (made to order) or bought in stores along the Camino de Santiago. Copy must never promise online ordering.
 - Design tokens in `src/styles/`.
 - PRs merge from `feature/*` branches into `main`.

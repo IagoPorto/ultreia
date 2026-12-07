@@ -45,6 +45,8 @@ Today a new product means editing `src/data/products.ts`, the four translation f
 
 - [ ] **Hosting with automatic deploys first** (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
 - [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build), so a CMS can edit them.
-- [ ] **Add a free git-based admin** (Keystatic or Sveltia CMS) at `/admin`: a form for photos, name, price, materials and description. Saving publishes the site.
-- [ ] **Make only Spanish or Galician required** in the form; the other languages fall back or get translated before publishing, so four languages don't block him.
+- [x] **Admin at `/admin/`** (Sveltia CMS, `ultreia-astro/public/admin/`): a Spanish form for photos, name, price, materials, story, details and translations. Each save is a commit to `main`.
+  - [ ] Try it end to end before handing it over: in Chrome or Edge run `pnpm dev`, open `/admin/`, choose "Work with Local Repository" (the repo root), edit a piece and add a new one with a gallery photo, then run `pnpm build`. The build validates every product file, so a mismatch shows up there. Not done yet: it needs a Chromium browser with a folder picker or a GitHub token, so I could only confirm that the config loads.
+  - [ ] Create a GitHub fine-grained token for your father (this repository only, Contents: read and write) and sign in with it once on his computer.
+- [ ] **Make only Spanish or Galician required** in the form. Today English (`en`) is the default locale and holds the shared data, so the name, story and other texts must be written in English; ES/GL/FR are optional and fall back to English. Making Spanish the CMS default would change the file shape (`es` holds the data) and the site's fallback language, so decide that together with the copy review (`TECHNICAL_DEBT.md` item 3).
 - [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` on the product in `src/data/products.ts`.

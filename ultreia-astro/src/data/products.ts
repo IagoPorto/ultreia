@@ -25,6 +25,10 @@ export type Colorway = (typeof colorways)[number];
 
 const text = z.string().trim().min(1);
 
+/** CMS forms write `""` or `null` for a blank optional field: treat both as absent. */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === '' || value === null ? undefined : value), schema.optional());
+
 /** The translatable text of a piece. */
 const textSchema = z.strictObject({
   name: text,
@@ -37,7 +41,7 @@ const textSchema = z.strictObject({
   docTitle: text,
   metaDescription: text,
   /** Extra photos (Etapa 04). `image` comes from `en`; other locales only need `alt`. */
-  gallery: z.array(z.strictObject({ image: z.string().optional(), alt: text })).optional(),
+  gallery: optional(z.array(z.strictObject({ image: optional(z.string()), alt: text }))),
 });
 
 const dataSchema = z.strictObject({
@@ -55,16 +59,16 @@ const dataSchema = z.strictObject({
   materials: z.array(z.enum(materials)).min(1),
   /** Main photo: a file in the product's folder; rendered at 4:5 in grids. */
   image: z.string().min(1),
-  badge: z.enum(badges).optional(),
-  cardAlign: z.enum(['left', 'right']).optional(),
+  badge: optional(z.enum(badges)),
+  cardAlign: optional(z.enum(['left', 'right'])),
   /**
    * Sibling colorways of this (canonical) product. Slugs listed here are hidden
    * from collections grids and shown as chips on the product page. Every member
    * of a group, canonical included, needs a `colorway`.
    */
-  variants: z.array(z.string()).optional(),
+  variants: optional(z.array(z.string())),
   /** Required for every member of a variant group. */
-  colorway: z.enum(colorways).optional(),
+  colorway: optional(z.enum(colorways)),
 });
 
 const translationSchema = textSchema.partial().extend({
@@ -77,6 +81,9 @@ const entrySchema = z.strictObject({
     locales.filter((locale) => locale !== defaultLocale).map((locale) => [locale, translationSchema.optional()]),
   ),
 });
+
+/** Every field of a product file (shared data + text), for checks against the CMS config. */
+export const productFields = [...Object.keys(dataSchema.shape), ...Object.keys(textSchema.shape)];
 
 export type ProductText = z.infer<typeof textSchema>;
 type Translation = z.infer<typeof translationSchema>;
