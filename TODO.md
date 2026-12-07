@@ -34,7 +34,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 
 ## 4. Make buying easier
 
-- [ ] **Add a WhatsApp button** (product pages and contact) with the piece pre-filled, like `?piece=`. Most visitors are on phones, and WhatsApp is the norm in Spain.
+- [x] **Add a WhatsApp button** on product pages (closing call to action) and in the Contact page card, with the piece pre-filled. Hidden until the number is set: **put the workshop's number in `WHATSAPP_NUMBER` (`src/config.ts`).**
 - [ ] **Add the "where to buy" list of stores along the Camino** (`TECHNICAL_DEBT.md` item 5). Needs the store list.
 - [ ] **Create a Google Business profile** for the workshop (and ask the stores to link to the site).
 - [ ] Later, if online demand grows: a real checkout (Stripe payment links or Shopify) instead of the `mailto:` form (`TECHNICAL_DEBT.md` item 4).

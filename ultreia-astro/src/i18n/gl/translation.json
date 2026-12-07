@@ -502,5 +502,11 @@
       "hoursLabel": "Horario",
       "reply": "Adoitamos responder nun prazo de dous días."
     }
+  },
+  "whatsapp": {
+    "cta": "Preguntar por WhatsApp",
+    "label": "WhatsApp",
+    "message": "Ola! Teño unha pregunta sobre as xoias de Ultreia.",
+    "pieceMessage": "Ola! Gustaríame preguntar pola peza {piece}."
   }
 }

@@ -502,5 +502,11 @@
       "hoursLabel": "Horario",
       "reply": "Solemos responder en un plazo de dos días."
     }
+  },
+  "whatsapp": {
+    "cta": "Preguntar por WhatsApp",
+    "label": "WhatsApp",
+    "message": "¡Hola! Tengo una pregunta sobre las joyas de Ultreia.",
+    "pieceMessage": "¡Hola! Me gustaría preguntar por la pieza {piece}."
   }
 }

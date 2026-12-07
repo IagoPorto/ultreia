@@ -22,3 +22,10 @@ export const defaultLocale = 'en';
 
 /** The workshop's public email address; enquiries from the Contact page are addressed here. */
 export const CONTACT_EMAIL = 'hello@ultreia.gal';
+
+/**
+ * The workshop's WhatsApp number in international format (e.g. '+34 600 000 000').
+ * Leave empty to hide every WhatsApp button; set it to show them on product
+ * pages and the Contact page.
+ */
+export const WHATSAPP_NUMBER = '';
