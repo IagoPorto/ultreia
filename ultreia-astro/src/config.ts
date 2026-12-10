@@ -30,6 +30,9 @@ export const defaultLocale = 'en';
 /** The workshop's public email address; enquiries from the Contact page are addressed here. */
 export const CONTACT_EMAIL = 'hello@ultreia.gal';
 
+/** Credit in the footer's bottom bar: who built the website, and their site. */
+export const WEB_CREDIT = { name: 'Iago Porto', url: 'https://iagoporto.com' };
+
 /**
  * The workshop's WhatsApp number in international format (e.g. '+34 600 000 000').
  * Leave empty to hide every WhatsApp button; set it to show them on product

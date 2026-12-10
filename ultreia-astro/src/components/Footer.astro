@@ -3,7 +3,7 @@
  * Footer (§6.6) — dark band, gold hairline top, 3 columns (5/4/3),
  * scallop watermark bottom-right, bottom bar with © year.
  */
-import { CONTACT_EMAIL } from '@/config';
+import { CONTACT_EMAIL, WEB_CREDIT } from '@/config';
 import { getDictionary, resolveLocale, localizedPath } from '@/i18n';
 import Scallop from './Scallop.astro';
 import Link from './Link.astro';
@@ -66,6 +66,9 @@ const explore = [
         © {year} Ultreia. {t.footer.rights}
       </p>
       <p class="footer__meta">{t.footer.credits}</p>
+      <p class="footer__meta">
+        {t.footer.webBy} <Link href={WEB_CREDIT.url}>{WEB_CREDIT.name}</Link>
+      </p>
     </div>
   </div>
 </footer>
