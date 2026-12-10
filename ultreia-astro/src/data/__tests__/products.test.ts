@@ -105,7 +105,7 @@ describe('product data', () => {
       expect(product.text.en.name).toBe('Ring');
     });
 
-    it('treats blank optional fields from the CMS as absent', () => {
+    it('treats blank optional fields as absent', () => {
       const entry = rawEntry();
       Object.assign(entry.en, { badge: '', colorway: null, cardAlign: '' });
       const product = parseProduct('ring', entry);

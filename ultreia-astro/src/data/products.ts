@@ -3,10 +3,9 @@
  *
  * One folder per piece in `src/content/products/<slug>/`: `index.json` plus its
  * photos. The folder name is the slug. The file holds every language
- * (`{ en: {...}, es: {...}, gl: {...}, fr: {...} }`, Sveltia CMS's `single_file`
- * shape): `en` carries the shared data (price, materials, photos...) and the
- * English text; the other locales carry only their text and fall back to `en`
- * field by field. Every file is validated below, so a bad edit fails the build.
+ * (`{ en: {...}, es: {...}, gl: {...}, fr: {...} }`): `en` carries the shared
+ * data (price, materials, photos...) and the English text; the other locales
+ * carry only their text and fall back to `en` field by field. Every file is validated below, so a bad edit fails the build.
  */
 import type { ImageMetadata } from 'astro';
 import { z } from 'astro/zod';
@@ -25,7 +24,7 @@ export type Colorway = (typeof colorways)[number];
 
 const text = z.string().trim().min(1);
 
-/** CMS forms write `""` or `null` for a blank optional field: treat both as absent. */
+/** A blank optional field (`""` or `null`) counts as absent. */
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((value) => (value === '' || value === null ? undefined : value), schema.optional());
 
@@ -81,9 +80,6 @@ const entrySchema = z.strictObject({
     locales.filter((locale) => locale !== defaultLocale).map((locale) => [locale, translationSchema.optional()]),
   ),
 });
-
-/** Every field of a product file (shared data + text), for checks against the CMS config. */
-export const productFields = [...Object.keys(dataSchema.shape), ...Object.keys(textSchema.shape)];
 
 export type ProductText = z.infer<typeof textSchema>;
 type Translation = z.infer<typeof translationSchema>;

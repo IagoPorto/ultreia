@@ -39,14 +39,10 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 - [ ] **Create a Google Business profile** for the workshop (and ask the stores to link to the site).
 - [ ] Later, if online demand grows: a real checkout (Stripe payment links or Shopify) instead of the `mailto:` form (`TECHNICAL_DEBT.md` item 4).
 
-## 5. Let the owner manage products himself
+## 5. Product management
 
-Today a new product means editing `src/data/products.ts`, the four translation files and the media folder, which needs a developer.
+Products are one file per piece, so adding or changing one means editing that file (a developer task for now).
 
-- [ ] **Hosting with automatic deploys first** (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
-- [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build), so a CMS can edit them.
-- [x] **Admin at `/admin/`** (Sveltia CMS, `ultreia-astro/public/admin/`): a Spanish form for photos, name, price, materials, story, details and translations. Each save is a commit to `main`.
-  - [ ] Try it end to end before handing it over: in Chrome or Edge run `pnpm dev`, open `/admin/`, choose "Work with Local Repository" (the repo root), edit a piece and add a new one with a gallery photo, then run `pnpm build`. The build validates every product file, so a mismatch shows up there. Not done yet: it needs a Chromium browser with a folder picker or a GitHub token, so I could only confirm that the config loads.
-  - [ ] Create a GitHub fine-grained token for your father (this repository only, Contents: read and write) and sign in with it once on his computer.
-- [ ] **Make only Spanish or Galician required** in the form. Today English (`en`) is the default locale and holds the shared data, so the name, story and other texts must be written in English; ES/GL/FR are optional and fall back to English. Making Spanish the CMS default would change the file shape (`es` holds the data) and the site's fallback language, so decide that together with the copy review (`TECHNICAL_DEBT.md` item 3).
-- [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` on the product in `src/data/products.ts`.
+- [ ] **Hosting with automatic deploys** when the site is ready to launch (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
+- [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build).
+- [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` in the product's `index.json`.
