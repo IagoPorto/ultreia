@@ -43,6 +43,7 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 
 Products are one file per piece, so adding or changing one means editing that file (a developer task for now).
 
-- [ ] **Hosting with automatic deploys** when the site is ready to launch (Cloudflare Pages or Netlify free tier; `TECHNICAL_DEBT.md` item 1).
+- [x] **Hosting with automatic deploys**: GitHub Pages, published on every merge into `main` (`.github/workflows/deploy.yml`). Needs GitHub Actions enabled and Pages set to "GitHub Actions" in the repository settings.
+- [ ] **A real domain** (e.g. `ultreia.gal`) instead of `iagoporto.github.io/ultreia/` (`TECHNICAL_DEBT.md` item 1).
 - [x] **One file per product**: `src/content/products/<slug>/index.json` with its photos and its text in all four languages (validated at build).
 - [x] **Add a "visible" switch** so sold-out or seasonal pieces can be hidden and brought back instead of deleted: `hidden: true` in the product's `index.json`.

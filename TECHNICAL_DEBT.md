@@ -4,7 +4,7 @@ Open items as of 2026-12-06. Ordered roughly by priority within each section. Re
 
 ## High
 
-1. **No deploy pipeline or automated dependency updates.** CI is back (`.github/workflows/ci.yml`: lint, format, type check, tests, build on every PR), but there's no deploy job or hosting config, so releasing the site is manual. Renovate is gone too, so security updates rely on someone running `pnpm audit` by hand (the last one, on 2026-12-06, cleared 42 advisories including a critical Astro one). Re-add a deploy job and Renovate/Dependabot.
+1. **No automated dependency updates, and no real domain yet.** CI (`.github/workflows/ci.yml`) and the GitHub Pages deploy (`.github/workflows/deploy.yml`, on every push to `main`) are in place; the site is served at `iagoporto.github.io/ultreia/` until a domain is bought (then set `SITE_URL`/`BASE_PATH` in `src/config.ts` and add `public/CNAME`). Renovate is gone, so security updates rely on someone running `pnpm audit` by hand (the last one, on 2026-12-06, cleared 42 advisories including a critical Astro one). Re-add Renovate/Dependabot.
 2. **Placeholder Open Graph image.** `public/og-image.svg` is a placeholder (see the note in `src/config.ts`). Most social platforms don't render SVG OG images at all, so link previews are currently blank. It needs a real 1200×630 JPEG/PNG before launch.
 
 ## Medium

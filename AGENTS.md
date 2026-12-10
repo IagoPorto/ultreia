@@ -17,7 +17,7 @@
 
 ## Gotchas
 
-- Node >= 22.12.0 required. CI (`.github/workflows/ci.yml`, Node 24) runs `lint`, `format:check`, `check`, `test` and `build` on every PR to `main`. There is no deploy config.
+- Node >= 22.12.0 required. CI (`.github/workflows/ci.yml`, Node 24) runs `lint`, `format:check`, `check`, `test` and `build` on every PR to `main`. `.github/workflows/deploy.yml` publishes to GitHub Pages (`https://iagoporto.github.io/ultreia/`) on every push to `main`. The site lives under a base path (`BASE_PATH` in `src/config.ts`): build internal links with `localizedPath()`/`withBase()` (`src/base.ts`), never a bare `"/..."`.
 - PRs use `.github/pull_request_template.md`: fill in the technical-debt section (and update `TECHNICAL_DEBT.md`) and the browser/device checklist.
 
 ## Conventions

@@ -4,6 +4,7 @@ import es from '@/i18n/es/translation.json';
 import gl from '@/i18n/gl/translation.json';
 import fr from '@/i18n/fr/translation.json';
 import { getDictionary, isLocale, localeParams, localizedPath, resolveLocale } from '@/i18n/index';
+import { BASE_PATH } from '@/config';
 
 /** Collect the set of dot-separated leaf paths in a nested dictionary. */
 function keyPaths(value: object, prefix = ''): Set<string> {
@@ -36,11 +37,11 @@ describe('i18n parity', () => {
     expect(getDictionary(undefined)).toBe(en);
   });
 
-  it('localizedPath prefixes every locale but en', () => {
-    expect(localizedPath('en', '/collections')).toBe('/collections');
-    expect(localizedPath('es', '/collections')).toBe('/es/collections');
-    expect(localizedPath('gl', '/')).toBe('/gl/');
-    expect(localizedPath('fr', '/')).toBe('/fr/');
+  it('localizedPath prefixes every locale but en, under the base path', () => {
+    expect(localizedPath('en', '/collections')).toBe(`${BASE_PATH}/collections`);
+    expect(localizedPath('es', '/collections')).toBe(`${BASE_PATH}/es/collections`);
+    expect(localizedPath('gl', '/')).toBe(`${BASE_PATH}/gl/`);
+    expect(localizedPath('fr', '/')).toBe(`${BASE_PATH}/fr/`);
   });
 
   it('recognizes the four configured locales', () => {
