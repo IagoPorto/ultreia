@@ -1,0 +1,65 @@
+{
+  "en": {
+    "order": 3,
+    "hidden": false,
+    "category": "pendants",
+    "price": 60,
+    "materials": ["leather", "silver"],
+    "image": "collar-camino.jpg",
+    "cardAlign": "left",
+    "name": "Peregrino pendant",
+    "heroAccent": "on the way",
+    "story": "On the Camino, everyone shares one name: peregrino. This medallion carries it. At its centre a pilgrim walks with his staff, ringed by the words PEREGRINO and ULTREIA, scallop shells and fleurs-de-lis, all in sterling silver darkened so the relief stands out. Four claws hold it in a polished silver frame, and it hangs from a black leather cord: a pilgrim's coin to wear close, long after the Camino.",
+    "photoAlt": "Round silver “Peregrino · Ultreia” medallion with a walking pilgrim at its centre, in a four-claw frame, on a black leather cord",
+    "specs": {
+      "material": "Sterling Silver 925 · Leather cord",
+      "sizes": "Adjustable cord length",
+      "origin": "Santiago de Compostela",
+      "care": "Wipe the silver with a soft cloth. Avoid soaking the leather cord."
+    },
+    "docTitle": "Peregrino Pendant · Silver & Leather · Ultreia",
+    "metaDescription": "Handmade sterling silver “Peregrino · Ultreia” medallion on a leather cord, crafted in Santiago de Compostela by Ultreia — the jewelry of the Camino de Santiago."
+  },
+  "es": {
+    "name": "Colgante Peregrino",
+    "heroAccent": "en camino",
+    "story": "En el Camino, todos comparten un mismo nombre: peregrino. Esta medalla lo lleva grabado. En el centro, un peregrino camina con su bordón, rodeado por las palabras PEREGRINO y ULTREIA, conchas y flores de lis, todo en plata de ley envejecida para que resalte el relieve. Cuatro garras la sujetan en un marco de plata pulida, y cuelga de un cordón de cuero negro: una moneda de peregrino para llevar cerca, mucho después del Camino.",
+    "photoAlt": "Medalla redonda de plata “Peregrino · Ultreia” con un peregrino caminando en el centro, en un marco de cuatro garras, en un cordón de cuero negro",
+    "specs": {
+      "material": "Plata de Ley 925 · Cordón de cuero",
+      "sizes": "Longitud de cordón ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Limpiar la plata con un paño suave. Evitar mojar el cordón de cuero."
+    },
+    "docTitle": "Colgante Peregrino · Plata y Cuero · Ultreia",
+    "metaDescription": "Medalla “Peregrino · Ultreia” de plata de ley en cordón de cuero, hecha a mano en Santiago de Compostela por Ultreia — la joyería del Camino de Santiago."
+  },
+  "gl": {
+    "name": "Colgante Peregrino",
+    "heroAccent": "no camiño",
+    "story": "No Camiño, todos comparten un mesmo nome: peregrino. Esta medalla lévao gravado. No centro, un peregrino camiña co seu bordón, arrodeado polas palabras PEREGRINO e ULTREIA, cunchas e flores de lis, todo en prata de lei avellentada para que resalte o relevo. Catro garras suxéitana nun marco de prata pulida, e colga dun cordón de coiro negro: unha moeda de peregrino para levar preto, moito despois do Camiño.",
+    "photoAlt": "Medalla redonda de prata “Peregrino · Ultreia” cun peregrino camiñando no centro, nun marco de catro garras, nun cordón de coiro negro",
+    "specs": {
+      "material": "Prata de Lei 925 · Cordón de coiro",
+      "sizes": "Lonxitude de cordón axustable",
+      "origin": "Santiago de Compostela",
+      "care": "Limpar a prata cun pano suave. Evitar mollar o cordón de coiro."
+    },
+    "docTitle": "Colgante Peregrino · Prata e Coiro · Ultreia",
+    "metaDescription": "Medalla “Peregrino · Ultreia” de prata de lei en cordón de coiro, feita a man en Santiago de Compostela por Ultreia — a xoiaría do Camiño de Santiago."
+  },
+  "fr": {
+    "name": "Pendentif Peregrino",
+    "heroAccent": "en chemin",
+    "story": "Sur le Chemin, tous partagent le même nom : peregrino, pèlerin. Cette médaille le porte gravé. Au centre, un pèlerin marche avec son bâton, entouré des mots PEREGRINO et ULTREIA, de coquilles et de fleurs de lys, le tout en argent sterling patiné pour faire ressortir le relief. Quatre griffes la tiennent dans un cadre d'argent poli, et elle pend à un cordon de cuir noir : une pièce de pèlerin à porter près de soi, longtemps après le Chemin.",
+    "photoAlt": "Médaille ronde en argent « Peregrino · Ultreia » avec un pèlerin en marche au centre, dans un cadre à quatre griffes, sur un cordon de cuir noir",
+    "specs": {
+      "material": "Argent Sterling 925 · Cordon en cuir",
+      "sizes": "Longueur de cordon ajustable",
+      "origin": "Santiago de Compostela",
+      "care": "Essuyer l'argent avec un chiffon doux. Éviter de mouiller le cordon en cuir."
+    },
+    "docTitle": "Pendentif Peregrino · Argent & Cuir · Ultreia",
+    "metaDescription": "Médaille « Peregrino · Ultreia » en argent sterling sur cordon de cuir, faite à la main à Santiago de Compostela par Ultreia — les bijoux du Camino de Santiago."
+  }
+}

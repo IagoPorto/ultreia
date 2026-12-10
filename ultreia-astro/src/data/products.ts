@@ -15,7 +15,7 @@ export const categories = ['rings', 'bracelets', 'pendants', 'earrings', 'charms
 export const materials = ['silver', 'leather', 'azabache', 'gold', 'steel'] as const;
 export const badges = ['new', 'bestseller', 'limited'] as const;
 /** Colorway of a product that belongs to a variant group; label lives at `product.variants.<colorway>`. */
-export const colorways = ['silver', 'blue'] as const;
+export const colorways = ['red', 'blue'] as const;
 
 export type Category = (typeof categories)[number];
 export type Material = (typeof materials)[number];

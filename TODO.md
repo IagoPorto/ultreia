@@ -6,7 +6,13 @@ The Ultreia ring is the main product, so it appearing several times on the home 
 
 ## 1. Confirm facts and fix content
 
-- [ ] **Azabache pendant photo doesn't match its text.** The copy (`src/content/products/azabache-pendant/index.json`, all 4 languages) describes "a polished azabache stone set in sterling silver", but the photo (`collar-camino.jpg` in the same folder) is a silver "Peregrino · Ultreia" medallion with no azabache. Either photograph the real azabache pendant or rewrite the product (name, story, materials) to match the medallion.
+- [x] **Texts checked against the photos (2026-12-10).** The "Azabache pendant" was really the "Peregrino · Ultreia" medallion on a leather cord: it is now the Peregrino pendant (`src/content/products/peregrino-pendant/`). The Camino bracelet, Camino chain necklace, both rectangular bracelets (red and blue cord, no enamel), the braided leather, shell thread, triple shells and shell drop bracelets were rewritten to match their photos in all 4 languages, and generic alt texts were made descriptive.
+- [ ] **Ask the owners what the photos can't show**, then adjust the product files:
+  - Camino bracelet: is the black cord leather? (it is listed as leather). Is the medallion frame gold, gold-plated or brass? Same question for the rose-gold-toned frame of the Camino chain necklace.
+  - Shell drop bracelet: are the two black beads azabache? If so, add `azabache` to its materials.
+  - Rectangular bracelets, triple shells and shell thread: what are the cords made of (cotton, waxed cord, leather)?
+  - Gold cross pendant: solid gold or gold-plated silver, and are the red stones synthetic rubies (as the photo's file name says)?
+  - Is there a real azabache pendant to photograph and add back to the collection?
 - [ ] **Confirm the promises on every product page** with the owners before launch. Remove or change any that aren't true:
   - "Free shipping on orders over €50" / "Ships worldwide" (`product.trust.shippingDetail`, also in the home "Why Ultreia" section)
   - "30-day returns, no questions asked" (`product.trust.returnsDetail`). This is costly on made-to-order pieces, and EU law doesn't require returns for custom-made work.
