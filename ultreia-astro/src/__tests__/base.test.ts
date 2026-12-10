@@ -16,8 +16,8 @@ describe('base path', () => {
   });
 
   it('builds absolute URLs under the base', () => {
-    expect(siteUrl('/og-image.svg', 'https://example.test', '/ultreia')).toBe(
-      'https://example.test/ultreia/og-image.svg',
+    expect(siteUrl('/icon-512.png', 'https://example.test', '/ultreia')).toBe(
+      'https://example.test/ultreia/icon-512.png',
     );
     expect(siteUrl('/', 'https://example.test', '')).toBe('https://example.test/');
   });

@@ -29,15 +29,15 @@ The current photos are phone/Instagram exports (mostly 1080px), shot on differen
 
 ## 3. Brand and story
 
-- [ ] **Put the maker on the About page:** his name, a portrait at the bench, how long he has been making jewelry, and a few sentences in his own words. The current copy is generic ("a small family workshop") and needs the owners' review anyway (`TECHNICAL_DEBT.md` item 3).
-- [ ] **Use the real logo.** The packaging shows the ULTREIA logo with the two pilgrim figures; the site uses a plain italic text wordmark (`Wordmark.astro`). Get the logo as SVG and use it in the header, footer, favicon and OG image (`TECHNICAL_DEBT.md` item 2), so store customers recognise the brand online.
+- [ ] **Put the maker on the About page:** his name, a portrait at the bench, how long he has been making jewelry, and a few sentences in his own words. The current copy is generic ("a small family workshop") and needs the owners' review anyway (`TECHNICAL_DEBT.md` item 2).
+- [ ] **Use the real logo.** The packaging shows the ULTREIA logo with the two pilgrim figures; the site uses a plain italic text wordmark (`Wordmark.astro`). Get the logo as SVG and use it in the header, footer and favicon (put it in `public/favicon.svg` and run `pnpm icons` to regenerate the `.ico`, Apple and Android icons), so store customers recognise the brand online.
 
 ## 4. Make buying easier
 
 - [x] **Add a WhatsApp button** on product pages (closing call to action) and in the Contact page card, with the piece pre-filled. Hidden until the number is set: **put the workshop's number in `WHATSAPP_NUMBER` (`src/config.ts`).**
-- [ ] **Add the "where to buy" list of stores along the Camino** (`TECHNICAL_DEBT.md` item 5). Needs the store list.
+- [ ] **Add the "where to buy" list of stores along the Camino** (`TECHNICAL_DEBT.md` item 4). Needs the store list.
 - [ ] **Create a Google Business profile** for the workshop (and ask the stores to link to the site).
-- [ ] Later, if online demand grows: a real checkout (Stripe payment links or Shopify) instead of the `mailto:` form (`TECHNICAL_DEBT.md` item 4).
+- [ ] Later, if online demand grows: a real checkout (Stripe payment links or Shopify) instead of the `mailto:` form (`TECHNICAL_DEBT.md` item 3).
 
 ## 5. Product management
 

@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
 import { siteUrl } from '@/base';
-import { collectionProducts, formatPrice, productText } from '@/data/products';
+import { collectionProducts, formatPrice, productText, products } from '@/data/products';
 import { getDictionary, locales } from '@/i18n';
 
 /**
@@ -43,5 +43,44 @@ Languages: ${locales.join(', ')}. English is at the root; other languages are pr
 ## Pieces
 
 ${pieces.join('\n')}
+
+## Optional
+
+- [Full catalogue](${url('/llms-full.txt')}): every piece with its story, materials, sizes, origin, care and colorways
+`;
+}
+
+/**
+ * `/llms-full.txt`: the whole catalogue in one markdown file (story, specs,
+ * colorways), so an agent can answer questions about a piece without crawling
+ * every product page.
+ */
+export function llmsFullTxt(): string {
+  const t = getDictionary('en');
+  const pieces = products.map((product) => {
+    const text = productText(product, 'en');
+    const materials = product.materials.map((material) => t.common.materials[material]).join(', ');
+    const colorways = product.variants?.length
+      ? `- Other colorways: ${product.variants.map((slug) => url(`/products/${slug}/`)).join(', ')}\n`
+      : '';
+    return `### ${text.name}
+
+- Page: ${url(`/products/${product.slug}/`)}
+- Request this piece: ${url(`/contact/?piece=${product.slug}`)}
+- Price: ${formatPrice('en', product.price)} (made to order)
+- Category: ${product.category}
+- Materials: ${materials}
+${product.colorway ? `- Colorway: ${t.product.variants[product.colorway]}\n` : ''}${colorways}- Material details: ${text.specs.material}
+- Sizes: ${text.specs.sizes}
+- Origin: ${text.specs.origin}
+- Care: ${text.specs.care}
+
+${text.story}`;
+  });
+
+  return `${llmsTxt().split('\n## Pieces')[0]}
+## Pieces
+
+${pieces.join('\n\n')}
 `;
 }
