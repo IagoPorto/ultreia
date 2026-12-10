@@ -118,8 +118,8 @@
     "madeToOrder": "Hecho a encargo",
     "variants": {
       "label": "Color",
-      "silver": "Plata",
-      "blue": "Azul cobalto"
+      "red": "Cordón rojo",
+      "blue": "Cordón azul"
     },
     "trust": {
       "shipping": "Envío internacional",
@@ -160,7 +160,7 @@
   },
   "media": {
     "ringFront": "El anillo Ultreia: “Ultreia” en plata sobre la banda oscurecida, con “le chemin” grabado por dentro",
-    "barPendants": "Colgantes de barra de plata grabados con “Ultreia”, una concha y una flecha del Camino",
+    "barPendants": "Barras de plata de pulsera sin terminar, grabadas con “Ultreia”, una concha y una flecha, y “the way · le chemin · el camino” en el lateral",
     "workshopSetting": "Manos de un orfebre engastando piedras azules en un colgante de concha de plata",
     "workshopCord": "Manos montando un colgante de concha de plata en un cordón azul",
     "workshopPolishing": "Un colgante de concha de plata puliéndose en una rueda de pulir"

@@ -118,8 +118,8 @@
     "madeToOrder": "Made to order",
     "variants": {
       "label": "Colorway",
-      "silver": "Silver",
-      "blue": "Cobalt blue"
+      "red": "Red cord",
+      "blue": "Blue cord"
     },
     "trust": {
       "shipping": "Ships worldwide",
@@ -160,7 +160,7 @@
   },
   "media": {
     "ringFront": "The Ultreia ring: “Ultreia” in silver on a darkened band, with “le chemin” engraved inside",
-    "barPendants": "Silver bar pendants engraved with “Ultreia”, a scallop shell and a waymark arrow",
+    "barPendants": "Unfinished silver bracelet bars engraved with “Ultreia”, a scallop shell and an arrow, and “the way · le chemin · el camino” along the side",
     "workshopSetting": "A silversmith's hands setting blue stones into a silver scallop-shell pendant",
     "workshopCord": "Hands fastening a silver scallop-shell pendant onto a blue cord",
     "workshopPolishing": "A silver scallop-shell pendant being polished on a buffing wheel"

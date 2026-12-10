@@ -118,8 +118,8 @@
     "madeToOrder": "Feito a encargo",
     "variants": {
       "label": "Cor",
-      "silver": "Prata",
-      "blue": "Azul cobalto"
+      "red": "Cordón vermello",
+      "blue": "Cordón azul"
     },
     "trust": {
       "shipping": "Envío internacional",
@@ -160,7 +160,7 @@
   },
   "media": {
     "ringFront": "O anel Ultreia: “Ultreia” en prata sobre a banda escurecida, con “le chemin” gravado por dentro",
-    "barPendants": "Colgantes de barra de prata gravados con “Ultreia”, unha cuncha e unha frecha do Camiño",
+    "barPendants": "Barras de prata de pulseira sen rematar, gravadas con “Ultreia”, unha cuncha e unha frecha, e “the way · le chemin · el camino” no lateral",
     "workshopSetting": "Mans dun ourive engastando pedras azuis nun colgante de cuncha de prata",
     "workshopCord": "Mans montando un colgante de cuncha de prata nun cordón azul",
     "workshopPolishing": "Un colgante de cuncha de prata puíndose nunha roda de puír"

@@ -118,8 +118,8 @@
     "madeToOrder": "Fabriqué sur commande",
     "variants": {
       "label": "Coloris",
-      "silver": "Argent",
-      "blue": "Bleu cobalt"
+      "red": "Cordon rouge",
+      "blue": "Cordon bleu"
     },
     "trust": {
       "shipping": "Livraison mondiale",
@@ -160,7 +160,7 @@
   },
   "media": {
     "ringFront": "La bague Ultreia : « Ultreia » en argent sur l'anneau patiné, « le chemin » gravé à l'intérieur",
-    "barPendants": "Pendentifs barrettes en argent gravés « Ultreia », d'une coquille et d'une flèche du Chemin",
+    "barPendants": "Barrettes de bracelet en argent non finies, gravées « Ultreia », d'une coquille et d'une flèche, et « the way · le chemin · el camino » sur le côté",
     "workshopSetting": "Les mains d'un orfèvre sertissant des pierres bleues sur un pendentif coquille en argent",
     "workshopCord": "Des mains montant un pendentif coquille en argent sur un cordon bleu",
     "workshopPolishing": "Un pendentif coquille en argent poli sur une meule à polir"
