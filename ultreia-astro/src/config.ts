@@ -8,10 +8,6 @@
  * https://iagoporto.github.io/ultreia/. To move to a real domain (e.g.
  * ultreia.gal): set SITE_URL to it, set BASE_PATH to '', and add
  * `public/CNAME` with the domain.
- *
- * NOTE: `public/og-image.svg` is a placeholder brand mark. Replace it with
- * the real 1200×630 PNG/JPEG photography before launch; the path below is
- * the only reference that needs to stay in sync.
  */
 /** Origin only (scheme + host, no path, no trailing slash). */
 export const SITE_URL = 'https://iagoporto.github.io';

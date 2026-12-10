@@ -331,7 +331,7 @@ Three reusable primitives carry the Camino identity. They are the *only* decorat
 
 #### 6.1.1 Shell construction
 
-The shell is a Camino scallop (*Pecten maximus*) seen from outside, hinge down. It must read as a scallop at 16px, not as a fan, a balloon or an umbrella. The master drawing is `Scallop.astro`; `public/favicon.svg` and `public/og-image.svg` reuse the same paths.
+The shell is a Camino scallop (*Pecten maximus*) seen from outside, hinge down. It must read as a scallop at 16px, not as a fan, a balloon or an umbrella. The master drawing is `Scallop.astro`; `public/favicon.svg` reuses the same paths, and `pnpm icons` renders the raster icons (`.ico`, Apple touch, Android/manifest) from it.
 
 - **Grid:** 48×48 viewBox, symmetric about x = 24. Rim top at y ≈ 4.5, hinge line at y = 42.6.
 - **Rim:** 7 rib ends on an ellipse (center 24,40; radii 19.5 × 32) spread ±64° from vertical, joined by 6 outward bulges, so the edge is scalloped, never one smooth curve.

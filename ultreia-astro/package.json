@@ -12,7 +12,8 @@
     "lint": "oxlint --deny-warnings",
     "lint:fix": "oxlint --fix --deny-warnings",
     "format": "oxfmt && prettier --write \"src/**/*.astro\"",
-    "format:check": "oxfmt --check && prettier --check \"src/**/*.astro\""
+    "format:check": "oxfmt --check && prettier --check \"src/**/*.astro\"",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
