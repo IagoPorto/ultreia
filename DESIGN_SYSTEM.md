@@ -3,7 +3,7 @@
 **Version:** 1.1 (authoritative; 1.1 adds the shell construction, logo, light/dark bands and the Astro inventory)
 **Owner:** Designer (UI/UX)
 **Audience:** Frontend Engineer (implementation), QA (verification), future features.
-**Scope:** Showcase-first. No commerce (no cart/checkout/accounts), no backend. Product data is one JSON file per piece, edited by the owner through the admin (§12.3).
+**Scope:** Showcase-first. No commerce (no cart/checkout/accounts), no backend. Product data is one JSON file per piece (§12.3).
 
 > This document is the single source of truth for Ultreia's digital identity. Every future feature must honor it. Repo conventions (i18n files, locale-prefixed routing) are preserved.
 
@@ -408,7 +408,7 @@ Non-negotiable art direction for all imagery:
 - **Alternative text:** every image gets descriptive alt via key (what the piece is, material, setting) — never "image".
 - **One background per collection:** every product's main photo is shot on the same surface, light, angle and distance, so the grid reads as one collection. Phone + light box + tripod is enough if it is consistent.
 - **Per piece:** 3–4 shots — front (main, 4:5), detail/back for engravings (1:1), worn on a hand or neck, one that shows scale. Long side ≥ 2000px, originals kept out of chat apps (they recompress).
-- **Current state (to retire):** most product photos today are phone exports on white or mixed backgrounds. They are accepted until the planned shoot (`TODO.md` §2); new photos added through the admin follow this guide, not the old ones.
+- **Current state (to retire):** most product photos today are phone exports on white or mixed backgrounds. They are accepted until the planned shoot (`TODO.md` §2); new photos follow this guide, not the old ones.
 
 ### 6.11 Forms (Contact, and any future form)
 
@@ -729,11 +729,10 @@ Also generated: `robots.txt`, `llms.txt`, the sitemap, and per-page canonical/hr
 
 Client behavior is small vanilla TS in `src/scripts/` (menu, carousel, language selector, reveal, contact form, footprints).
 
-### 12.3 Product data and admin
+### 12.3 Product data
 
 - One folder per piece: `src/content/products/<slug>/index.json` plus its photos. The JSON holds every language: `en` carries the shared data (`order`, `hidden`, `category`, `price`, `materials`, `image`, `badge`, `variants`, `colorway`) and the English text; `es`/`gl`/`fr` hold text only and fall back to English field by field.
 - `src/data/products.ts` validates every file (a bad edit fails the build) and exposes `products`, `collectionProducts`, `featuredProducts`, `productText`, `productPhoto`, `productGallery`, `formatPrice`.
-- The owner edits pieces at `/admin/` (Sveltia CMS, `public/admin/`): each save is a commit. Its field list must match the schema (enforced by a test).
 - Photos are optimized at build (`<Image>`, WebP `srcset`); site photography lives in `src/assets/media/`.
 
 ### 12.4 i18n
@@ -742,7 +741,7 @@ Dictionaries are `src/i18n/<locale>/translation.json`; the four files must have 
 
 ### 12.5 Dependencies & flags
 
-- **Runtime dependencies:** `astro`, `@astrojs/sitemap`, and the two fontsource packages (Fraunces, Public Sans) served through Astro's Fonts API. The admin loads Sveltia CMS from its CDN, only on `/admin/`.
+- **Runtime dependencies:** `astro`, `@astrojs/sitemap`, and the two fontsource packages (Fraunces, Public Sans) served through Astro's Fonts API.
 - **Explicitly not needed:** carousel lib (CSS `scroll-snap`), animation lib (CSS transitions + `IntersectionObserver`), icon lib (inline SVG for scallop/arrow), state lib (URL params + static data).
 
 ---
