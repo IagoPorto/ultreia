@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
+import { siteUrl } from '@/base';
 import { collectionProducts, formatPrice, productText } from '@/data/products';
 import { getDictionary, locales } from '@/i18n';
 
@@ -7,7 +8,7 @@ import { getDictionary, locales } from '@/i18n';
  * what Ultreia is, how ordering works (no checkout: request via Contact), and
  * the catalogue with prices and links. Built from the same data as the site.
  */
-const url = (path: string) => new URL(path, SITE_URL).toString();
+const url = (path: string) => siteUrl(path, SITE_URL);
 
 export function llmsTxt(): string {
   const t = getDictionary('en');

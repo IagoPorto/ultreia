@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { pageUrls, productSlugFromRoute, unlocalizedRoute, withTrailingSlash } from '@/seo/urls';
+import { BASE_PATH } from '@/config';
 
-const SITE = 'https://example.test';
+const ORIGIN = 'https://example.test';
+/** The deployed site root: origin + base path. */
+const SITE = `${ORIGIN}${BASE_PATH}`;
 
 describe('unlocalizedRoute', () => {
   it('strips non-default locale prefixes and keeps the trailing slash', () => {
@@ -9,6 +12,11 @@ describe('unlocalizedRoute', () => {
     expect(unlocalizedRoute('/gl/')).toBe('/');
     expect(unlocalizedRoute('/fr')).toBe('/');
     expect(unlocalizedRoute('/es/products/ultreia-ring')).toBe('/products/ultreia-ring/');
+  });
+
+  it('strips the base path first', () => {
+    expect(unlocalizedRoute(`${BASE_PATH}/es/collections/`)).toBe('/collections/');
+    expect(unlocalizedRoute(`${BASE_PATH}/`)).toBe('/');
   });
 
   it('leaves default-locale and look-alike paths untouched', () => {
@@ -20,7 +28,7 @@ describe('unlocalizedRoute', () => {
 
 describe('pageUrls', () => {
   it('builds a self-referencing canonical and one alternate per locale', () => {
-    const urls = pageUrls('/gl/products/ultreia-ring', SITE);
+    const urls = pageUrls(`${BASE_PATH}/gl/products/ultreia-ring`, ORIGIN);
     expect(urls.canonical).toBe(`${SITE}/gl/products/ultreia-ring/`);
     expect(urls.route).toBe('/products/ultreia-ring/');
     expect(urls.alternates).toEqual([
@@ -33,7 +41,7 @@ describe('pageUrls', () => {
   });
 
   it('points x-default at the root for localized home pages', () => {
-    expect(pageUrls('/fr/', SITE).xDefault).toBe(`${SITE}/`);
+    expect(pageUrls(`${BASE_PATH}/fr/`, ORIGIN).xDefault).toBe(`${SITE}/`);
   });
 });
 

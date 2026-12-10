@@ -3,13 +3,14 @@
  * Shared template (§7): SkipLink → Header → main → Footer.
  * Sets <html lang>, document title/meta, the full SEO head (canonical,
  * hreflang, Open Graph, Twitter, robots, JSON-LD), fonts, and global scripts.
- * All URLs derive from SITE_URL in ../config — never hardcode the domain.
+ * All URLs derive from SITE_URL + BASE_PATH in ../config — never hardcode the domain.
  */
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 
 import { getDictionary, resolveLocale, localizedPath, type Locale } from '@/i18n';
 import { pageUrls, productSlugFromRoute, withTrailingSlash } from '@/seo/urls';
+import { siteUrl, withBase } from '@/base';
 import { Font, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { CONTACT_EMAIL, SITE_URL } from '@/config';
@@ -37,7 +38,8 @@ const robotsContent = robots ?? 'index, follow, max-image-preview:large';
 /* ---- URL derivation (everything derives from SITE_URL) ---- */
 
 const { canonical, route, alternates, xDefault } = pageUrls(Astro.url.pathname, SITE_URL);
-const ogImage = new URL('/og-image.svg', SITE_URL).toString();
+const ogImage = siteUrl('/og-image.svg', SITE_URL);
+const homeUrl = siteUrl('/', SITE_URL);
 
 const ogLocale: Record<Locale, string> = { en: 'en_US', es: 'es_ES', gl: 'gl_ES', fr: 'fr_FR' };
 
@@ -52,8 +54,8 @@ const jsonLd: Record<string, unknown>[] = [
     '@context': 'https://schema.org',
     '@type': 'JewelryStore',
     name: 'Ultreia',
-    url: SITE_URL,
-    logo: new URL('/favicon.svg', SITE_URL).toString(),
+    url: homeUrl,
+    logo: siteUrl('/favicon.svg', SITE_URL),
     description: t.common.metaDescription.home,
     image: ogImage,
     // City/region/country only — the street address in the Contact copy is
@@ -71,7 +73,7 @@ const jsonLd: Record<string, unknown>[] = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Ultreia',
-    url: SITE_URL,
+    url: homeUrl,
     inLanguage: locale,
   },
 ];
@@ -176,8 +178,8 @@ if (route === '/collections/') {
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
     <!-- Open Graph -->
     <meta property="og:site_name" content="Ultreia" />
     <meta property="og:type" content="website" />

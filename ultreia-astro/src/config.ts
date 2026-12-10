@@ -1,16 +1,27 @@
 /**
- * Site-wide configuration — the single source of truth for the production
- * domain. Change SITE_URL here when the real production domain is known
- * (currently `ultreia.gal`, matching the footer email hello@ultreia.gal).
- * Everything domain-dependent (canonical, hreflang, Open Graph/Twitter
- * images, sitemap, JSON-LD) derives from it — never hardcode the domain
- * elsewhere.
+ * Site-wide configuration — the single source of truth for where the site
+ * lives. Everything address-dependent (internal links, canonical, hreflang,
+ * Open Graph/Twitter images, sitemap, JSON-LD, llms.txt) derives from
+ * SITE_URL + BASE_PATH — never hardcode the domain or the base elsewhere.
+ *
+ * Today the site is served by GitHub Pages as a project site, at
+ * https://iagoporto.github.io/ultreia/. To move to a real domain (e.g.
+ * ultreia.gal): set SITE_URL to it, set BASE_PATH to '', and add
+ * `public/CNAME` with the domain.
  *
  * NOTE: `public/og-image.svg` is a placeholder brand mark. Replace it with
  * the real 1200×630 PNG/JPEG photography before launch; the path below is
  * the only reference that needs to stay in sync.
  */
-export const SITE_URL = 'https://ultreia.gal';
+/** Origin only (scheme + host, no path, no trailing slash). */
+export const SITE_URL = 'https://iagoporto.github.io';
+
+/**
+ * Path the site is served under: '/ultreia' on GitHub Pages (the repository
+ * name), '' at the root of a domain. Fed to Astro's `base`; links go through
+ * `withBase()` (src/base.ts) or `localizedPath()`.
+ */
+export const BASE_PATH = '/ultreia';
 
 /**
  * Supported locales — the single list used by astro.config (routing and

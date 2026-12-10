@@ -1,3 +1,4 @@
+import { stripBase } from '@/base';
 import { defaultLocale, locales, localizedPath, type Locale } from '@/i18n';
 
 /** Ensure a pathname ends with `/` (Astro's directory-style URLs). */
@@ -6,11 +7,12 @@ export function withTrailingSlash(pathname: string): string {
 }
 
 /**
- * Strip the locale prefix from a pathname to get the unlocalized route
- * (`/es/collections/` → `/collections/`, `/gl/` → `/`). Keeps the trailing slash.
+ * Strip the base path and the locale prefix from a pathname to get the
+ * unlocalized route (`/ultreia/es/collections/` → `/collections/`, `/gl/` → `/`).
+ * Keeps the trailing slash.
  */
 export function unlocalizedRoute(pathname: string): string {
-  const path = withTrailingSlash(pathname);
+  const path = withTrailingSlash(stripBase(pathname));
   for (const locale of locales) {
     if (locale !== defaultLocale && path.startsWith(`/${locale}/`)) return path.slice(locale.length + 1);
   }
@@ -28,7 +30,10 @@ export interface PageUrls {
   xDefault: string;
 }
 
-/** Canonical and hreflang URLs for a page. Everything derives from `siteUrl`. */
+/**
+ * Canonical and hreflang URLs for a page. `pathname` is the page's full path
+ * (base included, as `Astro.url.pathname` gives it); `siteUrl` is the origin.
+ */
 export function pageUrls(pathname: string, siteUrl: string): PageUrls {
   const route = unlocalizedRoute(pathname);
   return {

@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { SITE_URL, defaultLocale, locales } from './src/config.ts';
+import { BASE_PATH, SITE_URL, defaultLocale, locales } from './src/config.ts';
 import { addXDefault, isIndexable } from './src/seo/sitemap.ts';
 
 // Unicode ranges of the fontsource `latin` / `latin-ext` subsets. Galician,
@@ -46,6 +46,8 @@ const publicSans = (weight) =>
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL,
+  // GitHub Pages serves the site under /<repository>/ (see src/config.ts).
+  base: BASE_PATH || undefined,
   prefetch: true,
   // Built-in Fonts API: self-hosted files from the fontsource packages, with
   // metric-matched fallbacks so the swap to the web font does not shift layout.

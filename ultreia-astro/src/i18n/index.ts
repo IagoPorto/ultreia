@@ -4,6 +4,7 @@ import glJson from './gl/translation.json';
 import frJson from './fr/translation.json';
 
 import { defaultLocale, locales } from '@/config';
+import { withBase } from '@/base';
 
 export { defaultLocale, locales };
 export type Locale = (typeof locales)[number];
@@ -33,11 +34,12 @@ export function getDictionary(locale: string | undefined): Dictionary {
 }
 
 /**
- * Localize a route path for the given locale. `en` lives at the root,
- * every other locale gets a prefix (`/es/collections`, ...).
+ * Link to a route in the given locale, base path included. `en` lives at the
+ * root, every other locale gets a prefix (`/es/collections`, ...); on GitHub
+ * Pages both sit under the base (`/ultreia/es/collections`).
  */
 export function localizedPath(locale: Locale, path: string): string {
-  return locale === defaultLocale ? path : `/${locale}${path}`;
+  return withBase(locale === defaultLocale ? path : `/${locale}${path}`);
 }
 
 /**
